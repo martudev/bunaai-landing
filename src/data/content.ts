@@ -18,7 +18,7 @@ export const HERO = {
   subtitle:
     "Escribile a BunaAI lo que necesitás, como se lo pedirías a alguien de tu equipo, y la automatización queda funcionando en tu WhatsApp. No tenés que configurar nada técnico.",
   bullets: [
-    "Conectás WhatsApp escaneando un QR",
+    "Somos Tech Provider de Meta: conectás WhatsApp con la API oficial o con un QR",
     "Se integra con Tiendanube en tiempo real",
     "Cada cambio queda versionado y se puede revertir",
   ],
@@ -190,7 +190,7 @@ export const INTEGRATIONS = {
     {
       name: "WhatsApp",
       logo: "whatsapp",
-      body: "Conectás tu número escaneando un QR. El agente lee, responde y manda difusiones.",
+      body: "Con la API oficial de Meta seguís usando la app WhatsApp Business en tu celular, o lo conectás escaneando un QR. El agente lee, responde y manda difusiones.",
     },
     {
       name: "Telegram",
@@ -275,7 +275,12 @@ export const FAQS = [
   {
     question: "¿Cómo conecto mi WhatsApp?",
     answer:
-      "Entrás a Conexiones en el panel y escaneás un código QR con el teléfono, igual que WhatsApp Web. Tarda unos dos minutos y podés usar el número que ya venís usando con tus clientes.",
+      "Desde Integraciones en el panel elegís cómo. Con la API oficial de Meta, si usás la app WhatsApp Business: confirmás tu número en una ventana de Meta y seguís usando la app en tu celular, con tus chats de siempre. O escaneás un código QR, igual que WhatsApp Web. Las dos opciones tardan unos minutos y usan el número que ya tenés con tus clientes.",
+  },
+  {
+    question: "¿BunaAI usa la API oficial de WhatsApp?",
+    answer:
+      "Sí. BunaAI es Tech Provider de Meta: tu número se conecta a la API oficial de WhatsApp Business a través de Meta, sin intermediarios. Seguís respondiendo desde la app WhatsApp Business cuando quieras y el agente ve esas respuestas. Los mensajes que inicia tu negocio fuera de las 24 horas (plantillas) los cobra Meta directamente a tu cuenta.",
   },
   {
     question: "¿Funciona con Tiendanube?",

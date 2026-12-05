@@ -109,7 +109,7 @@ export const SOLUTIONS: Solution[] = [
       {
         question: "¿Puedo usar mi número de WhatsApp actual?",
         answer:
-          "Sí. Conectás el número que ya usás con tus clientes escaneando un QR desde el panel, igual que WhatsApp Web. No tenés que migrar contactos ni avisarle a nadie que cambiaste de número.",
+          "Sí. Conectás el número que ya usás con tus clientes desde el panel: con la API oficial de Meta, si tenés la app WhatsApp Business (la seguís usando en el celular), o escaneando un QR, igual que WhatsApp Web. No tenés que migrar contactos ni avisarle a nadie que cambiaste de número.",
       },
       {
         question: "¿El chatbot responde con información inventada?",
@@ -269,7 +269,7 @@ export const SOLUTIONS: Solution[] = [
       {
         heading: "Cómo se conecta",
         paragraphs: [
-          "Desde Conexiones en el panel cargás el ID de tu tienda y el token de tu app de Tiendanube, y escaneás el QR de WhatsApp con el teléfono. Son dos pasos y unos minutos.",
+          "Desde Conexiones en el panel cargás el ID de tu tienda y el token de tu app de Tiendanube, y conectás WhatsApp con la API oficial de Meta o escaneando un QR. Son dos pasos y unos minutos.",
           "A partir de ahí le pedís a BunaAI lo que necesites y ella resuelve qué datos consultar. No tenés que saber qué endpoint devuelve qué ni mapear campos.",
         ],
       },
@@ -487,7 +487,7 @@ export const SOLUTIONS: Solution[] = [
       {
         question: "¿BunaAI usa la API oficial de WhatsApp?",
         answer:
-          "Hoy la conexión se hace vinculando tu número con un QR, como WhatsApp Web, lo que te deja empezar sin trámites ni aprobación previa. El soporte de WhatsApp Business Platform está en camino para las cuentas que necesiten volumen alto y plantillas oficiales.",
+          "Sí. BunaAI es Tech Provider de Meta: conectás tu número a la API oficial de WhatsApp Business y seguís usando la app WhatsApp Business en tu celular (coexistencia), con plantillas oficiales para escribir fuera de las 24 horas. Si preferís, también podés vincularlo con un QR, como WhatsApp Web.",
       },
       {
         question: "¿Qué pasa si quiero volver atrás?",
