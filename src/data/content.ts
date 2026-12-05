@@ -18,7 +18,6 @@ export const HERO = {
   subtitle:
     "Escribile a BunaAI lo que necesitás, como se lo pedirías a alguien de tu equipo, y la automatización queda funcionando en tu WhatsApp. No tenés que configurar nada técnico.",
   bullets: [
-    "Somos Tech Provider de Meta: conectás WhatsApp con la API oficial o con un QR",
     "Se integra con Tiendanube en tiempo real",
     "Cada cambio queda versionado y se puede revertir",
   ],
@@ -264,6 +263,42 @@ export const COMPARISON = {
       values: ["Las pedís hablando", "Las que vengan", "Las armás aparte", "Se cotizan"],
     },
   ],
+} as const;
+
+/**
+ * Cómo se conecta WhatsApp. La API oficial es la recomendada; el QR existe para
+ * usos puntuales y la sección dice sin vueltas lo que implica, para que nadie
+ * lo elija sin saberlo.
+ */
+export const WHATSAPP_CONNECTION = {
+  eyebrow: "Conexión con WhatsApp",
+  title: "Somos Tech Provider de Meta",
+  subtitle:
+    "Meta nos verificó como proveedor tecnológico de la plataforma de WhatsApp Business. Eso quiere decir que conectamos tu número a la API oficial directamente con Meta, sin intermediarios y con las mismas reglas que usan las grandes marcas.",
+  official: {
+    badge: "Recomendado",
+    title: "API oficial de WhatsApp",
+    body: "Confirmás tu número en una ventana de Meta y listo. Es la forma pensada para que un negocio atienda y venda por WhatsApp todos los días.",
+    points: [
+      "Seguís usando la app WhatsApp Business en tu celular, con tus chats de siempre. Lo que respondas vos, el agente lo ve.",
+      "Es el canal que Meta habilita para automatizar: no corrés el riesgo de bloqueo que trae una conexión no oficial.",
+      "Plantillas aprobadas por Meta para escribirle a un cliente después de las 24 horas, para recordatorios, carritos abandonados o difusiones.",
+      "Meta le cobra directamente a tu cuenta solo los mensajes que inicia tu negocio. Responder a quien te escribe no tiene ese costo.",
+    ],
+    fit: "Ideal para atención al cliente, ventas y cualquier volumen.",
+  },
+  qr: {
+    badge: "Para usos puntuales",
+    title: "Código QR, como WhatsApp Web",
+    body: "Escaneás un QR desde tu celular y BunaAI queda como un dispositivo vinculado más. Funciona con WhatsApp personal o Business, pero no es una conexión oficial de Meta.",
+    points: [
+      "Si WhatsApp detecta muchos mensajes automáticos o a gente que no te escribió primero, puede restringir o bloquear el número. Por eso no lo recomendamos para difusiones ni campañas.",
+      "La sesión depende de tu celular: si pasa muchos días sin conexión o WhatsApp cierra los dispositivos vinculados, hay que volver a escanear el QR.",
+      "No hay plantillas: pasadas las 24 horas no hay una vía oficial para retomar la conversación.",
+    ],
+    fit: "No tiene costo de Meta por mensaje. Sirve para probar, para poco volumen o para tareas internas, como leer un grupo de tu equipo.",
+  },
+  note: "Si usás WhatsApp Business, podés empezar con QR y pasarte a la API oficial cuando quieras, con el mismo número.",
 } as const;
 
 export const FAQS = [
