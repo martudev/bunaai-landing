@@ -1,6 +1,6 @@
 ---
-import { HERO, HERO_DEMO } from "../../data/content";
-import { CTA } from "../../data/site";
+import { HERO, HERO_DEMO, TRY_WHATSAPP } from "../../data/content";
+import { CTA, whatsappLink } from "../../data/site";
 import Button from "../ui/Button.astro";
 import Icon from "../ui/Icon.astro";
 ---
@@ -32,8 +32,13 @@ import Icon from "../ui/Icon.astro";
           {CTA.primary.label}
           <Icon name="arrow-right" size={18} />
         </Button>
-        <Button href={CTA.secondary.href} variant="secondary" size="lg">
-          {CTA.secondary.label}
+        {/*
+          El segundo botón no es "escribinos": es hablarle a nuestro agente,
+          que está hecho con BunaAI. Es la prueba más directa de que funciona.
+        */}
+        <Button href={whatsappLink(TRY_WHATSAPP.message)} variant="secondary" size="lg">
+          <Icon name="message" size={18} />
+          {HERO.tryAgent}
         </Button>
       </div>
 

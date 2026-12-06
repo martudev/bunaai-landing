@@ -1,5 +1,6 @@
 ---
-import { PLANS, formatPrice, planCta, annualMonthly, annualTotal } from "../../data/pricing";
+import { PLANS, ars, annualTotalUsd, formatPrice, formatUsd, planCta } from "../../data/pricing";
+import UsdRateNote from "../ui/UsdRateNote.astro";
 import Section from "../ui/Section.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 import Button from "../ui/Button.astro";
@@ -22,7 +23,7 @@ interface Props {
 const {
   tone = "default",
   title = "Precios",
-  subtitle = "La infraestructura, el historial de cambios y las integraciones están incluidos. No hay costo de setup ni permanencia. Precios en pesos, pagás con Mercado Pago.",
+  subtitle = "La infraestructura, el historial de cambios y las integraciones están incluidos. No hay costo de setup ni permanencia. Precios en dólares que pagás en pesos con Mercado Pago.",
   compact = false,
   cardAs: CardHeading = "h3",
 } = Astro.props;
@@ -94,28 +95,51 @@ const {
           </CardHeading>
           <p class="mt-1 text-[0.9rem] text-ink-500">{plan.tagline}</p>
 
+          {/*
+            Grande, en pesos con el dólar Buna de hoy (UsdRateNote lo
+            actualiza en el navegador por `data-usd`); abajo, el precio real
+            en USD.
+          */}
           <p class="mt-6 flex items-baseline gap-1.5">
             {plan.priceFrom && <span class="text-[0.95rem] text-ink-500">Desde</span>}
             <span class="font-display text-4xl font-bold text-ink-900">
               {plan.priceFrom ? (
-                formatPrice(plan.price)
+                <span data-usd={plan.priceUsd}>{formatPrice(ars(plan.priceUsd))}</span>
               ) : (
                 <>
-                  <span class="group-data-[billing=annual]:hidden">{formatPrice(plan.price)}</span>
-                  <span class="hidden group-data-[billing=annual]:inline">
-                    {formatPrice(annualMonthly(plan.price))}
+                  <span class="group-data-[billing=annual]:hidden" data-usd={plan.priceUsd}>
+                    {formatPrice(ars(plan.priceUsd))}
+                  </span>
+                  <span
+                    class="hidden group-data-[billing=annual]:inline"
+                    data-usd={plan.priceUsd}
+                    data-ars-mode="annualMonthly"
+                  >
+                    {formatPrice(ars(plan.priceUsd, "annualMonthly"))}
                   </span>
                 </>
               )}
             </span>
             <span class="text-[0.95rem] text-ink-500">/mes</span>
           </p>
-          {/* Reserva la línea también en mensual para que las tarjetas no salten al cambiar. */}
           <p class="mt-1 min-h-[1.4em] text-[0.85rem] text-ink-500">
+            <span class="group-data-[billing=annual]:hidden">
+              {plan.priceFrom ? "Desde " : ""}
+              <span class="font-semibold text-ink-700">{formatUsd(plan.priceUsd)}</span> por mes
+            </span>
             <span class="hidden group-data-[billing=annual]:inline">
-              {plan.priceFrom
-                ? "Precio anual a convenir"
-                : `${formatPrice(annualTotal(plan.price))} facturados una vez al año`}
+              {plan.priceFrom ? (
+                "Precio anual a convenir"
+              ) : (
+                <>
+                  <span class="font-semibold text-ink-700">{formatUsd(annualTotalUsd(plan.priceUsd))}</span>{" "}
+                  al año (hoy{" "}
+                  <span data-usd={plan.priceUsd} data-ars-mode="annualTotal">
+                    {formatPrice(ars(plan.priceUsd, "annualTotal"))}
+                  </span>
+                  )
+                </>
+              )}
             </span>
           </p>
 
@@ -147,6 +171,8 @@ const {
     }
   </div>
   </div>
+
+  <UsdRateNote class="mx-auto mt-8 max-w-2xl" />
 
   {
     compact && (

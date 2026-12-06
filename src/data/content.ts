@@ -21,7 +21,8 @@ export const HERO = {
     "Se integra con Tiendanube en tiempo real",
     "Cada cambio queda versionado y se puede revertir",
   ],
-  note: "Demo de media hora con tus casos reales, sin compromiso.",
+  tryAgent: "Probá nuestro agente en WhatsApp",
+  note: "Demo de media hora con tus casos reales, sin compromiso. O hablale ahora a nuestro agente, hecho con BunaAI.",
 } as const;
 
 /**
@@ -44,6 +45,55 @@ export const HERO_DEMO = {
     businessReply:
       "Te entiendo. Te dejo el envío sin cargo si lo cerrás hoy 🙌 Te paso el link.",
   },
+} as const;
+
+/**
+ * Los dolores, contados como los vive el dueño del negocio y no como features.
+ * Va justo después del hero: el que se reconoce en alguno sigue bajando.
+ * Cada uno trae una charla de ejemplo (ilustrativa, no de un cliente real) que
+ * muestra el problema en el mismo formato que el visitante ya conoce.
+ * `from`: "customer" = el cliente del negocio (izquierda), "business" = el
+ * negocio (derecha, verde), "system" = un aviso de la tienda.
+ */
+export const PROBLEMS = {
+  eyebrow: "El problema",
+  title: "¿Cuál de estos te pasa?",
+  subtitle: "Tu negocio creció. La forma de atender por WhatsApp, no.",
+  items: [
+    {
+      title: "Las mismas diez preguntas",
+      body: "Talles, envíos, stock, factura. Te pasás el día respondiendo lo mismo a mano, y mientras tanto no vendés.",
+      chatLabel: "WhatsApp del negocio",
+      chat: [
+        { from: "customer", text: "¿Tienen el talle M?" },
+        { from: "customer", text: "¿Cuánto sale el envío a Córdoba?" },
+        { from: "customer", text: "¿Hacen factura A?" },
+      ],
+      footnote: "+37 chats sin responder",
+    },
+    {
+      title: "Las 23:40 y nadie contesta",
+      body: "Tus clientes escriben cuando pueden: de noche, el domingo, en el feriado. Si nadie responde, compran en otro lado.",
+      chatLabel: "Domingo, 23:41",
+      chat: [
+        { from: "customer", text: "¿Me lo reservás? Lo quiero para mañana" },
+        { from: "business", text: "¡Hola! Sí, te lo separo 🙌" },
+        { from: "customer", text: "Gracias, ya lo compré en otro lado" },
+      ],
+      footnote: "La respuesta llegó el lunes a las 10:12",
+    },
+    {
+      title: "Ventas que se pierden en el chat",
+      body: "El carrito que nadie siguió, el comprobante que quedó perdido entre audios, el cliente que esperaba una confirmación.",
+      chatLabel: "Tiendanube y WhatsApp",
+      chat: [
+        { from: "system", text: "Carrito abandonado · $148.900" },
+        { from: "customer", text: "Te mandé el comprobante ayer, ¿me confirmás el envío?" },
+      ],
+      footnote: "Nadie le escribió. Nadie lo vio.",
+    },
+  ],
+  closing: "Si alguno te suena, eso es lo que BunaAI resuelve por vos.",
 } as const;
 
 /**

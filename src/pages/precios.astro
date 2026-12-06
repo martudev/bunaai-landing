@@ -7,10 +7,10 @@ import Faq from "../components/sections/Faq.astro";
 import FinalCta from "../components/sections/FinalCta.astro";
 import Section from "../components/ui/Section.astro";
 import Icon from "../components/ui/Icon.astro";
-import { PLANS, CURRENCY, PRICING_FAQS, formatPrice } from "../data/pricing";
+import { PLANS, CURRENCY, PRICING_FAQS, formatUsd } from "../data/pricing";
 import { breadcrumbSchema, faqSchema, softwareSchema } from "../data/schema";
 
-const prices = PLANS.map((plan) => plan.price);
+const prices = PLANS.map((plan) => plan.priceUsd);
 
 const crumbs = [
   { name: "Inicio", path: "/" },
@@ -41,8 +41,8 @@ const incluido = [
 ---
 
 <Layout
-  title={`Precios de BunaAI | Planes desde ${formatPrice(Math.min(...prices))} al mes`}
-  description={`Planes de BunaAI desde ${formatPrice(Math.min(...prices))} al mes, con infraestructura, historial de cambios e integraciones incluidos. Pagás en pesos con Mercado Pago, sin setup ni permanencia.`}
+  title={`Precios de BunaAI | Planes desde ${formatUsd(Math.min(...prices))} al mes`}
+  description={`Planes de BunaAI desde ${formatUsd(Math.min(...prices))} al mes, con infraestructura, historial de cambios e integraciones incluidos. Pagás en pesos con Mercado Pago, al dólar del día, sin setup ni permanencia.`}
   schema={schema}
 >
   <Breadcrumbs items={crumbs} />

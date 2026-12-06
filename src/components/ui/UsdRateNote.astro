@@ -1,0 +1,45 @@
+---
+/**
+ * Aclaración de que los planes están en USD y se cobran en pesos al dólar
+ * Buna del día del cobro, con el dólar de hoy.
+ *
+ * El script además vuelve a pedir el dólar a buna-api en cada visita y
+ * reescribe todos los montos en pesos de la página (`[data-usd]`) y el dólar
+ * (`[data-buna-rate]`): el HTML sale con el dólar del build, que puede tener
+ * días. Sin JS o si buna-api no responde, queda el del build.
+ */
+import { BUNA_USD_RATE } from "../../data/pricing";
+import { formatRate } from "../../data/usdRate";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<p class:list={["text-center text-[0.88rem] leading-relaxed text-ink-500", className]}>
+  Los precios están en dólares. Se cobran en pesos con Mercado Pago, al dólar
+  Buna del día de cada cobro. Dólar Buna de hoy:{" "}
+  <strong class="font-semibold text-ink-700" data-buna-rate>{formatRate(BUNA_USD_RATE)}</strong>.
+</p>
+
+<script>
+  import { USD_RATE_URL, formatPrice, formatRate, parseRate, toArs, type ArsMode } from "../../data/usdRate";
+
+  fetch(USD_RATE_URL)
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      const rate = parseRate(data);
+      if (rate === null) return;
+      document.querySelectorAll<HTMLElement>("[data-usd]").forEach((el) => {
+        const usd = Number(el.dataset.usd);
+        if (!Number.isFinite(usd)) return;
+        el.textContent = formatPrice(toArs(usd, rate, (el.dataset.arsMode ?? "monthly") as ArsMode));
+      });
+      document.querySelectorAll<HTMLElement>("[data-buna-rate]").forEach((el) => {
+        el.textContent = formatRate(rate);
+      });
+    })
+    .catch(() => {});
+</script>
