@@ -1,0 +1,43 @@
+---
+/**
+ * Logotipo «buna» (estilo X3: esquinas suaves + cortes de esténcil).
+ * La «b» y la «a» van en currentColor; la «un» en --wordmark-accent (lima en
+ * modo oscuro; en claro, el color del texto: lima sobre blanco no se lee).
+ * Geometría: brand/ en la raíz del workspace.
+ */
+interface Props {
+  height?: number;
+  class?: string;
+}
+const { height = 22, class: className = "" } = Astro.props;
+const maskId = `buna-cut-${Math.random().toString(36).slice(2, 9)}`;
+const accent = "var(--wordmark-accent, currentColor)";
+---
+
+<svg
+  viewBox="0 100 920 300"
+  height={height}
+  width={(height * 920) / 300}
+  class={className}
+  role="img"
+  aria-label="Buna"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="920" height="500">
+      <rect width="920" height="500" fill="#fff"></rect>
+      <g fill="#000">
+        <rect x="56" y="198" width="14" height="60"></rect>
+        <rect x="333" y="342" width="14" height="60"></rect>
+        <rect x="573" y="198" width="14" height="60"></rect>
+        <rect x="850" y="342" width="14" height="60"></rect>
+      </g>
+    </mask>
+  </defs>
+  <g mask={`url(#${maskId})`} fill="none" stroke-width="56" stroke-linejoin="miter">
+    <path d="M28 100 V372 H142 A30 30 0 0 0 172 342 V258 A30 30 0 0 0 142 228 H28" stroke="currentColor"></path>
+    <path d="M268 200 V342 A30 30 0 0 0 298 372 H382 A30 30 0 0 0 412 342 V200" stroke={accent}></path>
+    <path d="M508 400 V258 A30 30 0 0 1 538 228 H622 A30 30 0 0 1 652 258 V400" stroke={accent}></path>
+    <path d="M892 200 V400 M892 372 H778 A30 30 0 0 1 748 342 V258 A30 30 0 0 1 778 228 H892" stroke="currentColor"></path>
+  </g>
+</svg>

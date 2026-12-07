@@ -63,7 +63,7 @@
 /* ---------------------------------------------------------------------------
    Design tokens
    Los colores de marca salen de la app (app.buna.ai) para que la landing y el
-   producto se vean como una sola cosa: verde #2FAC6A, tinta #050A34.
+   producto se vean como una sola cosa: lima #D4F56A y negro #0B0B0B (logo X3).
 --------------------------------------------------------------------------- */
 
 @theme {
@@ -72,23 +72,29 @@
   --font-display: "Plus Jakarta Sans", "Work Sans", ui-sans-serif, system-ui,
     sans-serif;
 
-  --color-brand-50: #eefaf3;
-  --color-brand-100: #d6f2e2;
-  --color-brand-200: #b0e5c9;
-  --color-brand-300: #7bd2a8;
-  --color-brand-400: #49bd87;
-  --color-brand-500: #2fac6a;
-  --color-brand-600: #218a54;
-  --color-brand-700: #1c6e45;
-  --color-brand-800: #195838;
-  --color-brand-900: #16482f;
+  /* Marca X3: lima + negro. 300/400/500 son el lima (fondos y detalles, con
+     texto negro encima); 600–900 son olivas oscuros para texto de marca sobre
+     blanco, donde el lima no se lee. */
+  --color-brand-50: #f8fde8;
+  --color-brand-100: #eefbc8;
+  --color-brand-200: #e1f69c;
+  --color-brand-300: #d4f56a;
+  --color-brand-400: #c8ee55;
+  --color-brand-500: #d4f56a;
+  --color-brand-600: #5f7d00;
+  --color-brand-700: #4b6300;
+  --color-brand-800: #3a4d00;
+  --color-brand-900: #2b3900;
+
+  /* Texto sobre fondos de marca (brand-500). */
+  --color-on-brand: #0b0b0b;
 
   --color-ink-500: #6b7280;
-  --color-ink-700: #3a4155;
-  --color-ink-900: #050a34;
+  --color-ink-700: #3f3f46;
+  --color-ink-900: #0b0b0b;
 
   --color-surface: #ffffff;
-  --color-surface-muted: #f7f9f8;
+  --color-surface-muted: #f7f8f4;
 
   /* Fondo de tarjetas, tablas y botones secundarios. En claro coincide con la
      página; en oscuro se levanta un escalón para que las tarjetas se separen. */
@@ -96,10 +102,10 @@
 
   /* Paneles "invertidos" (La plataforma, el CTA final, la burbuja del hero):
      oscuros en los dos temas. No usar ink-900 para esto, que se invierte. */
-  --color-contrast: #050a34;
+  --color-contrast: #0b0b0b;
 
   /* Segundo tono del degradé del hero. */
-  --color-glow: #f4f7ff;
+  --color-glow: #f7fbe6;
 
   --radius-card: 1rem;
 
@@ -142,13 +148,15 @@ html {
   --color-ink-700: #c9c9c9;
   --color-ink-500: #9ca3af;
 
-  --color-brand-50: #0f2a1d;
-  --color-brand-100: #133626;
-  --color-brand-200: #1b4a34;
-  --color-brand-600: #4cc28b;
-  --color-brand-700: #7bd2a8;
-  --color-brand-800: #b0e5c9;
-  --color-brand-900: #d6f2e2;
+  --wordmark-accent: #d4f56a;
+
+  --color-brand-50: #1a1e0b;
+  --color-brand-100: #222812;
+  --color-brand-200: #313a12;
+  --color-brand-600: #c8ee55;
+  --color-brand-700: #d4f56a;
+  --color-brand-800: #e1f69c;
+  --color-brand-900: #eefbc8;
 }
 
 /* Estado del tema elegido, resuelto por CSS contra `data-theme-pref`, que pone
@@ -305,8 +313,8 @@ html {
     &:hover {
       border-color: var(--color-brand-200);
       box-shadow:
-        0 1px 2px rgba(5, 10, 52, 0.04),
-        0 16px 36px -22px rgba(5, 10, 52, 0.3);
+        0 1px 2px rgba(11, 11, 11, 0.04),
+        0 16px 36px -22px rgba(11, 11, 11, 0.3);
     }
   }
 }

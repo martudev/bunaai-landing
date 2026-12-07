@@ -28,7 +28,7 @@ import Icon from "../ui/Icon.astro";
     </div>
 
     <div
-      class="rounded-2xl border border-brand-200 bg-card p-7 shadow-[0_1px_2px_rgba(5,10,52,0.04),0_18px_44px_-24px_rgba(47,172,106,0.45)]"
+      class="rounded-2xl border border-brand-200 bg-card p-7 shadow-[0_1px_2px_rgba(11,11,11,0.04),0_18px_44px_-24px_rgba(141,181,18,0.45)]"
     >
       <h3 class="font-sans text-sm font-semibold text-brand-700">
         {CONTRAST.after.label}
@@ -37,7 +37,7 @@ import Icon from "../ui/Icon.astro";
         {
           CONTRAST.after.items.map((item) => (
             <li class="flex items-start gap-3 text-[0.97rem] leading-relaxed text-ink-900">
-              <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white">
+              <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-on-brand">
                 <Icon name="check" size={12} />
               </span>
               {item}

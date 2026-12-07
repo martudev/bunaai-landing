@@ -10,6 +10,7 @@ import ThemeTrigger from "../ui/ThemeTrigger.astro";
 // de la home no se resaltan porque no sabemos en qué parte está el scroll sin
 // mandar JS, y no vale la pena el costo.
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+import Wordmark from "../ui/Wordmark.astro";
 ---
 
 <header
@@ -27,8 +28,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
       class="flex shrink-0 items-center gap-2 font-display text-lg font-bold tracking-tight"
       aria-label={`${SITE.name} — Inicio`}
     >
-      <img src="/favicon.svg" alt="" width="28" height="28" fetchpriority="high" />
-      <span>{SITE.name}</span>
+      <Wordmark height={22} />
     </a>
 
     <ul class="ml-6 hidden items-center gap-2 lg:flex">

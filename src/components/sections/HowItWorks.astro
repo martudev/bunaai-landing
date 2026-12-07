@@ -39,7 +39,7 @@ const BARS = [38, 52, 45, 64, 58, 78, 92];
             style="--d: var(--b); --dur: 1s"
           />
           <span
-            class="seq-light flex size-9 items-center justify-center rounded-xl bg-brand-500 font-display text-base font-bold text-white"
+            class="seq-light flex size-9 items-center justify-center rounded-xl bg-brand-500 font-display text-base font-bold text-on-brand"
             style="--d: var(--b)"
             aria-hidden="true"
           >
@@ -72,7 +72,7 @@ const BARS = [38, 52, 45, 64, 58, 78, 92];
                   {[78, 58, 68].map((width, j) => (
                     <li class="flex items-center gap-2">
                       <span
-                        class="seq-pop flex size-3.5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white"
+                        class="seq-pop flex size-3.5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-on-brand"
                         style={`--d: calc(var(--b) + ${350 + j * 230}ms)`}
                       >
                         <Icon name="check" size={8} />
