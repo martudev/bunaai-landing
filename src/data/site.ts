@@ -4,7 +4,10 @@
  * canonical, el sitemap, el schema y todos los CTAs.
  */
 export const SITE = {
-  url: "https://buna.ai",
+  // Con www: en Vercel el dominio principal es www.buna.ai y buna.ai redirige
+  // (307). Si canonical/og:image apuntan al que redirige, WhatsApp no arma la
+  // vista previa del link.
+  url: "https://www.buna.ai",
   name: "BunaAI",
   /** Se usa como sufijo de <title> en todas las páginas menos la home. */
   titleSuffix: "BunaAI",
