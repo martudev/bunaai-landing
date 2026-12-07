@@ -17,7 +17,7 @@ import Icon from "../ui/Icon.astro";
   >
   </div>
 
-  <div class="container-page grid gap-14 py-16 md:py-24 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16">
+  <div class="container-page grid gap-14 py-16 md:py-24 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16 [&>*]:min-w-0">
     <div>
       <h1 class="text-[2.5rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem]">
         {HERO.title}
@@ -28,7 +28,7 @@ import Icon from "../ui/Icon.astro";
       </p>
 
       <div class="mt-9 flex flex-wrap items-center gap-3">
-        <Button href={CTA.primary.href} size="lg">
+        <Button href={CTA.primary.href} size="lg" class="max-sm:w-full">
           {CTA.primary.label}
           <Icon name="arrow-right" size={18} />
         </Button>
@@ -36,13 +36,31 @@ import Icon from "../ui/Icon.astro";
           El segundo botón no es "escribinos": es hablarle a nuestro agente,
           que está hecho con BunaAI. Es la prueba más directa de que funciona.
         */}
-        <Button href={whatsappLink(TRY_WHATSAPP.message)} variant="secondary" size="lg">
+        {/* En mobile los dos botones van a lo ancho y el texto puede cortar: con
+            `whitespace-nowrap` este medía más que la pantalla y empujaba todo
+            el bloque 7px afuera. */}
+        <Button
+          href={whatsappLink(TRY_WHATSAPP.message)}
+          variant="secondary"
+          size="lg"
+          class="max-sm:w-full max-sm:whitespace-normal max-sm:px-5"
+        >
           <Icon name="message" size={18} />
           {HERO.tryAgent}
         </Button>
       </div>
 
       <p class="mt-4 text-sm text-ink-500">{HERO.note}</p>
+
+      {/* El sello de Meta es la prueba más fuerte que tenemos hoy: arriba,
+          no solo en su sección. */}
+      <a
+        href="#whatsapp-oficial"
+        class="mt-5 inline-flex items-center gap-2 rounded-full border border-brand-500/50 bg-brand-50 px-3.5 py-1.5 text-sm font-medium text-brand-800 transition-colors hover:border-brand-500"
+      >
+        <Icon name="shield" size={15} />
+        Tech Provider verificado por Meta · API oficial de WhatsApp
+      </a>
 
       <ul class="mt-9 grid gap-3 border-t border-ink-900/8 pt-8">
         {
@@ -64,14 +82,15 @@ import Icon from "../ui/Icon.astro";
       navegador conoce su tamaño desde el primer parseo.
     */}
     {/*
-      La demo se arma sola cuando entra en pantalla: el pedido, "escribiendo…",
+      El marco y el pedido están desde el primer frame (antes se veía una caja
+      vacía al cargar). Después se arma solo: "escribiendo…",
       los pasos que se tildan de a uno y la charla de WhatsApp resultante. Es
       CSS (keyframes con delays) disparado por Reveal.astro; sin JS se ve
       completa y quieta. El texto siempre está en el HTML para Google.
     */}
     <div class="relative lg:pl-4" data-seq>
       <div
-        class="seq rounded-2xl border border-ink-900/10 bg-card shadow-[0_1px_2px_rgba(11,11,11,0.04),0_24px_60px_-24px_rgba(11,11,11,0.22)]"
+        class="rounded-2xl border border-ink-900/10 bg-card shadow-[0_1px_2px_rgba(11,11,11,0.04),0_24px_60px_-24px_rgba(11,11,11,0.22)]"
       >
         <div
           class="flex items-center gap-2 border-b border-ink-900/8 px-4 py-3"
@@ -87,8 +106,7 @@ import Icon from "../ui/Icon.astro";
         <div class="space-y-4 p-4 sm:p-5">
           <div class="flex justify-end">
             <p
-              class="seq max-w-[85%] rounded-2xl rounded-br-md bg-contrast px-4 py-3 dark:bg-ink-900/12 text-[0.9rem] leading-relaxed text-white"
-              style="--d: 250ms"
+              class="max-w-[85%] rounded-2xl rounded-br-md bg-contrast px-4 py-3 dark:bg-ink-900/12 text-[0.9rem] leading-relaxed text-white"
             >
               {HERO_DEMO.prompt}
             </p>
@@ -96,18 +114,18 @@ import Icon from "../ui/Icon.astro";
 
           <div
             class="seq relative rounded-2xl rounded-bl-md bg-surface-muted p-4"
-            style="--d: 750ms"
+            style="--d: 150ms"
           >
             <span
               aria-hidden="true"
               class="seq-typing absolute top-4 left-4 flex gap-1"
-              style="--d: 850ms; --life: 1.1s"
+              style="--d: 200ms; --life: 0.8s"
             >
               <span class="size-1.5 rounded-full bg-ink-500"></span>
               <span class="size-1.5 rounded-full bg-ink-500"></span>
               <span class="size-1.5 rounded-full bg-ink-500"></span>
             </span>
-            <p class="seq text-xs font-semibold text-ink-500" style="--d: 1900ms">
+            <p class="seq text-xs font-semibold text-ink-500" style="--d: 950ms">
               BunaAI construyó
             </p>
             <ul class="mt-3 space-y-2.5">
@@ -115,11 +133,11 @@ import Icon from "../ui/Icon.astro";
                 HERO_DEMO.steps.map((step, i) => (
                   <li
                     class="seq flex items-start gap-2.5 text-[0.87rem] leading-snug text-ink-700"
-                    style={`--d: ${2050 + i * 420}ms`}
+                    style={`--d: ${1050 + i * 300}ms`}
                   >
                     <span
                       class="seq-pop mt-px flex size-4 shrink-0 items-center justify-center rounded-full bg-brand-500 text-on-brand"
-                      style={`--d: ${2250 + i * 420}ms`}
+                      style={`--d: ${1200 + i * 300}ms`}
                     >
                       <Icon name="check" size={10} />
                     </span>
@@ -130,7 +148,7 @@ import Icon from "../ui/Icon.astro";
             </ul>
             <p
               class="seq mt-4 border-t border-ink-900/8 pt-3 text-[0.87rem] font-medium text-ink-900"
-              style={`--d: ${2050 + HERO_DEMO.steps.length * 420 + 200}ms`}
+              style={`--d: ${1050 + HERO_DEMO.steps.length * 300 + 150}ms`}
             >
               {HERO_DEMO.reply}
             </p>
@@ -145,7 +163,7 @@ import Icon from "../ui/Icon.astro";
       */}
       <div
         class="seq mx-auto -mt-4 w-[88%] rounded-2xl border border-ink-900/10 bg-card p-4 shadow-[0_1px_2px_rgba(11,11,11,0.04),0_18px_40px_-20px_rgba(11,11,11,0.25)]"
-        style="--d: 4400ms"
+        style="--d: 2600ms"
       >
         <p
           class="mb-3 flex items-center gap-2 text-xs font-semibold tracking-wide text-ink-500 uppercase"
@@ -156,19 +174,19 @@ import Icon from "../ui/Icon.astro";
         <div class="space-y-2">
           <p
             class="seq ml-auto max-w-[88%] rounded-xl rounded-br-sm bg-brand-100 px-3 py-2 text-[0.85rem] leading-snug text-brand-900"
-            style="--d: 4750ms"
+            style="--d: 2900ms"
           >
             {HERO_DEMO.whatsapp.business}
           </p>
           <p
             class="seq max-w-[88%] rounded-xl rounded-bl-sm bg-surface-muted px-3 py-2 text-[0.85rem] leading-snug text-ink-900"
-            style="--d: 5450ms"
+            style="--d: 3500ms"
           >
             {HERO_DEMO.whatsapp.customer}
           </p>
           <p
             class="seq ml-auto max-w-[88%] rounded-xl rounded-br-sm bg-brand-100 px-3 py-2 text-[0.85rem] leading-snug text-brand-900"
-            style="--d: 6150ms"
+            style="--d: 4100ms"
           >
             {HERO_DEMO.whatsapp.businessReply}
           </p>

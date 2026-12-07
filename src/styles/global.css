@@ -63,7 +63,10 @@
 /* ---------------------------------------------------------------------------
    Design tokens
    Los colores de marca salen de la app (app.buna.ai) para que la landing y el
-   producto se vean como una sola cosa: lima #D4F56A y negro #0B0B0B (logo X3).
+   producto se vean como una sola cosa: lima #D4F56A (logo X3). Desde
+   2026-12-07 la base oscura es verde monte (#0E2A1F) en vez de negro puro, y
+   las secciones alternas en claro son crema (#F4F1E8): el lima deja de ser un
+   neón sobre negro y pasa a ser parte de la misma familia.
 --------------------------------------------------------------------------- */
 
 @theme {
@@ -89,12 +92,14 @@
   /* Texto sobre fondos de marca (brand-500). */
   --color-on-brand: #0b0b0b;
 
-  --color-ink-500: #6b7280;
-  --color-ink-700: #3f3f46;
+  /* Grises cálidos: el 500 tiene que leerse (≥4.5:1) también sobre el crema. */
+  --color-ink-500: #5c6058;
+  --color-ink-700: #3a3d36;
   --color-ink-900: #0b0b0b;
 
   --color-surface: #ffffff;
-  --color-surface-muted: #f7f8f4;
+  /* Crema: las secciones alternas (tone="muted") para cortar el blanco. */
+  --color-surface-muted: #f4f1e8;
 
   /* Fondo de tarjetas, tablas y botones secundarios. En claro coincide con la
      página; en oscuro se levanta un escalón para que las tarjetas se separen. */
@@ -102,10 +107,10 @@
 
   /* Paneles "invertidos" (La plataforma, el CTA final, la burbuja del hero):
      oscuros en los dos temas. No usar ink-900 para esto, que se invierte. */
-  --color-contrast: #0b0b0b;
+  --color-contrast: #0e2a1f;
 
   /* Segundo tono del degradé del hero. */
-  --color-glow: #f7fbe6;
+  --color-glow: #f4f1e8;
 
   --radius-card: 1rem;
 
@@ -138,21 +143,23 @@ html {
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --color-surface: #0f0f0f;
-  --color-surface-muted: #151515;
-  --color-card: #1a1a1a;
-  --color-contrast: #1a1a1a;
-  --color-glow: #0f0f0f;
+  /* Verde monte: la base y su sección alterna se distinguen a simple vista;
+     los paneles "invertidos" (La plataforma) van un escalón más oscuros. */
+  --color-surface: #0b2219;
+  --color-surface-muted: #10301f;
+  --color-card: #143a28;
+  --color-contrast: #06160f;
+  --color-glow: #0b2219;
 
-  --color-ink-900: #e5e5e5;
-  --color-ink-700: #c9c9c9;
-  --color-ink-500: #9ca3af;
+  --color-ink-900: #eef2ec;
+  --color-ink-700: #d0dad3;
+  --color-ink-500: #a7b8ad;
 
   --wordmark-accent: #d4f56a;
 
-  --color-brand-50: #1a1e0b;
-  --color-brand-100: #222812;
-  --color-brand-200: #313a12;
+  --color-brand-50: #183420;
+  --color-brand-100: #21421f;
+  --color-brand-200: #33561f;
   --color-brand-600: #c8ee55;
   --color-brand-700: #d4f56a;
   --color-brand-800: #e1f69c;
@@ -379,11 +386,11 @@ html {
 .js [data-reveal]:not(.reveal-done),
 .js [data-reveal-stagger]:not(.reveal-done) > * {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition:
-    opacity 0.6s var(--ease-out),
-    transform 0.6s var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 70ms);
+    opacity 0.45s var(--ease-out),
+    transform 0.45s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 50ms);
 }
 
 /* Grillas pegadas con gap de 1px (La plataforma): desplazar las celdas dejaría

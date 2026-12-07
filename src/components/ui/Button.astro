@@ -5,7 +5,8 @@
  */
 interface Props {
   href: string;
-  variant?: "primary" | "secondary" | "ghost";
+  /** `inverse` / `outline-inverse`: para fondos lima (CTA final). */
+  variant?: "primary" | "secondary" | "ghost" | "inverse" | "outline-inverse";
   size?: "md" | "lg";
   class?: string;
   /** Los links a la app son externos: van con rel por seguridad. */
@@ -36,6 +37,10 @@ const variants = {
   secondary:
     "bg-card text-ink-900 border border-ink-900/12 shadow-[0_1px_2px_rgba(11,11,11,0.06)] hover:border-ink-900/25 hover:bg-ink-900/[0.02]",
   ghost: "text-ink-700 hover:text-ink-900 hover:bg-ink-900/[0.04]",
+  inverse:
+    "bg-[#0e2a1f] text-white shadow-[0_1px_2px_rgba(11,11,11,0.12),0_10px_24px_-10px_rgba(14,42,31,0.6)] hover:-translate-y-px hover:bg-[#163a2b]",
+  "outline-inverse":
+    "border border-[#0e2a1f]/25 text-on-brand hover:border-[#0e2a1f]/50 hover:bg-[#0e2a1f]/[0.06]",
 };
 ---
 

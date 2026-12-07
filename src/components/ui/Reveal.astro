@@ -25,11 +25,13 @@
         // transiciones propias (hover) vuelvan a ser las de cada componente.
         if (!el.hasAttribute("data-seq")) {
           const items = el.hasAttribute("data-reveal-stagger") ? el.children.length : 1;
-          setTimeout(() => el.classList.add("reveal-done"), 650 + items * 70);
+          setTimeout(() => el.classList.add("reveal-done"), 500 + items * 50);
         }
       }
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+    // Arranca un poco antes de que el bloque entre en pantalla: con scroll
+    // rápido, antes se veían secciones vacías o apagadas por un momento.
+    { rootMargin: "0px 0px 15% 0px", threshold: 0 },
   );
 
   targets.forEach((el) => observer.observe(el));
