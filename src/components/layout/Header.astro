@@ -2,7 +2,6 @@
 import { NAV } from "../../data/content";
 import { CTA, SITE } from "../../data/site";
 import Button from "../ui/Button.astro";
-import Icon from "../ui/Icon.astro";
 import ThemeToggle from "../ui/ThemeToggle.astro";
 import ThemeTrigger from "../ui/ThemeTrigger.astro";
 
@@ -65,7 +64,26 @@ import Wordmark from "../ui/Wordmark.astro";
       aria-controls="nav-mobile"
       aria-label="Abrir menú"
     >
-      <Icon name="menu" size={24} />
+      {/*
+        Ícono propio (no `<Icon name="menu">`) para poder animar cada línea:
+        con el menú abierto las de arriba y abajo se cruzan en una X y la del
+        medio desaparece. Lo maneja el CSS de abajo con `aria-expanded`.
+      */}
+      <svg
+        class="burger"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path class="burger-top" d="M4 6h16" />
+        <path class="burger-mid" d="M4 12h16" />
+        <path class="burger-bot" d="M4 18h16" />
+      </svg>
     </button>
   </nav>
 
@@ -102,6 +120,39 @@ import Wordmark from "../ui/Wordmark.astro";
   {/* Fuera del menú mobile a propósito: ver el comentario en ThemeToggle.astro. */}
   <ThemeToggle />
 </header>
+
+<style>
+  .burger path {
+    transition:
+      transform 220ms cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 150ms ease;
+  }
+  /* Cada línea gira sobre su propio centro y después baja/sube al centro del ícono. */
+  .burger-top {
+    transform-origin: 12px 6px;
+  }
+  .burger-mid {
+    transform-origin: 12px 12px;
+  }
+  .burger-bot {
+    transform-origin: 12px 18px;
+  }
+  [aria-expanded="true"] .burger-top {
+    transform: translateY(6px) rotate(45deg);
+  }
+  [aria-expanded="true"] .burger-mid {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  [aria-expanded="true"] .burger-bot {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .burger path {
+      transition: none;
+    }
+  }
+</style>
 
 <script>
   // JS del menú mobile (el otro script del sitio es el del selector de tema,
