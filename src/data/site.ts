@@ -38,8 +38,8 @@ export const SITE = {
   },
   /** Dejar en null los que todavía no existan: no se renderiza el link. */
   social: {
-    linkedin: "https://www.linkedin.com/company/bunaai",
-    instagram: null,
+    linkedin: null,
+    instagram: "https://www.instagram.com/bunaai.arg/",
     x: null,
     youtube: null,
   },
