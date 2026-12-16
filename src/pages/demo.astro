@@ -4,34 +4,37 @@ import Breadcrumbs from "../components/ui/Breadcrumbs.astro";
 import Section from "../components/ui/Section.astro";
 import Button from "../components/ui/Button.astro";
 import Icon from "../components/ui/Icon.astro";
-import { SITE, whatsappLink } from "../data/site";
+import { SITE, TRIAL_DAYS, whatsappLink } from "../data/site";
 import { breadcrumbSchema } from "../data/schema";
 
 const crumbs = [
   { name: "Inicio", path: "/" },
-  { name: "Demo", path: "/demo" },
+  { name: "Prueba gratis", path: "/demo" },
 ];
 
 const agenda = [
-  "Qué parte de tu operación está hoy en WhatsApp y dónde se traba",
-  "Una automatización tuya construida en vivo, con tus casos reales",
-  "Qué hace falta para conectar tu tienda y tu número",
-  "Si BunaAI te sirve hoy o te conviene esperar: te lo decimos derecho",
+  "Vemos qué parte de tu operación está hoy en WhatsApp y dónde se traba",
+  "Armamos una automatización tuya en vivo, con tus casos reales",
+  "Te decimos qué hace falta para conectar tu tienda y tu número",
+  `Te dejamos la cuenta activa ${TRIAL_DAYS} días para usarla con tus clientes`,
+  "Y si todavía te conviene esperar, te lo decimos derecho",
 ];
 
 /**
  * WhatsApp es el canal principal: es donde ya está el cliente y donde
  * respondemos más rápido. El email queda como alternativa.
  */
-const whatsapp = whatsappLink("Hola, quiero ver una demo de BunaAI.");
+const whatsapp = whatsappLink(
+  `Hola, quiero probar BunaAI ${TRIAL_DAYS} días gratis.`,
+);
 
-const asunto = encodeURIComponent("Quiero ver una demo de BunaAI");
+const asunto = encodeURIComponent(`Quiero probar BunaAI ${TRIAL_DAYS} días gratis`);
 const mailto = `mailto:${SITE.email}?subject=${asunto}`;
 ---
 
 <Layout
-  title="Agendá una demo de BunaAI | Te la armamos con tus casos"
-  description="Media hora, sin presentación genérica: construimos una automatización con tus casos reales y te decimos con franqueza si BunaAI te sirve hoy."
+  title={`Probá BunaAI ${TRIAL_DAYS} días gratis | Lo armamos con tus casos`}
+  description={`En una llamada de media hora armamos tu primera automatización y te activamos ${TRIAL_DAYS} días gratis, sin tarjeta. Si no te sirve, no pagás nada.`}
   schema={[breadcrumbSchema(crumbs)]}
 >
   <Breadcrumbs items={crumbs} />
@@ -40,19 +43,19 @@ const mailto = `mailto:${SITE.email}?subject=${asunto}`;
     <div class="grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
       <div class="max-w-2xl">
         <p class="text-sm font-semibold tracking-wide text-brand-600 uppercase">
-          Demo
+          Prueba gratis
         </p>
         <h1 class="mt-4 text-[2.2rem] leading-[1.1] sm:text-[2.7rem]">
-          Media hora con tus casos, no con una presentación
+          Probalo {TRIAL_DAYS} días gratis, con tu negocio
         </h1>
         <p class="mt-6 text-lg leading-relaxed text-ink-700">
-          No tenemos un deck. Nos contás qué pasa hoy en tu WhatsApp y armamos
-          una automatización tuya en vivo, para que veas exactamente cómo
-          funciona con tu negocio.
+          Arrancamos con una llamada de media hora: nos contás qué pasa hoy en
+          tu WhatsApp, armamos juntos tu primera automatización y te dejamos la
+          prueba activada. Sin tarjeta: si no te sirve, no pagás nada.
         </p>
 
         <h2 class="mt-12 font-sans text-lg font-semibold text-ink-900">
-          Qué vemos
+          Qué hacemos en la llamada
         </h2>
         <ul class="mt-5 space-y-3.5">
           {
@@ -91,8 +94,8 @@ const mailto = `mailto:${SITE.email}?subject=${asunto}`;
         </div>
 
         <p class="mt-5 text-center text-[0.9rem] text-ink-500">
-          Si te sirve, te creamos la cuenta y activás el plan desde
-          Configuración, con Mercado Pago.
+          Si querés seguir, activás el plan desde Configuración, con Mercado
+          Pago. Si no, tu cuenta se pausa y listo.
         </p>
       </div>
     </div>

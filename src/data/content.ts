@@ -22,7 +22,7 @@ export const HERO = {
     "Cada cambio queda versionado y se puede revertir",
   ],
   tryAgent: "Probá nuestro agente en WhatsApp",
-  note: "Demo de media hora con tus casos reales, sin compromiso. O hablale ahora a nuestro agente, hecho con BunaAI.",
+  note: "Te lo dejamos andando en una llamada de media hora, con tus casos reales. Sin tarjeta: si no te sirve, no pagás nada.",
 } as const;
 
 /**
@@ -432,5 +432,5 @@ export const TRY_WHATSAPP = {
 export const FINAL_CTA = {
   title: "Contale a BunaAI qué necesitás que haga tu negocio",
   subtitle:
-    "En una demo de media hora armamos en vivo tu primera automatización, con tus casos reales.",
+    "En una llamada de media hora armamos juntos tu primera automatización y te activamos 15 días gratis. Sin tarjeta.",
 } as const;

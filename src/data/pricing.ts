@@ -148,9 +148,9 @@ export const PLANS = [
 ] as const;
 
 /**
- * Planes que no arrancan con la demo sino con una charla por WhatsApp:
+ * Planes que no arrancan con la llamada de prueba sino con una charla por WhatsApp:
  * Business se arma según la operación de cada cliente y hoy los varios
- * números se configuran con nosotros. El resto va a "Pedir una demo".
+ * números se configuran con nosotros. El resto va a la prueba gratis (`CTA.primary`).
  */
 const SALES_PLANS: readonly string[] = ["business"];
 
@@ -229,9 +229,9 @@ export const PLAN_COMPARISON: {
 
 export const PRICING_FAQS = [
   {
-    question: "¿Puedo verlo antes de pagar?",
+    question: "¿Puedo probarlo antes de pagar?",
     answer:
-      "Sí: se empieza con una demo de media hora, sin compromiso, donde armamos en vivo una automatización con tus casos reales. Si te sirve, te creamos la cuenta y activás el plan desde Configuración, con Mercado Pago. Si no es para vos todavía, te lo decimos.",
+      "Sí: tenés 15 días gratis, sin poner una tarjeta y con crédito de IA de regalo para usarlo de verdad. La prueba la activamos juntos en una llamada de media hora, donde armamos tu primera automatización con tus casos reales. Si te sirve, activás el plan desde Configuración, con Mercado Pago. Si no, no pagás nada: cuando termina la prueba, tu cuenta se pausa.",
   },
   {
     question: "¿Cómo se paga?",

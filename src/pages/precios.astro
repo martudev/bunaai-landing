@@ -8,6 +8,7 @@ import FinalCta from "../components/sections/FinalCta.astro";
 import Section from "../components/ui/Section.astro";
 import Icon from "../components/ui/Icon.astro";
 import { PLANS, CURRENCY, PRICING_FAQS, formatUsd } from "../data/pricing";
+import { TRIAL_DAYS } from "../data/site";
 import { breadcrumbSchema, faqSchema, softwareSchema } from "../data/schema";
 
 const prices = PLANS.map((plan) => plan.priceUsd);
@@ -53,7 +54,8 @@ const incluido = [
         Precios simples, sin sorpresas a fin de mes
       </h1>
       <p class="mt-6 text-lg leading-relaxed text-ink-700 md:text-xl">
-        El plan incluye la infraestructura. La IA se paga aparte, por lo que
+        Los primeros {TRIAL_DAYS} días son gratis y sin tarjeta. El plan incluye la
+        infraestructura. La IA se paga aparte, por lo que
         uses y al costo exacto del proveedor, sin margen. Podés cambiar de plan
         o darte de baja cuando quieras.
       </p>
@@ -95,6 +97,6 @@ const incluido = [
 
   <FinalCta
     title="Miralo funcionando con tus casos"
-    subtitle="En una demo de media hora armamos una automatización tuya en vivo. Si te sirve, te creamos la cuenta y activás el plan con Mercado Pago."
+    subtitle={`En una llamada de media hora armamos juntos una automatización tuya y te activamos ${TRIAL_DAYS} días gratis. Si te sirve, activás el plan con Mercado Pago.`}
   />
 </Layout>

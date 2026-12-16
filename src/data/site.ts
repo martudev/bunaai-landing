@@ -51,14 +51,21 @@ export function whatsappLink(text: string) {
 }
 
 /**
+ * Días de prueba de una cuenta nueva, sin tarjeta. Tiene que coincidir con el
+ * default de `users.trial_ends_at` (buna-api/sql/2026-10-19_billing.sql).
+ */
+export const TRIAL_DAYS = 15;
+
+/**
  * Etiquetas de los CTAs, centralizadas para poder testear variantes.
  *
- * Por ahora no hay registro abierto: se entra con una demo, después creamos
- * la cuenta nosotros y el cliente activa el plan desde Configuración con
- * Mercado Pago. Por eso el CTA principal es la demo (`SITE.app.register` está comentado).
+ * El registro NO está abierto, a propósito: cada cuenta cuesta plata en
+ * servidores. La prueba gratis se activa en una llamada, donde creamos la
+ * cuenta nosotros. Por eso el CTA lleva a /demo y no a un registro
+ * (`SITE.app.register` está comentado), y los textos tienen que decirlo.
  */
 export const CTA = {
-  primary: { label: "Pedir una demo", href: "/demo" },
+  primary: { label: `Probalo ${TRIAL_DAYS} días gratis`, href: "/demo" },
   secondary: {
     label: "Escribinos por WhatsApp",
     href: whatsappLink("Hola, tengo una consulta sobre BunaAI."),
