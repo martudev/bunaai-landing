@@ -22,7 +22,7 @@ export const HERO = {
     "Cada cambio queda versionado y se puede revertir",
   ],
   tryAgent: "Probá nuestro agente en WhatsApp",
-  note: "Te lo dejamos andando en una llamada de media hora, con tus casos reales. Sin tarjeta: si no te sirve, no pagás nada.",
+  note: "Te lo dejamos andando en una llamada de media hora, con tus casos reales. Sin tarjeta y sin costo de implementación: si no te sirve, no pagás nada.",
 } as const;
 
 /**
@@ -351,6 +351,31 @@ export const WHATSAPP_CONNECTION = {
   note: "Si usás WhatsApp Business, podés empezar con QR y pasarte a la API oficial cuando quieras, con el mismo número.",
 } as const;
 
+/**
+ * Conexión con Claude (el MCP de BunaAI: docs/mcp-oauth-fase3.md). Está en todos
+ * los planes. Ojo con lo que se promete: los cambios que se piden desde Claude
+ * no gastan crédito de IA de BunaAI, pero las pruebas automáticas y el bot sí.
+ */
+export const CLAUDE_CONNECTION = {
+  eyebrow: "Nuevo · Conexión con Claude",
+  title: "¿Ya usás Claude? Manejá BunaAI desde ahí",
+  subtitle:
+    "Con nuestro MCP, el conector que une las dos cosas, le pedís a Claude los cambios de tu bot en el mismo chat que ya usás todos los días.",
+  points: [
+    "Claude trabaja sobre un borrador: lo que ya está funcionando no se toca.",
+    "Cuando te gusta, queda guardado como una versión nueva y la publicás vos.",
+    "Los cambios que pedís por ahí usan tu cuenta de Claude, no tu crédito de IA de BunaAI. Solo las pruebas automáticas lo usan.",
+    "Se conecta iniciando sesión en BunaAI, sin copiar claves.",
+  ],
+  badge: "Disponible en todos los planes",
+  chat: {
+    label: "Claude, conectado a BunaAI",
+    user: "Agregale a mi bot que los jueves hay 20% off pagando por transferencia.",
+    steps: ["Leí cómo responde hoy tu bot", "Agregué la promo de los jueves", "Lo guardé como versión 13"],
+    reply: "Listo. Cuando quieras, publicala desde Versiones en tu panel.",
+  },
+} as const;
+
 export const FAQS = [
   {
     question: "¿Necesito saber programar para usar BunaAI?",
@@ -376,6 +401,11 @@ export const FAQS = [
     question: "¿En qué se diferencia de un chatbot común o de ManyChat?",
     answer:
       "Un chatbot configurable te deja cambiar lo que su panel previó: mensajes, horarios, algunas reglas. Con BunaAI cambiás cualquier comportamiento describiéndolo, incluso cosas que nadie anticipó, y cada cambio queda versionado y se puede revertir. No estás configurando nuestro producto: estás construyendo el tuyo.",
+  },
+  {
+    question: "¿Puedo usar BunaAI desde Claude?",
+    answer:
+      "Sí, en cualquier plan. BunaAI tiene un MCP, un conector para usar tu cuenta desde Claude (claude.ai, Claude Desktop o Claude Code). Lo agregás desde Claude, iniciás sesión en BunaAI y le pedís los cambios ahí. Claude trabaja sobre un borrador y guarda una versión nueva, que publicás vos desde el panel. Esos cambios usan tu cuenta de Claude y no tu crédito de IA de BunaAI, salvo las pruebas automáticas. Es una opción más: el agente del panel sigue estando.",
   },
   {
     question: "¿Qué pasa si el agente responde algo que no quiero?",
@@ -432,5 +462,5 @@ export const TRY_WHATSAPP = {
 export const FINAL_CTA = {
   title: "Contale a BunaAI qué necesitás que haga tu negocio",
   subtitle:
-    "En una llamada de media hora armamos juntos tu primera automatización y te activamos 15 días gratis. Sin tarjeta.",
+    "En una llamada de media hora armamos juntos tu primera automatización y te activamos 15 días gratis. Sin tarjeta y sin costo de implementación.",
 } as const;

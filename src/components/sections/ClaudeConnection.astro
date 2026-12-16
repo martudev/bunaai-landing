@@ -1,0 +1,80 @@
+---
+/**
+ * Conexión con Claude: usar BunaAI desde el Claude del cliente, con nuestro MCP.
+ * A la izquierda una charla de ejemplo (misma secuencia `.seq` que la demo del
+ * hero); a la derecha, qué implica. Sin logo de Claude: no es una alianza.
+ */
+import { CLAUDE_CONNECTION as C } from "../../data/content";
+import Section from "../ui/Section.astro";
+import Icon from "../ui/Icon.astro";
+---
+
+<Section id="claude">
+  <div data-reveal class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <div class="lg:order-2">
+      <p class="mb-3 text-sm font-semibold tracking-wide text-brand-600 uppercase">
+        {C.eyebrow}
+      </p>
+      <h2 class="text-3xl text-ink-900 md:text-4xl">{C.title}</h2>
+      <p class="mt-5 text-lg leading-relaxed text-ink-700">{C.subtitle}</p>
+
+      <ul class="mt-7 grid gap-3.5">
+        {
+          C.points.map((point) => (
+            <li class="flex items-start gap-3 text-[0.98rem] leading-relaxed text-ink-700">
+              <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
+                <Icon name="check" size={13} />
+              </span>
+              {point}
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-8 inline-flex rounded-full bg-brand-100 px-3.5 py-1.5 text-sm font-semibold text-brand-700">
+        {C.badge}
+      </p>
+    </div>
+
+    {/* Charla de ejemplo, decorativa: el texto real de la sección está al lado. */}
+    <div aria-hidden="true" data-seq class="mx-auto w-full max-w-md lg:order-1">
+      <div
+        class="overflow-hidden rounded-2xl border border-ink-900/10 bg-card shadow-[0_1px_2px_rgba(11,11,11,0.04),0_24px_60px_-24px_rgba(11,11,11,0.22)]"
+      >
+        <div class="flex items-center gap-2.5 border-b border-ink-900/8 px-5 py-3.5 text-sm font-semibold text-ink-900">
+          <span class="text-brand-600"><Icon name="plug" size={17} /></span>
+          {C.chat.label}
+        </div>
+        <div class="space-y-4 p-5">
+          <p
+            class="seq ml-auto max-w-[88%] rounded-xl rounded-br-sm bg-surface-muted px-4 py-3 text-[0.92rem] leading-snug text-ink-900"
+            style="--d: 200ms"
+          >
+            {C.chat.user}
+          </p>
+          <ul class="space-y-2.5">
+            {
+              C.chat.steps.map((step, i) => (
+                <li
+                  class="seq flex items-center gap-2.5 text-[0.88rem] text-ink-700"
+                  style={`--d: ${1000 + i * 600}ms`}
+                >
+                  <span class="flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-on-brand">
+                    <Icon name="check" size={12} />
+                  </span>
+                  {step}
+                </li>
+              ))
+            }
+          </ul>
+          <p
+            class="seq border-t border-ink-900/8 pt-4 text-[0.92rem] leading-snug font-medium text-ink-900"
+            style="--d: 2900ms"
+          >
+            {C.chat.reply}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>

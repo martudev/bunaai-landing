@@ -78,6 +78,7 @@ export function softwareSchema(opts: {
       "Recuperación de carritos abandonados",
       "Integración con Tiendanube",
       "Atención por Telegram",
+      "Conexión con Claude (MCP)",
       "Integraciones a medida por API y webhooks",
       "Versionado y rollback de automatizaciones",
       "Historial de cambios y vuelta atrás en un click",

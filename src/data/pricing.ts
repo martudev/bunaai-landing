@@ -87,6 +87,7 @@ export const PLANS = [
       "Un negocio que quiere dejar de responder a mano las mismas diez preguntas.",
     features: [
       "Agente de IA que arma y cambia tu bot",
+      "Conexión con Claude (MCP)",
       "1 número de WhatsApp",
       "Integración con Tiendanube",
       "Recuperación de carritos abandonados",
@@ -195,6 +196,7 @@ export const PLAN_COMPARISON: {
     rows: [
       { feature: "Números de WhatsApp", values: ["1", "1", "Varios"] },
       { feature: "Integración con Tiendanube", values: [true, true, true] },
+      { feature: "Conexión con Claude (MCP)", values: [true, true, true] },
       { feature: "Alertas por WhatsApp, email y Slack", values: [false, true, true] },
       { feature: "Conexión con tus propios sistemas (ERP, CRM)", values: [false, false, true] },
     ],
@@ -221,6 +223,7 @@ export const PLAN_COMPARISON: {
     group: "Equipo y soporte",
     rows: [
       { feature: "Usuarios para tu equipo, con permisos", values: [false, "Hasta 5", "Ilimitados"] },
+      { feature: "Implementación inicial, en una llamada", values: ["Sin costo", "Sin costo", "Sin costo"] },
       { feature: "Implementación a medida de tus procesos", values: [false, false, true] },
       { feature: "Soporte", values: ["Email y WhatsApp", "Prioritario", "Canal directo"] },
     ],
@@ -232,6 +235,11 @@ export const PRICING_FAQS = [
     question: "¿Puedo probarlo antes de pagar?",
     answer:
       "Sí: tenés 15 días gratis, sin poner una tarjeta y con crédito de IA de regalo para usarlo de verdad. La prueba la activamos juntos en una llamada de media hora, donde armamos tu primera automatización con tus casos reales. Si te sirve, activás el plan desde Configuración, con Mercado Pago. Si no, no pagás nada: cuando termina la prueba, tu cuenta se pausa.",
+  },
+  {
+    question: "¿Cobran la implementación?",
+    answer:
+      "No. En la llamada de media hora armamos juntos tu primera automatización y la dejamos andando, sin costo. Después la cambiás vos cuando quieras, pidiéndoselo al agente. Si necesitás algo a medida, como conectar un sistema propio, va con el plan Business: definimos el alcance y el precio con vos antes de empezar.",
   },
   {
     question: "¿Cómo se paga?",
