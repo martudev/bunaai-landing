@@ -12,7 +12,7 @@ La API de Buna conecta el **WhatsApp oficial de tu negocio** con tus sistemas: m
 
 ## 1. Creá tu cuenta y conectá el número
 
-1. Registrate en [app.buna.ai](https://app.buna.ai) y elegí un plan.
+1. Pedí tu cuenta [por WhatsApp](https://wa.me/5491127114052?text=Hola%2C%20quiero%20acceso%20a%20la%20API%20de%20WhatsApp%20de%20Buna.): por ahora las creamos nosotros. Te llega un email para elegir tu contraseña; al entrar a [app.buna.ai](https://app.buna.ai) aceptás los términos y pagás el plan en **WhatsApp → Plan y pago**.
 2. En **WhatsApp → Inicio**, tocá **Conectar** y seguí los pasos de Meta con la cuenta de Facebook del negocio. Si ya usás WhatsApp Business en el celular, el número sigue ahí ([cómo funciona](coexistencia)).
 3. En **WhatsApp → API y MCP**, creá una clave de API. Se muestra una sola vez: guardala en un lugar seguro.
 
