@@ -9,7 +9,7 @@ interface Props {
   class?: string;
 }
 const { class: extra } = Astro.props;
-const DEFAULTS = { marketing: 300, utility: 500, replies: 1500 };
+const DEFAULTS = { marketing: 200, utility: 300, replies: 1000 };
 const first = estimateMetaCost(DEFAULTS);
 const free = META_RATES.freeRepliesPerMonth.toLocaleString("es-AR");
 const fields = [
