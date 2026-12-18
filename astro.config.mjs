@@ -31,7 +31,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       // La 404 no debe indexarse y no aporta nada al sitemap.
-      filter: (page) => !page.includes("/404"),
+      // La doc vive en docs.buna.ai (vercel.json): no va en el sitemap de www.
+      filter: (page) => !page.includes("/404") && !page.includes("/docs"),
       changefreq: "weekly",
       lastmod: new Date(),
     }),

@@ -1,0 +1,59 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/sections/Hero.astro";
+import Problems from "../components/sections/Problems.astro";
+import Contrast from "../components/sections/Contrast.astro";
+import HowItWorks from "../components/sections/HowItWorks.astro";
+import UseCases from "../components/sections/UseCases.astro";
+import Platform from "../components/sections/Platform.astro";
+import Integrations from "../components/sections/Integrations.astro";
+import WhatsappConnection from "../components/sections/WhatsappConnection.astro";
+import ClaudeConnection from "../components/sections/ClaudeConnection.astro";
+import TryOnWhatsapp from "../components/sections/TryOnWhatsapp.astro";
+import Comparison from "../components/sections/Comparison.astro";
+import Pricing from "../components/sections/Pricing.astro";
+import Faq from "../components/sections/Faq.astro";
+import FinalCta from "../components/sections/FinalCta.astro";
+import { FAQS } from "../data/content";
+import { PLANS, CURRENCY } from "../data/pricing";
+import { faqSchema, softwareSchema } from "../data/schema";
+
+const prices = PLANS.map((plan) => plan.priceUsd);
+
+// El FAQPage es lo que puede hacer que la home aparezca en la SERP con las
+// preguntas desplegadas, que ocupa más alto y sube el CTR.
+const schema = [
+  softwareSchema({
+    lowPrice: Math.min(...prices),
+    highPrice: Math.max(...prices),
+    currency: CURRENCY,
+    offerCount: prices.length,
+  }),
+  faqSchema(FAQS),
+];
+---
+
+<Layout
+  title="BunaAI | Agentes de IA y automatizaciones para WhatsApp"
+  description="Contale a BunaAI qué necesitás que haga tu negocio y ella lo construye y lo opera. Agentes de IA y automatizaciones para WhatsApp, con Tiendanube."
+  schema={schema}
+>
+  <Hero />
+  <Problems />
+  <Contrast />
+  <HowItWorks />
+  <UseCases />
+  <Platform />
+  <Integrations />
+  <WhatsappConnection />
+  <ClaudeConnection />
+  <TryOnWhatsapp />
+  <Comparison />
+  <Pricing compact tone="default" />
+  <Faq
+    faqs={FAQS}
+    subtitle="¿Te quedó alguna duda? Escribinos por email o por WhatsApp."
+    tone="muted"
+  />
+  <FinalCta />
+</Layout>

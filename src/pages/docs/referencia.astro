@@ -1,0 +1,125 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import spec from "../../../public/docs/openapi.json";
+
+/*
+  Sale de public/docs/openapi.json (buna-api src/api/openapi.ts, exportado con
+  scripts/export-docs.ts): la lista de endpoints no se escribe a mano.
+*/
+type Op = {
+  tags: string[];
+  summary: string;
+  description?: string;
+  operationId: string;
+  "x-buna-scope": string;
+  parameters?: { name: string; in: string; description?: string; required?: boolean }[];
+  requestBody?: { content: { "application/json": { schema: { $ref?: string } } } };
+  responses: Record<string, { description?: string; $ref?: string }>;
+};
+
+const ops = Object.entries(spec.paths as Record<string, Record<string, Op>>).flatMap(([path, methods]) =>
+  Object.entries(methods).map(([method, op]) => ({ path, method: method.toUpperCase(), op })),
+);
+const tags = spec.tags.map((t) => t.name);
+const schemaName = (op: Op) => op.requestBody?.content["application/json"].schema.$ref?.split("/").pop();
+const okCode = (op: Op) => Object.keys(op.responses).find((c) => c.startsWith("2"));
+const errCodes = (op: Op) => Object.keys(op.responses).filter((c) => !c.startsWith("2"));
+/** `código` → <code>, con el resto escapado (los textos vienen de la spec). */
+const md = (s = "") =>
+  s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+const anchor = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+---
+
+<DocsLayout
+  title="Endpoints"
+  description="Todos los endpoints de la API de WhatsApp de Buna (v1): mensajes, plantillas, conversaciones, contactos, archivos y webhooks."
+>
+  <p>
+    URL base <code>{spec.servers[0].url}</code>. Todas las rutas piden la clave en <code>Authorization: Bearer</code>
+    (<a href="autenticacion">Autenticación</a>). La especificación completa, con todos los campos, está en
+    <a href="openapi.json">openapi.json</a> (OpenAPI 3.1): la podés importar en Postman, Insomnia o un generador de clientes.
+  </p>
+
+  <ul>
+    {tags.map((t) => <li><a href={`#${anchor(t)}`}>{t}</a></li>)}
+  </ul>
+
+  {
+    tags.map((tag) => (
+      <>
+        <h2 id={anchor(tag)}>{tag}</h2>
+        {ops
+          .filter((o) => o.op.tags.includes(tag))
+          .map(({ path, method, op }) => (
+            <section class="endpoint">
+              <h3 id={op.operationId}>
+                <span class={`verb verb-${method.toLowerCase()}`}>{method}</span> <code>{path}</code>
+              </h3>
+              <p>
+                <strong set:html={`${md(op.summary)}.`} /> <span set:html={md(op.description)} />
+              </p>
+              <p class="facts">
+                Permiso <code>{op["x-buna-scope"]}</code>
+                {schemaName(op) && (
+                  <>
+                    {" "}· Cuerpo <code>{schemaName(op)}</code>
+                  </>
+                )}
+                {" "}· Responde <code>{okCode(op)}</code>
+                {errCodes(op).length > 0 && <> · Errores {errCodes(op).join(", ")}</>}
+              </p>
+              {op.parameters && op.parameters.length > 0 && (
+                <ul class="params">
+                  {op.parameters.map((p) => (
+                    <li>
+                      <code>{p.name}</code> <span class="where">({p.in === "path" ? "en la ruta" : p.in === "query" ? "query" : "header"})</span>
+                      {p.description && <> — <span set:html={md(p.description)} /></>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+      </>
+    ))
+  }
+</DocsLayout>
+
+<style>
+  .endpoint {
+    margin-top: 1.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink-900) 8%, transparent);
+    padding-top: 0.25rem;
+  }
+  .verb {
+    display: inline-block;
+    min-width: 3.6rem;
+    border-radius: 0.35rem;
+    padding: 0.05rem 0.4rem;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    vertical-align: middle;
+    background: color-mix(in srgb, var(--color-ink-900) 8%, transparent);
+    color: var(--color-ink-900);
+  }
+  .verb-get {
+    background: color-mix(in srgb, var(--color-brand-500) 55%, transparent);
+  }
+  .verb-delete {
+    background: color-mix(in srgb, #e5484d 25%, transparent);
+  }
+  .facts,
+  .where {
+    font-size: 0.88rem;
+    color: var(--color-ink-500);
+  }
+  .params {
+    font-size: 0.92rem;
+  }
+</style>

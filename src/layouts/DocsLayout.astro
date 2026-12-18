@@ -1,0 +1,203 @@
+---
+/**
+ * Layout de docs.buna.ai: barra con la marca, menú lateral y el texto con
+ * estilos de lectura. Sirve para páginas .md (frontmatter: title, description)
+ * y .astro (props).
+ */
+import "../styles/global.css";
+import { SITE } from "../data/site";
+import { DOCS_NAV, docsCanonical } from "../data/docs";
+import Wordmark from "../components/ui/Wordmark.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  frontmatter?: { title: string; description: string };
+}
+
+const title = Astro.props.frontmatter?.title ?? Astro.props.title ?? "Documentación";
+const description = Astro.props.frontmatter?.description ?? Astro.props.description ?? "";
+const slug = Astro.url.pathname.replace(/^\/docs\/?/, "").replace(/\/$/, "");
+const canonical = docsCanonical(Astro.url.pathname);
+const ogImage = new URL(SITE.ogImage, SITE.url).href;
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e2a1f" />
+    <script is:inline>
+      (function () {
+        var p = "system";
+        try {
+          var s = localStorage.getItem("theme");
+          if (s === "light" || s === "dark") p = s;
+        } catch (e) {}
+        if (p === "dark" || (p === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches))
+          document.documentElement.setAttribute("data-theme", "dark");
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/WorkSans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{`${title} · Docs de la API de WhatsApp · Buna`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+  </head>
+
+  <body>
+    <a href="#contenido" class="sr-only-focusable">Saltar al contenido</a>
+    <header class="sticky top-0 z-50 border-b border-ink-900/8 bg-surface/90 backdrop-blur-md">
+      <nav class="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 sm:px-6" aria-label="Principal">
+        <a href="empezar" class="flex items-center gap-2" aria-label="Documentación de Buna">
+          <Wordmark height={20} />
+          <span class="rounded-full bg-brand-500 px-2 py-0.5 text-xs font-semibold text-on-brand">docs</span>
+        </a>
+        <div class="ml-auto flex items-center gap-4 text-sm">
+          <a href={SITE.url} class="text-ink-700 hover:text-ink-900">buna.ai</a>
+          <a href={SITE.app.login} class="rounded-full bg-ink-900 px-3 py-1.5 font-medium text-surface hover:opacity-90">Entrar</a>
+        </div>
+      </nav>
+    </header>
+
+    <div class="mx-auto flex max-w-7xl gap-10 px-4 sm:px-6">
+      <aside class="hidden w-56 shrink-0 py-8 lg:block">
+        <nav class="sticky top-20 space-y-6 text-sm" aria-label="Documentación">
+          {
+            DOCS_NAV.map((group) => (
+              <div>
+                <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-500">{group.title}</p>
+                <ul class="space-y-1">
+                  {group.pages.map((p) => (
+                    <li>
+                      <a
+                        href={p.slug}
+                        aria-current={p.slug === slug ? "page" : undefined}
+                        class:list={[
+                          "block rounded-lg px-2 py-1 text-ink-700 hover:bg-ink-900/5 hover:text-ink-900",
+                          { "bg-brand-500/30 font-medium text-ink-900": p.slug === slug },
+                        ]}
+                      >
+                        {p.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </nav>
+      </aside>
+
+      <main id="contenido" class="min-w-0 flex-1 py-8 pb-24">
+        <details class="mb-6 rounded-xl border border-ink-900/10 p-3 text-sm lg:hidden">
+          <summary class="cursor-pointer font-medium">Páginas</summary>
+          <ul class="mt-2 space-y-1">
+            {DOCS_NAV.flatMap((g) => g.pages).map((p) => (
+              <li><a href={p.slug} class="block py-1 text-ink-700">{p.title}</a></li>
+            ))}
+          </ul>
+        </details>
+        <article class="doc max-w-3xl">
+          <h1>{title}</h1>
+          <slot />
+        </article>
+      </main>
+    </div>
+  </body>
+</html>
+
+<style>
+  .doc {
+    color: var(--color-ink-700);
+    line-height: 1.7;
+  }
+  .doc :global(h1) {
+    font-size: 2.1rem;
+    line-height: 1.15;
+    color: var(--color-ink-900);
+  }
+  .doc :global(h2) {
+    margin-top: 2.5rem;
+    font-size: 1.4rem;
+    color: var(--color-ink-900);
+    scroll-margin-top: 5rem;
+  }
+  .doc :global(h3) {
+    margin-top: 1.75rem;
+    font-size: 1.1rem;
+    color: var(--color-ink-900);
+    scroll-margin-top: 5rem;
+  }
+  .doc :global(p),
+  .doc :global(ul),
+  .doc :global(ol),
+  .doc :global(pre),
+  .doc :global(table) {
+    margin-top: 1rem;
+  }
+  .doc :global(ul) {
+    list-style: disc;
+    padding-left: 1.4rem;
+  }
+  .doc :global(ol) {
+    list-style: decimal;
+    padding-left: 1.4rem;
+  }
+  .doc :global(li + li) {
+    margin-top: 0.3rem;
+  }
+  .doc :global(strong) {
+    color: var(--color-ink-900);
+    font-weight: 600;
+  }
+  .doc :global(a) {
+    color: var(--color-brand-600);
+    font-weight: 500;
+  }
+  .doc :global(a:hover) {
+    text-decoration: underline;
+  }
+  .doc :global(:not(pre) > code) {
+    border-radius: 0.35rem;
+    background: color-mix(in srgb, var(--color-ink-900) 7%, transparent);
+    padding: 0.1rem 0.35rem;
+    font-size: 0.88em;
+    color: var(--color-ink-900);
+  }
+  .doc :global(pre) {
+    overflow-x: auto;
+    border-radius: 0.75rem;
+    padding: 1rem 1.1rem;
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+  .doc :global(table) {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .doc :global(th),
+  .doc :global(td) {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink-900) 10%, transparent);
+    padding: 0.45rem 0.75rem 0.45rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  .doc :global(th) {
+    color: var(--color-ink-900);
+    font-weight: 600;
+  }
+  .doc :global(blockquote) {
+    margin-top: 1rem;
+    border-left: 3px solid var(--color-brand-500);
+    padding-left: 1rem;
+  }
+</style>

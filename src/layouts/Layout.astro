@@ -16,9 +16,11 @@ interface Props {
   noindex?: boolean;
   /** Schema propio de la página (FAQPage, BreadcrumbList, etc.). */
   schema?: Record<string, unknown>[];
+  /** Qué menú muestra el header: la API (home) o Automatización (el resto). */
+  product?: "api" | "automatizacion";
 }
 
-const { title, description, image, type, noindex = false, schema = [] } = Astro.props;
+const { title, description, image, type, noindex = false, schema = [], product = "automatizacion" } = Astro.props;
 
 // Organization y WebSite van en todas las páginas con el mismo @id: es lo que
 // le permite a Google consolidar la entidad en vez de ver una marca por URL.
@@ -108,7 +110,7 @@ const globalSchema = [organizationSchema(), websiteSchema(), ...schema];
 
   <body>
     <a href="#contenido" class="sr-only-focusable">Saltar al contenido</a>
-    <Header />
+    <Header product={product} />
     <main id="contenido">
       <slot />
     </main>

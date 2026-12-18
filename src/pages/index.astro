@@ -1,59 +1,31 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Hero from "../components/sections/Hero.astro";
-import Problems from "../components/sections/Problems.astro";
-import Contrast from "../components/sections/Contrast.astro";
-import HowItWorks from "../components/sections/HowItWorks.astro";
-import UseCases from "../components/sections/UseCases.astro";
-import Platform from "../components/sections/Platform.astro";
-import Integrations from "../components/sections/Integrations.astro";
-import WhatsappConnection from "../components/sections/WhatsappConnection.astro";
-import ClaudeConnection from "../components/sections/ClaudeConnection.astro";
-import TryOnWhatsapp from "../components/sections/TryOnWhatsapp.astro";
-import Comparison from "../components/sections/Comparison.astro";
-import Pricing from "../components/sections/Pricing.astro";
+import ApiHero from "../components/api/ApiHero.astro";
+import ApiFeatures from "../components/api/ApiFeatures.astro";
+import ApiSteps from "../components/api/ApiSteps.astro";
+import ApiPricing from "../components/api/ApiPricing.astro";
+import ApiFinal from "../components/api/ApiFinal.astro";
 import Faq from "../components/sections/Faq.astro";
-import FinalCta from "../components/sections/FinalCta.astro";
-import { FAQS } from "../data/content";
-import { PLANS, CURRENCY } from "../data/pricing";
-import { faqSchema, softwareSchema } from "../data/schema";
+import { API_FAQS } from "../data/api";
+import { faqSchema } from "../data/schema";
 
-const prices = PLANS.map((plan) => plan.priceUsd);
-
-// El FAQPage es lo que puede hacer que la home aparezca en la SERP con las
-// preguntas desplegadas, que ocupa más alto y sube el CTR.
-const schema = [
-  softwareSchema({
-    lowPrice: Math.min(...prices),
-    highPrice: Math.max(...prices),
-    currency: CURRENCY,
-    offerCount: prices.length,
-  }),
-  faqSchema(FAQS),
-];
+/*
+  Home = la API de WhatsApp en autoservicio (desde 2026-12). El producto de
+  agentes y automatizaciones está en /automatizacion (con /precios, /demo y
+  las páginas de soluciones).
+*/
 ---
 
 <Layout
-  title="BunaAI | Agentes de IA y automatizaciones para WhatsApp"
-  description="Contale a BunaAI qué necesitás que haga tu negocio y ella lo construye y lo opera. Agentes de IA y automatizaciones para WhatsApp, con Tiendanube."
-  schema={schema}
+  title="Buna | API oficial de WhatsApp para tu negocio"
+  description="Mandá y recibí mensajes de WhatsApp desde tu sistema o desde Claude, con tu mismo número. API oficial, webhooks y MCP. Precio fijo en pesos, sin cobro por mensaje."
+  schema={[faqSchema(API_FAQS)]}
+  product="api"
 >
-  <Hero />
-  <Problems />
-  <Contrast />
-  <HowItWorks />
-  <UseCases />
-  <Platform />
-  <Integrations />
-  <WhatsappConnection />
-  <ClaudeConnection />
-  <TryOnWhatsapp />
-  <Comparison />
-  <Pricing compact tone="default" />
-  <Faq
-    faqs={FAQS}
-    subtitle="¿Te quedó alguna duda? Escribinos por email o por WhatsApp."
-    tone="muted"
-  />
-  <FinalCta />
+  <ApiHero />
+  <ApiFeatures />
+  <ApiSteps />
+  <ApiPricing />
+  <Faq faqs={API_FAQS} subtitle="¿Otra duda? Escribinos por email o por WhatsApp." />
+  <ApiFinal />
 </Layout>

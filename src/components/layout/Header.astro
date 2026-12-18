@@ -1,6 +1,14 @@
 ---
-import { NAV } from "../../data/content";
-import { CTA, SITE } from "../../data/site";
+import { NAV as AUTOMATION_NAV } from "../../data/content";
+import { API_CTA, CTA as AUTOMATION_CTA, SITE } from "../../data/site";
+import { API_NAV } from "../../data/api";
+
+interface Props {
+  product?: "api" | "automatizacion";
+}
+const { product = "automatizacion" } = Astro.props;
+const NAV = product === "api" ? API_NAV : AUTOMATION_NAV;
+const CTA = product === "api" ? API_CTA : AUTOMATION_CTA;
 import Button from "../ui/Button.astro";
 import ThemeToggle from "../ui/ThemeToggle.astro";
 import ThemeTrigger from "../ui/ThemeTrigger.astro";

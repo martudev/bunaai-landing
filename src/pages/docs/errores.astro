@@ -1,0 +1,90 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import errors from "../../data/api/errors.json";
+
+/*
+  Sale de buna-api (src/api/errors.ts, con scripts/export-docs.ts). Cada error
+  tiene su ancla (#code): es el `docs_url` que devuelve la API.
+*/
+const GROUPS: [string, string][] = [
+  ["auth", "Credenciales"],
+  ["account", "Cuenta"],
+  ["plan", "Plan"],
+  ["request", "Pedido"],
+  ["whatsapp", "WhatsApp"],
+  ["template", "Plantillas"],
+  ["internal", "Buna"],
+];
+---
+
+<DocsLayout
+  title="Errores"
+  description="Todos los códigos de error de la API y el MCP de WhatsApp de Buna: qué quieren decir y qué hacer."
+>
+  <p>Todos los errores (API, MCP y los <code>message.failed</code> de los webhooks) tienen la misma forma:</p>
+  <pre><code>{`{
+  "error": {
+    "code": "outside_24h_window",
+    "type": "whatsapp",
+    "message": "Pasaron más de 24 h desde el último mensaje de este contacto...",
+    "next_step": "Mandá una plantilla con POST /v1/messages/template.",
+    "retryable": false,
+    "retry_after": null,
+    "details": { "last_message_from_contact_at": "2026-12-16T10:00:00.000Z" },
+    "meta": { "code": 131047, "details": "...", "fbtrace_id": "A1b2..." },
+    "request_id": "req_01J...",
+    "docs_url": "https://docs.buna.ai/errores#outside_24h_window"
+  }
+}`}</code></pre>
+  <ul>
+    <li><strong>Manejá los errores por <code>code</code></strong>: no cambia nunca. Los textos pueden mejorar.</li>
+    <li><code>retryable: true</code> quiere decir que el mismo pedido puede andar más tarde; si viene <code>retry_after</code>, esperá esos segundos.</li>
+    <li>Si el error vino de Meta, <code>meta</code> trae su código original. Un código de Meta que no está en esta lista sale como <code>meta_error</code>.</li>
+    <li>Si nos escribís por un error, pasanos el <code>request_id</code>.</li>
+  </ul>
+
+  {
+    GROUPS.map(([type, label]) => (
+      <>
+        <h2 id={`tipo-${type}`}>{label}</h2>
+        {errors
+          .filter((e) => e.type === type)
+          .map((e) => (
+            <section>
+              <h3 id={e.code}>
+                <code>{e.code}</code> <span class="err-http">HTTP {e.http}</span>
+                {e.retryable && <span class="err-retry">se puede reintentar</span>}
+              </h3>
+              <p>{e.message}</p>
+              <p>
+                <strong>Qué hacer:</strong> {e.next_step}
+              </p>
+              {e.meta_codes.length > 0 && <p class="err-meta">Códigos de Meta: {e.meta_codes.join(", ")}</p>}
+            </section>
+          ))}
+      </>
+    ))
+  }
+</DocsLayout>
+
+<style>
+  .err-http,
+  .err-retry {
+    margin-left: 0.5rem;
+    border-radius: 999px;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    vertical-align: middle;
+    background: color-mix(in srgb, var(--color-ink-900) 7%, transparent);
+    color: var(--color-ink-700);
+  }
+  .err-retry {
+    background: color-mix(in srgb, var(--color-brand-500) 45%, transparent);
+    color: var(--color-ink-900);
+  }
+  .err-meta {
+    font-size: 0.85rem;
+    color: var(--color-ink-500);
+  }
+</style>

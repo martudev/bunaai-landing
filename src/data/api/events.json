@@ -1,0 +1,11 @@
+[
+  "message.received",
+  "message.sent_from_app",
+  "message.sent",
+  "message.delivered",
+  "message.read",
+  "message.failed",
+  "contact.updated",
+  "history.imported",
+  "whatsapp.disconnected"
+]

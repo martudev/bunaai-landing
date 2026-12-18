@@ -1,0 +1,35 @@
+---
+import { API_CTA } from "../../data/site";
+import Section from "../ui/Section.astro";
+import Button from "../ui/Button.astro";
+import Icon from "../ui/Icon.astro";
+---
+
+<Section tone="dark">
+  <div class="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+    <div>
+      <h2 class="text-3xl leading-tight text-white sm:text-4xl">Probá la API con tu número</h2>
+      <p class="mt-4 max-w-xl text-lg text-white/75">
+        Leé la guía de inicio y mandá tu primer mensaje en minutos. Si tenés dudas, te respondemos nosotros, no un bot.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href={API_CTA.primary.href} variant="inverse" size="lg">
+          {API_CTA.primary.label}
+          <Icon name="arrow-right" size={18} />
+        </Button>
+        <Button href={API_CTA.docs.href} variant="outline-inverse" size="lg">{API_CTA.docs.label}</Button>
+      </div>
+    </div>
+    <a
+      href="/automatizacion"
+      class="group rounded-2xl border border-white/15 p-6 text-white transition-colors hover:border-brand-400"
+    >
+      <p class="text-sm font-medium text-brand-300">¿No programás?</p>
+      <p class="mt-2 text-xl font-semibold">Buna Automatización</p>
+      <p class="mt-2 text-white/70">Agentes de IA que atienden, venden y hacen seguimiento por WhatsApp. Los armamos y operamos nosotros.</p>
+      <span class="mt-4 inline-flex items-center gap-1.5 font-medium text-brand-300">
+        Conocelo <Icon name="arrow-right" size={16} />
+      </span>
+    </a>
+  </div>
+</Section>

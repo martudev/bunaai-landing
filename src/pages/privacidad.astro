@@ -15,12 +15,13 @@ import { SITE } from "../data/site";
   heading="Política de privacidad"
   description="Qué datos trata BunaAI, para qué, con quién los comparte y cómo podés acceder a ellos, corregirlos o pedir que se eliminen."
   path="/privacidad"
-  updated="12 de noviembre de 2026"
+  updated="18 de diciembre de 2026"
 >
   <p>
     Esta política explica cómo {SITE.name} trata los datos personales en su sitio web
-    (buna.ai), en su aplicación (app.buna.ai) y al prestar su servicio de automatizaciones
-    y agentes de inteligencia artificial para WhatsApp. Se rige por la Ley N.º 25.326 de
+    (buna.ai), en su aplicación (app.buna.ai) y al prestar sus servicios: automatizaciones y
+    agentes de inteligencia artificial para WhatsApp, y la API y el MCP de WhatsApp
+    (api.buna.ai). Se rige por la Ley N.º 25.326 de
     Protección de los Datos Personales de la República Argentina y su normativa
     complementaria.
   </p>
@@ -72,6 +73,10 @@ import { SITE } from "../data/site";
       Datos que el negocio conecta desde sus propias herramientas, por ejemplo pedidos y
       productos de su tienda online.
     </li>
+    <li>
+      En la API de WhatsApp: si la persona pidió no recibir mensajes de marketing del
+      negocio, y desde cuándo.
+    </li>
   </ul>
 
   <h3>Del sitio web</h3>
@@ -107,6 +112,13 @@ import { SITE } from "../data/site";
     datos de la cuenta de WhatsApp Business del cliente solo para prestarle el servicio.
   </p>
   <p>
+    En la API de WhatsApp, {SITE.name} no genera respuestas con inteligencia artificial: los
+    mensajes se le pasan al cliente por la API, a las direcciones de sus webhooks y a los
+    asistentes que el cliente conecte por MCP (por ejemplo Claude). Lo que pase con esos
+    datos en los sistemas del cliente o en esos asistentes es responsabilidad del cliente y
+    de sus proveedores.
+  </p>
+  <p>
     Para generar respuestas y transcribir audios usamos proveedores de modelos de
     inteligencia artificial (OpenAI y Anthropic) a través de sus servicios empresariales de
     API. Les enviamos solo la información necesaria para cada tarea.
@@ -123,7 +135,8 @@ import { SITE } from "../data/site";
     </li>
     <li>
       <strong>Las integraciones que el cliente decide conectar</strong>, por ejemplo su
-      tienda online.
+      tienda online, sus propios sistemas (por la API y los webhooks) o un asistente de
+      inteligencia artificial conectado por MCP.
     </li>
     <li>
       <strong>Autoridades</strong>, cuando una ley u orden judicial lo exija.
@@ -140,6 +153,11 @@ import { SITE } from "../data/site";
   <h2 id="conservacion">7. Cuánto tiempo los guardamos</h2>
   <ul>
     <li>Mientras la cuenta del cliente esté activa, conservamos los datos necesarios para prestar el servicio.</li>
+    <li>
+      En la API de WhatsApp, los mensajes se borran solos después del plazo de historial del
+      plan del cliente (30, 90 o 180 días). Los archivos no se copian: quedan en Meta, que los
+      conserva por un tiempo limitado.
+    </li>
     <li>
       Cuando el cliente da de baja su cuenta, eliminamos sus datos y los de sus contactos
       dentro de los 30 días, salvo los que debamos conservar por obligaciones legales (por

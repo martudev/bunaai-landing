@@ -45,6 +45,14 @@ export const SITE = {
   },
 } as const;
 
+/**
+ * Registro de la API de WhatsApp (app.buna.ai/registro). Cerrado hasta la
+ * parte 10 del lanzamiento (buna-api: API_SIGNUP_OPEN). Mientras esté en
+ * false, los CTAs de la home llevan a nuestro WhatsApp para pedir acceso.
+ * Prenderlo junto con API_SIGNUP_OPEN en buna-api.
+ */
+export const API_SIGNUP_OPEN = false;
+
 /** Link a nuestro WhatsApp con el primer mensaje ya escrito. */
 export function whatsappLink(text: string) {
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -71,4 +79,13 @@ export const CTA = {
     href: whatsappLink("Hola, tengo una consulta sobre BunaAI."),
   },
   login: { label: "Iniciar sesión", href: SITE.app.login },
+} as const;
+
+/** CTAs de la API de WhatsApp (la home). */
+export const API_CTA = {
+  primary: API_SIGNUP_OPEN
+    ? { label: "Crear cuenta", href: `${SITE.app.base}/registro` }
+    : { label: "Pedí acceso", href: whatsappLink("Hola, quiero acceso a la API de WhatsApp de Buna.") },
+  docs: { label: "Ver la documentación", href: "https://docs.buna.ai" },
+  login: CTA.login,
 } as const;

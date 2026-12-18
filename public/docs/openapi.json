@@ -1,0 +1,2240 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API de WhatsApp de Buna",
+    "version": "1.0.0",
+    "description": "API para mandar y recibir mensajes por el WhatsApp oficial de tu negocio. Guía completa en https://docs.buna.ai.",
+    "contact": {
+      "name": "Buna",
+      "email": "hola@buna.ai",
+      "url": "https://docs.buna.ai"
+    },
+    "termsOfService": "https://www.buna.ai/terminos"
+  },
+  "servers": [
+    {
+      "url": "https://api.buna.ai/v1"
+    }
+  ],
+  "security": [
+    {
+      "apiKey": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Cuenta"
+    },
+    {
+      "name": "Mensajes"
+    },
+    {
+      "name": "Conversaciones"
+    },
+    {
+      "name": "Contactos"
+    },
+    {
+      "name": "Plantillas"
+    },
+    {
+      "name": "Archivos"
+    },
+    {
+      "name": "Webhooks"
+    }
+  ],
+  "paths": {
+    "/account": {
+      "get": {
+        "tags": [
+          "Cuenta"
+        ],
+        "summary": "Plan y estado del número",
+        "operationId": "getAccount",
+        "x-buna-scope": "read",
+        "responses": {
+          "200": {
+            "description": "La cuenta.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error402"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/usage": {
+      "get": {
+        "tags": [
+          "Cuenta"
+        ],
+        "summary": "Mensajes usados en el mes y límites del plan",
+        "operationId": "getUsage",
+        "x-buna-scope": "read",
+        "responses": {
+          "200": {
+            "description": "El uso del mes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Usage"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error402"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/messages": {
+      "post": {
+        "tags": [
+          "Mensajes"
+        ],
+        "summary": "Mandar un mensaje (dentro de las 24 h)",
+        "description": "Solo si el contacto te escribió en las últimas 24 h; si no, usá una plantilla (`POST /messages/template`). Que salga 202 quiere decir que WhatsApp lo aceptó: la entrega llega después por webhook (`message.delivered`, `message.read` o `message.failed`).",
+        "operationId": "sendMessage",
+        "x-buna-scope": "send",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Hasta 255 caracteres (letras, números, `_ . : -`). Si repetís el pedido con la misma clave en 24 h, devuelve la misma respuesta sin mandar de nuevo.",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Aceptado por WhatsApp.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "$ref": "#/components/schemas/SentMessage"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error402"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          }
+        }
+      }
+    },
+    "/messages/template": {
+      "post": {
+        "tags": [
+          "Mensajes"
+        ],
+        "summary": "Mandar una plantilla aprobada",
+        "description": "Para escribir fuera de las 24 h o iniciar una conversación. Meta cobra cada plantilla entregada (ver Costos de Meta).",
+        "operationId": "sendTemplate",
+        "x-buna-scope": "send",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Hasta 255 caracteres (letras, números, `_ . : -`). Si repetís el pedido con la misma clave en 24 h, devuelve la misma respuesta sin mandar de nuevo.",
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateMessageInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Aceptado por WhatsApp.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "$ref": "#/components/schemas/SentMessage"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error402"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          }
+        }
+      }
+    },
+    "/messages/{id}": {
+      "get": {
+        "tags": [
+          "Mensajes"
+        ],
+        "summary": "Un mensaje y su estado",
+        "operationId": "getMessage",
+        "x-buna-scope": "read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "El id de Buna (`msg_…`).",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "El mensaje.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "$ref": "#/components/schemas/Message"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/conversations": {
+      "get": {
+        "tags": [
+          "Conversaciones"
+        ],
+        "summary": "Conversaciones, de la más reciente a la más vieja",
+        "operationId": "listConversations",
+        "x-buna-scope": "read",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "El `next_cursor` de la página anterior."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Una página.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "next_cursor"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Conversation"
+                      }
+                    },
+                    "next_cursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "null si no hay más."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/conversations/{contact}/messages": {
+      "get": {
+        "tags": [
+          "Conversaciones"
+        ],
+        "summary": "Mensajes con un contacto, del más nuevo al más viejo",
+        "operationId": "listMessages",
+        "x-buna-scope": "read",
+        "parameters": [
+          {
+            "name": "contact",
+            "in": "path",
+            "required": true,
+            "description": "Número con código de país (solo dígitos, ej. 5491122334455) o `bsuid:<id>` para contactos con nombre de usuario sin número.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "El `next_cursor` de la página anterior."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Una página.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "next_cursor"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Message"
+                      }
+                    },
+                    "next_cursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "null si no hay más."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/contacts": {
+      "get": {
+        "tags": [
+          "Contactos"
+        ],
+        "summary": "Contactos",
+        "operationId": "listContacts",
+        "x-buna-scope": "read",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "El `next_cursor` de la página anterior."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "opted_out",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Solo los que no quieren marketing."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Una página.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "next_cursor"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Contact"
+                      }
+                    },
+                    "next_cursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "null si no hay más."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/contacts/{contact}/marketing-opt-out": {
+      "put": {
+        "tags": [
+          "Contactos"
+        ],
+        "summary": "Marcar o desmarcar a un contacto para no mandarle marketing",
+        "description": "Con `opted_out: true`, Buna rechaza las plantillas de marketing a ese contacto (`recipient_opted_out`).",
+        "operationId": "setMarketingOptOut",
+        "x-buna-scope": "manage",
+        "parameters": [
+          {
+            "name": "contact",
+            "in": "path",
+            "required": true,
+            "description": "Número con código de país (solo dígitos, ej. 5491122334455) o `bsuid:<id>` para contactos con nombre de usuario sin número.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "opted_out"
+                ],
+                "properties": {
+                  "opted_out": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "El contacto.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "contact": {
+                      "$ref": "#/components/schemas/Contact"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/templates": {
+      "get": {
+        "tags": [
+          "Plantillas"
+        ],
+        "summary": "Plantillas de tu cuenta de WhatsApp",
+        "operationId": "listTemplates",
+        "x-buna-scope": "read",
+        "responses": {
+          "200": {
+            "description": "Las plantillas.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Template"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Plantillas"
+        ],
+        "summary": "Crear una plantilla (queda en revisión de Meta)",
+        "operationId": "createTemplate",
+        "x-buna-scope": "manage",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creada.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "template": {
+                      "$ref": "#/components/schemas/Template"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          }
+        }
+      }
+    },
+    "/templates/{name}": {
+      "delete": {
+        "tags": [
+          "Plantillas"
+        ],
+        "summary": "Borrar una plantilla (todos sus idiomas)",
+        "operationId": "deleteTemplate",
+        "x-buna-scope": "manage",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "description": "Nombre de la plantilla.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Borrada."
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          }
+        }
+      }
+    },
+    "/media/{id}": {
+      "get": {
+        "tags": [
+          "Archivos"
+        ],
+        "summary": "Bajar un archivo recibido",
+        "description": "El `media.id` de un mensaje. Devuelve el archivo tal cual (Content-Type del archivo). Meta lo conserva por un tiempo limitado: bajalo cuando llega si lo necesitás.",
+        "operationId": "getMedia",
+        "x-buna-scope": "read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "El `media.id` del mensaje.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "El archivo.",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          }
+        }
+      }
+    },
+    "/webhooks": {
+      "get": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Tus webhooks",
+        "operationId": "listWebhooks",
+        "x-buna-scope": "read",
+        "responses": {
+          "200": {
+            "description": "Los webhooks.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Webhook"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Crear un webhook",
+        "description": "El `secret` para verificar la firma se devuelve solo acá y al rotarlo: guardalo.",
+        "operationId": "createWebhook",
+        "x-buna-scope": "manage",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Creado.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "webhook": {
+                      "$ref": "#/components/schemas/WebhookWithSecret"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/webhooks/{id}": {
+      "patch": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Cambiar URL, eventos o reactivarlo",
+        "operationId": "updateWebhook",
+        "x-buna-scope": "manage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Id del webhook (`whk_…`).",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "events": {
+                    "$ref": "#/components/schemas/WebhookEvents"
+                  },
+                  "active": {
+                    "type": "boolean",
+                    "description": "`true` lo reactiva y lo da por sano."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "El webhook.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "webhook": {
+                      "$ref": "#/components/schemas/Webhook"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Borrar un webhook",
+        "operationId": "deleteWebhook",
+        "x-buna-scope": "manage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Id del webhook.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Borrado."
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/webhooks/{id}/rotate-secret": {
+      "post": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Secreto nuevo (el anterior deja de valer en el acto)",
+        "operationId": "rotateWebhookSecret",
+        "x-buna-scope": "manage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Id del webhook.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "El webhook con su secreto nuevo.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "webhook": {
+                      "$ref": "#/components/schemas/WebhookWithSecret"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/webhooks/{id}/test": {
+      "post": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Mandar un evento de prueba (`webhook.test`)",
+        "operationId": "testWebhook",
+        "x-buna-scope": "manage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Id del webhook.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "En cola.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "event_id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/webhooks/{id}/deliveries": {
+      "get": {
+        "tags": [
+          "Webhooks"
+        ],
+        "summary": "Últimas entregas de un webhook",
+        "operationId": "listWebhookDeliveries",
+        "x-buna-scope": "read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Id del webhook.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Las entregas.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Delivery"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Clave `buna_live_…` creada en app.buna.ai → WhatsApp → API y MCP. Cada clave tiene permisos: `read`, `send`, `manage` (el permiso que pide cada ruta está en `x-buna-scope`)."
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "Error (400). El `code` dice qué pasó; la lista completa está en https://docs.buna.ai/errores.",
+        "headers": {
+          "Buna-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "Error (401). El `code` dice qué pasó; la lista completa está en https://docs.buna.ai/errores.",
+        "headers": {
+          "Buna-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error402": {
+        "description": "Error (402). El `code` dice qué pasó; la lista completa está en https://docs.buna.ai/errores.",
+        "headers": {
+          "Buna-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "Error (403). El `code` dice qué pasó; la lista completa está en https://docs.buna.ai/errores.",
+        "headers": {
+          "Buna-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "Error (404). El `code` dice qué pasó; la lista completa está en https://docs.buna.ai/errores.",
+        "headers": {
+          "Buna-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "Error (409). El `code` dice qué pasó; la lista completa está en https://docs.buna.ai/errores.",
+        "headers": {
+          "Buna-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "Error (429). El `code` dice qué pasó; la lista completa está en https://docs.buna.ai/errores.",
+        "headers": {
+          "Buna-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          },
+          "Retry-After": {
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Segundos."
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "Error (502). El `code` dice qué pasó; la lista completa está en https://docs.buna.ai/errores.",
+        "headers": {
+          "Buna-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "type",
+              "message",
+              "next_step",
+              "retryable",
+              "docs_url"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "missing_api_key",
+                  "invalid_api_key",
+                  "api_key_revoked",
+                  "insufficient_scope",
+                  "account_payment_required",
+                  "account_suspended",
+                  "sending_paused",
+                  "whatsapp_not_connected",
+                  "whatsapp_disconnected",
+                  "whatsapp_reconnect_required",
+                  "plan_monthly_limit",
+                  "rate_limited",
+                  "invalid_request",
+                  "invalid_phone",
+                  "media_too_large",
+                  "unsupported_media_type",
+                  "not_found",
+                  "outside_24h_window",
+                  "recipient_opted_out",
+                  "marketing_per_contact_limit",
+                  "meta_payment_required",
+                  "recipient_unavailable",
+                  "recipient_stopped_marketing",
+                  "marketing_not_delivered",
+                  "business_blocked_user",
+                  "same_sender_recipient",
+                  "pair_rate_limited",
+                  "meta_throughput_limited",
+                  "meta_rate_limited",
+                  "number_restricted",
+                  "messaging_limit_template_violation",
+                  "account_policy_restricted",
+                  "country_restricted",
+                  "phone_not_registered",
+                  "unsupported_message_type",
+                  "media_download_failed",
+                  "media_upload_failed",
+                  "invalid_parameter",
+                  "meta_maintenance",
+                  "meta_unavailable",
+                  "meta_unknown",
+                  "meta_error",
+                  "template_not_found",
+                  "template_params_mismatch",
+                  "template_param_format",
+                  "template_text_too_long",
+                  "template_policy_violation",
+                  "template_paused",
+                  "template_disabled",
+                  "template_limit_reached",
+                  "template_invalid",
+                  "template_not_editable",
+                  "internal_error"
+                ],
+                "description": "No cambia nunca: manejá los errores por este campo."
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "auth",
+                  "account",
+                  "plan",
+                  "request",
+                  "whatsapp",
+                  "template",
+                  "internal"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "next_step": {
+                "type": "string"
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "retry_after": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "Segundos, si conviene reintentar."
+              },
+              "details": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "meta": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "description": "Si el error vino de Meta: su código, detalle y fbtrace_id.",
+                "properties": {
+                  "code": {
+                    "type": "integer"
+                  },
+                  "details": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "fbtrace_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "request_id": {
+                "type": "string"
+              },
+              "docs_url": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        }
+      },
+      "Account": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "string",
+            "enum": [
+              "starter",
+              "pro",
+              "business"
+            ]
+          },
+          "sending_paused": {
+            "type": "boolean"
+          },
+          "sending_paused_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "whatsapp": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "description": "`connected`, `disconnected`, `not_connected`…"
+              },
+              "phone": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "Usage": {
+        "type": "object",
+        "description": "Mensajes que salieron por Buna en el mes (API, MCP o bandeja) y límites del plan.",
+        "additionalProperties": true
+      },
+      "MessageInput": {
+        "type": "object",
+        "required": [
+          "to",
+          "type"
+        ],
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Número con código de país, ej. 5491122334455."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "image",
+              "video",
+              "document",
+              "audio",
+              "sticker",
+              "location",
+              "buttons",
+              "list",
+              "reaction"
+            ]
+          },
+          "reply_to": {
+            "type": "string",
+            "description": "whatsapp_id del mensaje al que responde."
+          },
+          "text": {
+            "type": "object",
+            "required": [
+              "body"
+            ],
+            "properties": {
+              "body": {
+                "type": "string",
+                "maxLength": 4096
+              },
+              "preview_url": {
+                "type": "boolean"
+              }
+            }
+          },
+          "media": {
+            "type": "object",
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "https público."
+              },
+              "caption": {
+                "type": "string",
+                "maxLength": 1024
+              },
+              "filename": {
+                "type": "string",
+                "maxLength": 240
+              }
+            }
+          },
+          "location": {
+            "type": "object",
+            "required": [
+              "latitude",
+              "longitude"
+            ],
+            "properties": {
+              "latitude": {
+                "type": "number"
+              },
+              "longitude": {
+                "type": "number"
+              },
+              "name": {
+                "type": "string"
+              },
+              "address": {
+                "type": "string"
+              }
+            }
+          },
+          "buttons": {
+            "type": "object",
+            "required": [
+              "body",
+              "options"
+            ],
+            "properties": {
+              "body": {
+                "type": "string"
+              },
+              "header": {
+                "type": "string"
+              },
+              "footer": {
+                "type": "string"
+              },
+              "options": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "title"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "list": {
+            "type": "object",
+            "required": [
+              "body",
+              "button",
+              "sections"
+            ],
+            "properties": {
+              "body": {
+                "type": "string"
+              },
+              "button": {
+                "type": "string"
+              },
+              "header": {
+                "type": "string"
+              },
+              "footer": {
+                "type": "string"
+              },
+              "sections": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "title"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "reaction": {
+            "type": "object",
+            "required": [
+              "message_whatsapp_id",
+              "emoji"
+            ],
+            "properties": {
+              "message_whatsapp_id": {
+                "type": "string"
+              },
+              "emoji": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "TemplateMessageInput": {
+        "type": "object",
+        "required": [
+          "to",
+          "template"
+        ],
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "template": {
+            "type": "object",
+            "required": [
+              "name",
+              "language"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "language": {
+                "type": "string",
+                "description": "Ej. `es_AR`."
+              },
+              "variables": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 1024
+                },
+                "description": "Valores de {{1}}, {{2}}… en orden."
+              },
+              "header": {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "text",
+                      "image",
+                      "video",
+                      "document"
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 60
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "filename": {
+                    "type": "string"
+                  }
+                }
+              },
+              "button_payloads": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 10
+              }
+            }
+          }
+        }
+      },
+      "SentMessage": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id de Buna (`msg_…`)."
+          },
+          "whatsapp_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "const": "accepted"
+          },
+          "to": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "sent_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ContactRef": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "BSUID de WhatsApp (contactos con nombre de usuario)."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Message": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "whatsapp_id": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "inbound",
+              "outbound"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "contact",
+              "app",
+              "api",
+              "mcp",
+              "inbox",
+              "history"
+            ],
+            "description": "`app` = el negocio desde el celular."
+          },
+          "contact": {
+            "$ref": "#/components/schemas/ContactRef"
+          },
+          "type": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "media": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Para bajarlo con GET /media/{id}."
+              },
+              "mime_type": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "filename": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string"
+              },
+              "voice": {
+                "type": "boolean"
+              }
+            }
+          },
+          "reply": {
+            "type": "object",
+            "description": "Botón o fila de lista que tocó el contacto."
+          },
+          "reply_to": {
+            "type": "object",
+            "properties": {
+              "whatsapp_id": {
+                "type": "string"
+              }
+            }
+          },
+          "referral": {
+            "type": "object",
+            "description": "Vino de un anuncio (click to WhatsApp)."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "accepted",
+              "sent",
+              "delivered",
+              "read",
+              "failed",
+              "received"
+            ]
+          },
+          "status_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "error": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object"
+              }
+            ]
+          },
+          "sent_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Contact": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "El número, o `bsuid:<id>`."
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "saved_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Como lo agendaste en el celular."
+          },
+          "last_message_from_contact_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "marketing_opt_out": {
+            "type": "boolean"
+          },
+          "marketing_opt_out_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "Conversation": {
+        "type": "object",
+        "properties": {
+          "contact": {
+            "$ref": "#/components/schemas/Contact"
+          },
+          "last_message": {
+            "$ref": "#/components/schemas/Message"
+          },
+          "window_open_until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Hasta cuándo podés mandar mensajes libres. null = solo plantillas."
+          }
+        }
+      },
+      "TemplateInput": {
+        "type": "object",
+        "required": [
+          "name",
+          "category",
+          "language",
+          "body"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Minúsculas, números y guion bajo."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "MARKETING",
+              "UTILITY"
+            ]
+          },
+          "language": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "Variables como {{1}}, {{2}}."
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Un ejemplo por variable (Meta los pide)."
+          },
+          "footer": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "buttons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Respuestas rápidas."
+          }
+        }
+      },
+      "Template": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "`APPROVED`, `PENDING`, `REJECTED`, `PAUSED`, `DISABLED`."
+          },
+          "rejected_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "body": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "footer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "buttons": {
+            "type": "array",
+            "items": {}
+          },
+          "header": {},
+          "variables": {
+            "type": "integer"
+          }
+        }
+      },
+      "WebhookEvents": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "enum": [
+            "*",
+            "message.received",
+            "message.sent_from_app",
+            "message.sent",
+            "message.delivered",
+            "message.read",
+            "message.failed",
+            "contact.updated",
+            "history.imported",
+            "whatsapp.disconnected"
+          ]
+        },
+        "description": "`*` = todos (default)."
+      },
+      "WebhookInput": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "https público."
+          },
+          "events": {
+            "$ref": "#/components/schemas/WebhookEvents"
+          }
+        }
+      },
+      "Webhook": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "failing_since": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "disabled_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "WebhookWithSecret": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Webhook"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "secret": {
+                "type": "string",
+                "description": "`whsec_…`"
+              }
+            }
+          }
+        ]
+      },
+      "Delivery": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "event_id": {
+            "type": "string"
+          },
+          "event_type": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "delivered",
+              "failed"
+            ]
+          },
+          "attempts": {
+            "type": "integer"
+          },
+          "last_status_code": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "last_error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next_attempt_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "delivered_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  },
+  "x-buna-plans": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "priceArs": 10000,
+      "monthlyMessages": 2000,
+      "requestsPerMinute": 30,
+      "webhooks": 1,
+      "retentionDays": 30,
+      "whatsappNumbers": 1,
+      "users": 1
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "priceArs": 25000,
+      "monthlyMessages": 10000,
+      "requestsPerMinute": 60,
+      "webhooks": 3,
+      "retentionDays": 90,
+      "whatsappNumbers": 1,
+      "users": 3
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "priceArs": 60000,
+      "monthlyMessages": 40000,
+      "requestsPerMinute": 120,
+      "webhooks": 10,
+      "retentionDays": 180,
+      "whatsappNumbers": 3,
+      "users": 10
+    }
+  ]
+}

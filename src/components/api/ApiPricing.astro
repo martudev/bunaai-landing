@@ -1,0 +1,65 @@
+---
+import { API_PLANS } from "../../data/api";
+import { API_CTA } from "../../data/site";
+import Section from "../ui/Section.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+import Button from "../ui/Button.astro";
+import Icon from "../ui/Icon.astro";
+
+const n = (v: number) => v.toLocaleString("es-AR");
+// El del medio va destacado: es el que más conviene para arrancar con volumen.
+const featured = "pro";
+---
+
+<Section id="precios" tone="muted">
+  <SectionHeading
+    eyebrow="Precios"
+    title="Precio fijo en pesos, sin cobro por mensaje"
+    subtitle="Pagás por mes con Mercado Pago. Sin contratos ni excedentes: si llegás al tope, subís de plan o esperás al mes siguiente."
+  />
+  <ul class="mt-12 grid gap-5 lg:grid-cols-3">
+    {
+      API_PLANS.map((p) => (
+        <li
+          class:list={[
+            "flex flex-col rounded-2xl border bg-card p-7",
+            p.id === featured ? "border-brand-500 shadow-[0_0_0_1px_var(--color-brand-500)]" : "border-ink-900/8",
+          ]}
+        >
+          <h3 class="text-xl">{p.name}</h3>
+          <p class="mt-4">
+            <span class="font-display text-4xl font-bold">${n(p.priceArs)}</span>
+            <span class="text-ink-500"> /mes</span>
+          </p>
+          <ul class="mt-6 space-y-2.5 text-[0.95rem] text-ink-700">
+            {[
+              `${n(p.monthlyMessages)} mensajes por mes`,
+              `${p.requestsPerMinute} pedidos por minuto`,
+              `${p.webhooks} ${p.webhooks === 1 ? "webhook" : "webhooks"}`,
+              `${p.retentionDays} días de historial`,
+              "API, MCP y bandeja de chats",
+            ].map((item) => (
+              <li class="flex items-start gap-2.5">
+                <Icon name="check" size={16} class="mt-1 shrink-0 text-brand-600" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <div class="mt-auto pt-7">
+            <Button href={API_CTA.primary.href} variant={p.id === featured ? "primary" : "secondary"} class="w-full">
+              {API_CTA.primary.label}
+            </Button>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="mx-auto mt-8 flex max-w-3xl items-start gap-3 rounded-2xl border border-ink-900/10 bg-card p-5 text-[0.95rem] text-ink-700">
+    <Icon name="alert" size={20} class="mt-0.5 shrink-0 text-brand-700" />
+    <p>
+      <strong class="text-ink-900">Meta cobra aparte las plantillas</strong> y se lo
+      pagás directo a Meta, con tu tarjeta. Las primeras 1.000 respuestas del mes dentro de las 24 h no se pagan.
+      <a href="https://docs.buna.ai/costos-de-meta" class="font-medium text-brand-600 hover:underline">Ver qué cobra Meta</a>.
+    </p>
+  </div>
+</Section>

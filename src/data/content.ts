@@ -7,9 +7,9 @@
  */
 
 export const NAV = [
-  { label: "Cómo funciona", href: "/#como-funciona" },
-  { label: "Ejemplos", href: "/#casos" },
-  { label: "Integraciones", href: "/#integraciones" },
+  { label: "Cómo funciona", href: "/automatizacion#como-funciona" },
+  { label: "Ejemplos", href: "/automatizacion#casos" },
+  { label: "Integraciones", href: "/automatizacion#integraciones" },
   { label: "Precios", href: "/precios" },
 ] as const;
 

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "starter",
+    "name": "Starter",
+    "priceArs": 10000,
+    "monthlyMessages": 2000,
+    "requestsPerMinute": 30,
+    "webhooks": 1,
+    "retentionDays": 30,
+    "whatsappNumbers": 1,
+    "users": 1
+  },
+  {
+    "id": "pro",
+    "name": "Pro",
+    "priceArs": 25000,
+    "monthlyMessages": 10000,
+    "requestsPerMinute": 60,
+    "webhooks": 3,
+    "retentionDays": 90,
+    "whatsappNumbers": 1,
+    "users": 3
+  },
+  {
+    "id": "business",
+    "name": "Business",
+    "priceArs": 60000,
+    "monthlyMessages": 40000,
+    "requestsPerMinute": 120,
+    "webhooks": 10,
+    "retentionDays": 180,
+    "whatsappNumbers": 3,
+    "users": 10
+  }
+]

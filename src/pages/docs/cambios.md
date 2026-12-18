@@ -1,0 +1,11 @@
+---
+layout: ../../layouts/DocsLayout.astro
+title: Cambios
+description: Novedades y cambios de la API de WhatsApp de Buna.
+---
+
+Lo que está en `/v1` no se rompe: lo nuevo se agrega sin sacar ni renombrar campos, y los códigos de error no cambian. Programá tu integración para ignorar campos que no conoce. Si alguna vez hace falta un cambio que rompa algo, sale como `/v2` y `/v1` se mantiene un tiempo razonable, con aviso por email.
+
+## Diciembre 2026
+
+- Primera versión pública: mensajes, plantillas, conversaciones, contactos, archivos, webhooks firmados y servidor MCP.

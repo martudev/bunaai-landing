@@ -1,0 +1,567 @@
+[
+  {
+    "code": "missing_api_key",
+    "type": "auth",
+    "http": 401,
+    "message": "Falta la clave de API.",
+    "next_step": "Mandá la clave en el header Authorization: Bearer <clave>.",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
+    "code": "invalid_api_key",
+    "type": "auth",
+    "http": 401,
+    "message": "La clave de API no es válida.",
+    "next_step": "Revisá que esté completa o creá una nueva en app.buna.ai → WhatsApp → API y MCP.",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
+    "code": "api_key_revoked",
+    "type": "auth",
+    "http": 401,
+    "message": "La clave de API fue borrada.",
+    "next_step": "Creá una nueva en app.buna.ai → WhatsApp → API y MCP.",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
+    "code": "insufficient_scope",
+    "type": "auth",
+    "http": 403,
+    "message": "La clave no tiene permiso para esta acción.",
+    "next_step": "Usá una clave con ese permiso o creá una nueva.",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
+    "code": "account_payment_required",
+    "type": "account",
+    "http": 402,
+    "message": "La suscripción de Buna no está paga.",
+    "next_step": "Regularizá el pago en app.buna.ai → WhatsApp → Plan. Lo que te escriben se sigue guardando.",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
+    "code": "account_suspended",
+    "type": "account",
+    "http": 403,
+    "message": "La cuenta está suspendida.",
+    "next_step": "Escribinos a hola@buna.ai.",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
+    "code": "sending_paused",
+    "type": "account",
+    "http": 403,
+    "message": "Los envíos de esta cuenta están pausados.",
+    "next_step": "Mirá el motivo en app.buna.ai → WhatsApp → Inicio.",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
+    "code": "whatsapp_not_connected",
+    "type": "account",
+    "http": 409,
+    "message": "Todavía no conectaste tu número de WhatsApp.",
+    "next_step": "Conectalo en app.buna.ai → WhatsApp → Inicio.",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
+    "code": "whatsapp_disconnected",
+    "type": "account",
+    "http": 409,
+    "message": "Meta desconectó tu número de WhatsApp.",
+    "next_step": "Si pasaron unos 14 días sin abrir la app de WhatsApp Business en el celular, abrila. Después reconectá en app.buna.ai → WhatsApp → Inicio.",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
+    "code": "whatsapp_reconnect_required",
+    "type": "account",
+    "http": 409,
+    "message": "El permiso de tu negocio en Meta venció o se quitó.",
+    "next_step": "Reconectá el número en app.buna.ai → WhatsApp → Inicio.",
+    "retryable": false,
+    "meta_codes": [
+      0,
+      3,
+      10,
+      190,
+      200,
+      131005
+    ]
+  },
+  {
+    "code": "plan_monthly_limit",
+    "type": "plan",
+    "http": 429,
+    "message": "Llegaste a los mensajes del mes de tu plan.",
+    "next_step": "Se renueva el día 1, o podés subir de plan en app.buna.ai → WhatsApp → Plan.",
+    "retryable": true,
+    "meta_codes": []
+  },
+  {
+    "code": "rate_limited",
+    "type": "plan",
+    "http": 429,
+    "message": "Demasiados pedidos por minuto para tu plan.",
+    "next_step": "Esperá lo que indica retry_after y volvé a intentar.",
+    "retryable": true,
+    "meta_codes": []
+  },
+  {
+    "code": "invalid_request",
+    "type": "request",
+    "http": 400,
+    "message": "El pedido tiene datos que faltan o están mal.",
+    "next_step": "Revisá `details`: dice qué campo corregir.",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
+    "code": "invalid_phone",
+    "type": "request",
+    "http": 400,
+    "message": "El número no es válido.",
+    "next_step": "Mandalo con código de país y sin espacios ni signos, por ejemplo 5491112345678.",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
+    "code": "media_too_large",
+    "type": "request",
+    "http": 413,
+    "message": "El archivo es demasiado grande.",
+    "next_step": "Mandá uno más chico (los límites por tipo están en la documentación).",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
+    "code": "unsupported_media_type",
+    "type": "request",
+    "http": 415,
+    "message": "Ese tipo de archivo no se puede mandar por WhatsApp.",
+    "next_step": "Convertilo a uno de los formatos permitidos (ver documentación).",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
+    "code": "not_found",
+    "type": "request",
+    "http": 404,
+    "message": "No existe.",
+    "next_step": "Revisá el id.",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
+    "code": "outside_24h_window",
+    "type": "whatsapp",
+    "http": 409,
+    "message": "Pasaron más de 24 h desde el último mensaje de este contacto. Solo podés escribirle con una plantilla aprobada.",
+    "next_step": "Mandá una plantilla con POST /v1/messages/template.",
+    "retryable": false,
+    "meta_codes": [
+      131047
+    ]
+  },
+  {
+    "code": "recipient_opted_out",
+    "type": "whatsapp",
+    "http": 409,
+    "message": "Este contacto pidió no recibir mensajes de marketing.",
+    "next_step": "No le mandes marketing. Podés ver y editar la lista de bajas con GET /v1/contacts?opted_out=true.",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
+    "code": "marketing_per_contact_limit",
+    "type": "whatsapp",
+    "http": 429,
+    "message": "Este contacto ya recibió 2 mensajes de marketing hoy.",
+    "next_step": "Probá mañana.",
+    "retryable": true,
+    "meta_codes": []
+  },
+  {
+    "code": "meta_payment_required",
+    "type": "whatsapp",
+    "http": 402,
+    "message": "Meta no pudo cobrar el mensaje: falta un medio de pago o hay un problema con el que está cargado.",
+    "next_step": "Cargá o revisá el medio de pago de tu cuenta de WhatsApp en WhatsApp Manager.",
+    "retryable": false,
+    "meta_codes": [
+      131042
+    ]
+  },
+  {
+    "code": "recipient_unavailable",
+    "type": "whatsapp",
+    "http": 422,
+    "message": "No se pudo entregar: el número no tiene WhatsApp, no aceptó los términos nuevos de WhatsApp o usa una versión vieja.",
+    "next_step": "Confirmá el número con el contacto o usá otro canal.",
+    "retryable": false,
+    "meta_codes": [
+      131026
+    ]
+  },
+  {
+    "code": "recipient_stopped_marketing",
+    "type": "whatsapp",
+    "http": 409,
+    "message": "Este contacto eligió en WhatsApp no recibir marketing de tu negocio.",
+    "next_step": "No reintentes: no le va a llegar. Quedó en tu lista de bajas.",
+    "retryable": false,
+    "meta_codes": [
+      131050
+    ]
+  },
+  {
+    "code": "marketing_not_delivered",
+    "type": "whatsapp",
+    "http": 422,
+    "message": "WhatsApp no entregó este mensaje de marketing para cuidar la experiencia del contacto (limita cuántos recibe cada persona).",
+    "next_step": "No reintentes antes de 24 h. Reintentar no garantiza la entrega.",
+    "retryable": false,
+    "meta_codes": [
+      131049,
+      131066
+    ]
+  },
+  {
+    "code": "business_blocked_user",
+    "type": "whatsapp",
+    "http": 409,
+    "message": "Tu negocio bloqueó a este contacto en WhatsApp.",
+    "next_step": "Desbloquealo desde la app si querés escribirle.",
+    "retryable": false,
+    "meta_codes": [
+      130403
+    ]
+  },
+  {
+    "code": "same_sender_recipient",
+    "type": "whatsapp",
+    "http": 400,
+    "message": "El destinatario es tu mismo número.",
+    "next_step": "Mandalo a otro número.",
+    "retryable": false,
+    "meta_codes": [
+      131021
+    ]
+  },
+  {
+    "code": "pair_rate_limited",
+    "type": "whatsapp",
+    "http": 429,
+    "message": "Se mandaron demasiados mensajes seguidos a este contacto (WhatsApp permite 1 cada 6 segundos).",
+    "next_step": "Esperá unos segundos. Buna ya lo reintentó.",
+    "retryable": true,
+    "meta_codes": [
+      131056
+    ]
+  },
+  {
+    "code": "meta_throughput_limited",
+    "type": "whatsapp",
+    "http": 503,
+    "message": "Se llegó a la velocidad máxima de envío de WhatsApp para tu número.",
+    "next_step": "Buna ya lo reintentó; probá de nuevo en un momento.",
+    "retryable": true,
+    "meta_codes": [
+      130429
+    ]
+  },
+  {
+    "code": "meta_rate_limited",
+    "type": "whatsapp",
+    "http": 503,
+    "message": "Meta limitó temporalmente los pedidos de tu cuenta.",
+    "next_step": "Probá de nuevo en unos minutos.",
+    "retryable": true,
+    "meta_codes": [
+      4,
+      80007
+    ]
+  },
+  {
+    "code": "number_restricted",
+    "type": "whatsapp",
+    "http": 403,
+    "message": "Meta restringió los envíos de tu número, probablemente porque muchos mensajes fueron bloqueados o marcados como spam.",
+    "next_step": "Revisá la calidad del número en WhatsApp Manager.",
+    "retryable": false,
+    "meta_codes": [
+      131048
+    ]
+  },
+  {
+    "code": "messaging_limit_template_violation",
+    "type": "whatsapp",
+    "http": 403,
+    "message": "Meta limitó tus envíos por plantillas mal categorizadas.",
+    "next_step": "Corregí la categoría de tus plantillas. La restricción se levanta sola al terminar la sanción.",
+    "retryable": false,
+    "meta_codes": [
+      131064
+    ]
+  },
+  {
+    "code": "account_policy_restricted",
+    "type": "whatsapp",
+    "http": 403,
+    "message": "Meta restringió o deshabilitó tu cuenta de WhatsApp por incumplir sus políticas.",
+    "next_step": "Revisá el aviso en WhatsApp Manager (Business Support Home); ahí se puede apelar.",
+    "retryable": false,
+    "meta_codes": [
+      368,
+      131031
+    ]
+  },
+  {
+    "code": "country_restricted",
+    "type": "whatsapp",
+    "http": 403,
+    "message": "Tu cuenta no puede escribir a números de ese país.",
+    "next_step": "Revisá la política de WhatsApp Business sobre países permitidos.",
+    "retryable": false,
+    "meta_codes": [
+      130497
+    ]
+  },
+  {
+    "code": "phone_not_registered",
+    "type": "whatsapp",
+    "http": 409,
+    "message": "Tu número no está registrado en la plataforma de WhatsApp o fue borrado.",
+    "next_step": "Reconectá el número en app.buna.ai → WhatsApp → Inicio.",
+    "retryable": false,
+    "meta_codes": [
+      133010,
+      131045,
+      33
+    ]
+  },
+  {
+    "code": "unsupported_message_type",
+    "type": "whatsapp",
+    "http": 400,
+    "message": "Ese tipo de mensaje no se puede mandar.",
+    "next_step": "Usá uno de los tipos de la documentación.",
+    "retryable": false,
+    "meta_codes": [
+      131051
+    ]
+  },
+  {
+    "code": "media_download_failed",
+    "type": "whatsapp",
+    "http": 422,
+    "message": "No se pudo bajar el archivo que mandó el contacto.",
+    "next_step": "Pedile que lo mande de nuevo.",
+    "retryable": false,
+    "meta_codes": [
+      131052
+    ]
+  },
+  {
+    "code": "media_upload_failed",
+    "type": "whatsapp",
+    "http": 422,
+    "message": "WhatsApp no aceptó el archivo.",
+    "next_step": "Revisá que el tipo de archivo esté permitido.",
+    "retryable": false,
+    "meta_codes": [
+      131053
+    ]
+  },
+  {
+    "code": "invalid_parameter",
+    "type": "whatsapp",
+    "http": 400,
+    "message": "WhatsApp rechazó un dato del mensaje.",
+    "next_step": "Revisá `meta.details`: dice cuál.",
+    "retryable": false,
+    "meta_codes": [
+      100,
+      131008,
+      131009,
+      135000
+    ]
+  },
+  {
+    "code": "meta_maintenance",
+    "type": "whatsapp",
+    "http": 503,
+    "message": "Tu cuenta de WhatsApp está en mantenimiento por un momento.",
+    "next_step": "Probá de nuevo en un minuto.",
+    "retryable": true,
+    "meta_codes": [
+      131057,
+      2494100
+    ]
+  },
+  {
+    "code": "meta_unavailable",
+    "type": "whatsapp",
+    "http": 503,
+    "message": "WhatsApp no está respondiendo bien en este momento.",
+    "next_step": "Probá de nuevo en unos minutos.",
+    "retryable": true,
+    "meta_codes": [
+      1,
+      2,
+      131016,
+      133004
+    ]
+  },
+  {
+    "code": "meta_unknown",
+    "type": "whatsapp",
+    "http": 502,
+    "message": "WhatsApp no pudo mandar el mensaje por un error desconocido.",
+    "next_step": "Probá de nuevo una vez. Si sigue, escribinos con el request_id.",
+    "retryable": true,
+    "meta_codes": [
+      131000
+    ]
+  },
+  {
+    "code": "meta_error",
+    "type": "whatsapp",
+    "http": 502,
+    "message": "WhatsApp devolvió un error.",
+    "next_step": "Revisá `meta.code` y `meta.details`.",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
+    "code": "template_not_found",
+    "type": "template",
+    "http": 404,
+    "message": "La plantilla no existe en ese idioma o todavía no está aprobada.",
+    "next_step": "Revisá el nombre, el idioma y que esté aprobada (GET /v1/templates).",
+    "retryable": false,
+    "meta_codes": [
+      132001
+    ]
+  },
+  {
+    "code": "template_params_mismatch",
+    "type": "template",
+    "http": 400,
+    "message": "La cantidad de variables no coincide con la plantilla.",
+    "next_step": "Mandá un valor por cada variable de la plantilla.",
+    "retryable": false,
+    "meta_codes": [
+      132000
+    ]
+  },
+  {
+    "code": "template_param_format",
+    "type": "template",
+    "http": 400,
+    "message": "Una variable tiene un formato que la plantilla no acepta.",
+    "next_step": "Revisá el formato de cada variable.",
+    "retryable": false,
+    "meta_codes": [
+      132012
+    ]
+  },
+  {
+    "code": "template_text_too_long",
+    "type": "template",
+    "http": 400,
+    "message": "El texto traducido de la plantilla es demasiado largo.",
+    "next_step": "Acortá la traducción en WhatsApp Manager.",
+    "retryable": false,
+    "meta_codes": [
+      132005
+    ]
+  },
+  {
+    "code": "template_policy_violation",
+    "type": "template",
+    "http": 422,
+    "message": "El contenido de la plantilla no cumple las políticas de WhatsApp.",
+    "next_step": "Revisá las reglas de plantillas de Meta y creá otra.",
+    "retryable": false,
+    "meta_codes": [
+      132007
+    ]
+  },
+  {
+    "code": "template_paused",
+    "type": "template",
+    "http": 409,
+    "message": "Meta pausó la plantilla por baja calidad.",
+    "next_step": "Editala; cuando la aprueben de nuevo se puede volver a usar.",
+    "retryable": false,
+    "meta_codes": [
+      132015
+    ]
+  },
+  {
+    "code": "template_disabled",
+    "type": "template",
+    "http": 409,
+    "message": "Meta deshabilitó la plantilla para siempre (la pausaron demasiadas veces por baja calidad).",
+    "next_step": "Creá una plantilla nueva.",
+    "retryable": false,
+    "meta_codes": [
+      132016
+    ]
+  },
+  {
+    "code": "template_limit_reached",
+    "type": "template",
+    "http": 409,
+    "message": "Llegaste al máximo de plantillas que permite Meta por cuenta (250).",
+    "next_step": "Borrá alguna que no uses y volvé a crearla.",
+    "retryable": false,
+    "meta_codes": [
+      2388019
+    ]
+  },
+  {
+    "code": "template_invalid",
+    "type": "template",
+    "http": 400,
+    "message": "Meta no aceptó la plantilla tal como está.",
+    "next_step": "Revisá `meta.details`: puede ser el largo, el formato del encabezado, el cuerpo o el pie, demasiadas variables para el texto, o una variable al principio o al final.",
+    "retryable": false,
+    "meta_codes": [
+      2388040,
+      2388047,
+      2388072,
+      2388073,
+      2388293,
+      2388299
+    ]
+  },
+  {
+    "code": "template_not_editable",
+    "type": "template",
+    "http": 409,
+    "message": "La plantilla no se puede cambiar ahora.",
+    "next_step": "Esperá a que Meta termine de revisarla (o borrala y creá otra).",
+    "retryable": false,
+    "meta_codes": [
+      2388039
+    ]
+  },
+  {
+    "code": "internal_error",
+    "type": "internal",
+    "http": 500,
+    "message": "Algo falló de nuestro lado.",
+    "next_step": "Probá de nuevo una vez. Si sigue, escribinos con el request_id.",
+    "retryable": true,
+    "meta_codes": []
+  }
+]

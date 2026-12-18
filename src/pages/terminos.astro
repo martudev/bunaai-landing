@@ -8,29 +8,48 @@ import { SITE } from "../data/site";
   heading="Términos y condiciones"
   description="Las condiciones de uso de BunaAI: qué incluye el servicio, cómo se cobra, qué se puede y qué no se puede hacer, y cómo dar de baja la cuenta."
   path="/terminos"
-  updated="12 de noviembre de 2026"
+  updated="18 de diciembre de 2026"
 >
   <p>
-    Estos términos regulan el uso del sitio buna.ai, de la aplicación app.buna.ai y del
-    servicio {SITE.name} (en conjunto, el "Servicio"). Al crear una cuenta o usar el
+    Estos términos regulan el uso del sitio buna.ai, de la aplicación app.buna.ai, de la API
+    y el MCP de WhatsApp de {SITE.name} (api.buna.ai) y del servicio {SITE.name} (en
+    conjunto, el "Servicio"). Al crear una cuenta o usar el
     Servicio, el negocio que lo contrata (el "Cliente") los acepta. Si usás {SITE.name} en
     nombre de un negocio, declarás que tenés facultades para aceptarlos en su nombre.
   </p>
 
   <h2 id="servicio">1. El Servicio</h2>
-  <p>
-    {SITE.name} es una plataforma para crear, desplegar y operar automatizaciones y agentes
-    de inteligencia artificial que atienden, venden y hacen seguimiento por WhatsApp, y que
-    se integran con otras herramientas del Cliente, como su tienda online. Las funciones
-    disponibles dependen del plan contratado y se describen en
-    {" "}<a href="/precios">buna.ai/precios</a>.
-  </p>
+  <p>{SITE.name} ofrece dos servicios:</p>
+  <ul>
+    <li>
+      <strong>API de WhatsApp</strong>: una API y un servidor MCP para que el Cliente conecte
+      el número oficial de WhatsApp de su negocio con sus sistemas o con asistentes de
+      inteligencia artificial, y una bandeja de chats en la aplicación. Se describe en
+      {" "}<a href="/">buna.ai</a> y en la documentación
+      {" "}<a href="https://docs.buna.ai">docs.buna.ai</a>, y tiene reglas propias en la
+      {" "}<a href="#api">sección 4</a>.
+    </li>
+    <li>
+      <strong>Automatización</strong>: una plataforma para crear, desplegar y operar
+      automatizaciones y agentes de inteligencia artificial que atienden, venden y hacen
+      seguimiento por WhatsApp, y que se integran con otras herramientas del Cliente, como
+      su tienda online. Se describe en
+      {" "}<a href="/automatizacion">buna.ai/automatizacion</a> y
+      {" "}<a href="/precios">buna.ai/precios</a>.
+    </li>
+  </ul>
+  <p>Las funciones disponibles dependen del servicio y del plan contratado.</p>
 
   <h2 id="cuenta">2. Cuenta</h2>
   <ul>
     <li>
-      La cuenta la crea el equipo de {SITE.name} para el Cliente. El Cliente debe dar
-      información verdadera y mantenerla actualizada.
+      La cuenta de Automatización la crea el equipo de {SITE.name} para el Cliente; la de
+      la API de WhatsApp la crea el Cliente al registrarse. En los dos casos, el Cliente
+      debe dar información verdadera y mantenerla actualizada.
+    </li>
+    <li>
+      Cada cuenta es de un solo negocio. No se puede usar una misma cuenta para varios
+      negocios ni revender el acceso.
     </li>
     <li>
       El Cliente es responsable de las credenciales de acceso y de todo lo que hagan las
@@ -60,17 +79,85 @@ import { SITE } from "../data/site";
     </li>
   </ul>
 
-  <h2 id="pagos">4. Planes, precios y pagos</h2>
+  <h2 id="api">4. API de WhatsApp y MCP</h2>
+  <p>Además de lo demás que dicen estos términos, para la API de WhatsApp:</p>
   <ul>
     <li>
-      Los planes se cobran por adelantado, en pesos argentinos, con Mercado Pago, de forma
-      mensual o anual según lo que elija el Cliente. Los precios vigentes están en
-      {" "}<a href="/precios">buna.ai/precios</a>.
+      <strong>El titular es responsable de lo que se manda.</strong> Todo lo que salga desde
+      la cuenta del Cliente (por la API, el MCP, la bandeja de chats o cualquier sistema,
+      persona o asistente de inteligencia artificial al que el Cliente le dé acceso) se
+      considera enviado por el Cliente. {SITE.name} no revisa ni aprueba los mensajes antes
+      de que salgan.
     </li>
     <li>
-      El uso de inteligencia artificial se descuenta de un crédito prepago que el Cliente
-      carga desde la aplicación. El crédito se consume a medida que se usa el Servicio y no
-      se recarga solo.
+      <strong>Consentimiento.</strong> El Cliente solo puede escribirles a personas que le
+      dieron su consentimiento (opt-in) para recibir mensajes del negocio por WhatsApp, y
+      tiene que respetar a quien pida no recibir más mensajes. {SITE.name} deja marcar a un
+      contacto para no mandarle plantillas de marketing; el Cliente sigue siendo responsable
+      de cumplir esos pedidos en todos sus sistemas.
+    </li>
+    <li>
+      <strong>Políticas de Meta.</strong> El Cliente tiene que cumplir la Política de
+      WhatsApp Business, la Política de Comercio y las condiciones de la Plataforma de
+      WhatsApp Business. Está prohibido el spam, usar listas de contactos compradas o de
+      terceros y ofrecer productos o servicios que Meta prohíbe.
+    </li>
+    <li>
+      <strong>Número y portfolio propios.</strong> El número y el portfolio comercial de Meta
+      que se conectan tienen que ser del negocio del Cliente, no de una agencia ni de otra
+      persona. Un mismo número no puede estar conectado en dos cuentas de {SITE.name}.
+    </li>
+    <li>
+      <strong>Lo que cobra Meta.</strong> Los mensajes que Meta cobra los paga el Cliente
+      directamente a Meta, con el medio de pago que cargue en su cuenta de WhatsApp Business.
+      {SITE.name} no cobra ni revende mensajes y no responde por los cargos de Meta. Si Meta
+      no puede cobrar, deja de entregar los mensajes que cobra.
+    </li>
+    <li>
+      <strong>Límites.</strong> Cada plan tiene un tope de mensajes por mes, de pedidos por
+      minuto y de webhooks, que se ven en <a href="/#precios">buna.ai</a> y en la aplicación.
+      Al llegar al tope del mes, los envíos se frenan hasta el mes siguiente o hasta que el
+      Cliente cambie de plan; no se cobra excedente. Además rigen los límites que pone Meta.
+      {SITE.name} puede frenar envíos para no pasarse de ellos.
+    </li>
+    <li>
+      <strong>Claves y accesos.</strong> Las claves de API, los secretos de los webhooks y las
+      conexiones con asistentes de inteligencia artificial son responsabilidad del Cliente.
+      Si cree que una se filtró, la tiene que borrar desde la aplicación.
+    </li>
+    <li>
+      <strong>Pausa y suspensión.</strong> {SITE.name} puede pausar los envíos o suspender la
+      cuenta, sin reintegro de lo pagado, si hay spam, abuso, quejas de los contactos, baja
+      calidad del número o una restricción de Meta, o si el uso pone en riesgo el servicio
+      de otros clientes. Lo avisamos en la aplicación con el motivo y, salvo casos graves o
+      urgentes, damos un plazo para corregirlo.
+    </li>
+    <li>
+      <strong>Historial.</strong> Los mensajes se guardan durante el tiempo que indica el plan
+      (30, 90 o 180 días) y después se borran. Los archivos (fotos, audios, documentos) no
+      se copian: se descargan de Meta cuando se piden, mientras Meta los conserve.
+    </li>
+    <li>
+      <strong>Cambios en la API.</strong> Lo que se publica como <code>/v1</code> no se rompe:
+      lo nuevo se agrega sin sacar campos. Si alguna vez hace falta un cambio que rompa algo,
+      sale como una versión nueva y la anterior se mantiene un tiempo razonable, con aviso.
+    </li>
+  </ul>
+
+  <h2 id="pagos">5. Planes, precios y pagos</h2>
+  <ul>
+    <li>
+      Los planes se cobran por adelantado, en pesos argentinos, con Mercado Pago. Los de
+      Automatización se pagan de forma mensual o anual, según lo que elija el Cliente, y sus
+      precios están en <a href="/precios">buna.ai/precios</a>. Los de la API de WhatsApp
+      son un monto fijo por mes, que se ve en <a href="/#precios">buna.ai</a>, y se pagan
+      desde el día del registro: hasta el primer pago no se puede conectar WhatsApp ni
+      mandar mensajes.
+    </li>
+    <li>
+      En Automatización, el uso de inteligencia artificial se descuenta de un crédito
+      prepago que el Cliente carga desde la aplicación. El crédito se consume a medida que se
+      usa el Servicio y no se recarga solo.
     </li>
     <li>
       Si cambian los precios, se lo avisamos al Cliente por email al menos 30 días antes. El
@@ -78,11 +165,13 @@ import { SITE } from "../data/site";
     </li>
     <li>
       Si un pago no se acredita, podemos suspender el Servicio hasta que se regularice, con
-      aviso previo.
+      aviso previo. En la API de WhatsApp hay 5 días de gracia; después se frenan los envíos
+      (los mensajes que llegan se siguen guardando) y, a los 30 días sin pago, el número se
+      desconecta de {SITE.name}.
     </li>
   </ul>
 
-  <h2 id="uso">5. Uso permitido</h2>
+  <h2 id="uso">6. Uso permitido</h2>
   <p>El Cliente se compromete a no usar el Servicio para:</p>
   <ul>
     <li>
@@ -104,7 +193,7 @@ import { SITE } from "../data/site";
     graves o urgentes, avisamos antes y damos un plazo para corregirlo.
   </p>
 
-  <h2 id="datos">6. Datos de los contactos del Cliente</h2>
+  <h2 id="datos">7. Datos de los contactos del Cliente</h2>
   <ul>
     <li>
       El Cliente es el responsable de los datos de las personas que le escriben y debe
@@ -118,10 +207,10 @@ import { SITE } from "../data/site";
     </li>
   </ul>
 
-  <h2 id="ia">7. Respuestas generadas con inteligencia artificial</h2>
+  <h2 id="ia">8. Respuestas generadas con inteligencia artificial</h2>
   <ul>
     <li>
-      Los agentes responden de forma automática con modelos de inteligencia artificial.
+      En Automatización, los agentes responden de forma automática con modelos de inteligencia artificial.
       Aunque trabajamos para que sean precisos, pueden cometer errores o dar información
       incompleta.
     </li>
@@ -130,9 +219,15 @@ import { SITE } from "../data/site";
       la información que ofrece a sus contactos (precios, stock, condiciones, etc.).
       Recomendamos usar la derivación a una persona en los casos sensibles.
     </li>
+    <li>
+      En la API de WhatsApp, si el Cliente conecta un asistente de inteligencia artificial
+      (por ejemplo Claude, por MCP), ese asistente actúa con los permisos que el Cliente le
+      dio y lo que manda cuenta como enviado por el Cliente. El asistente lo provee un
+      tercero, con sus propias condiciones.
+    </li>
   </ul>
 
-  <h2 id="propiedad">8. Propiedad intelectual</h2>
+  <h2 id="propiedad">9. Propiedad intelectual</h2>
   <ul>
     <li>
       La plataforma, el software, las plantillas, la marca y los materiales de {SITE.name}
@@ -145,7 +240,7 @@ import { SITE } from "../data/site";
     </li>
   </ul>
 
-  <h2 id="disponibilidad">9. Disponibilidad</h2>
+  <h2 id="disponibilidad">10. Disponibilidad</h2>
   <p>
     Trabajamos para que el Servicio esté disponible y funcione correctamente, pero no
     garantizamos que funcione sin interrupciones ni errores. Puede haber mantenimientos y
@@ -154,7 +249,7 @@ import { SITE } from "../data/site";
     nosotros, vamos a resolverlo lo antes posible.
   </p>
 
-  <h2 id="responsabilidad">10. Limitación de responsabilidad</h2>
+  <h2 id="responsabilidad">11. Limitación de responsabilidad</h2>
   <p>
     En la medida que lo permita la ley, {SITE.name} no responde por lucro cesante, pérdida
     de ventas o daños indirectos, ni por decisiones de Meta sobre el número del Cliente. La
@@ -164,10 +259,11 @@ import { SITE } from "../data/site";
     reconoce a quien contrate como consumidor.
   </p>
 
-  <h2 id="baja">11. Baja</h2>
+  <h2 id="baja">12. Baja</h2>
   <ul>
     <li>
-      El Cliente puede cancelar su plan cuando quiera desde Configuración en la aplicación o
+      El Cliente puede cancelar su plan cuando quiera desde la aplicación (Configuración en
+      Automatización; Plan y pago en la API de WhatsApp) o
       escribiendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. La cancelación
       frena los cobros siguientes y el Servicio sigue activo hasta el final del período ya
       pagado.
@@ -183,7 +279,7 @@ import { SITE } from "../data/site";
     </li>
   </ul>
 
-  <h2 id="cambios">12. Cambios en estos términos</h2>
+  <h2 id="cambios">13. Cambios en estos términos</h2>
   <p>
     Podemos actualizar estos términos. Publicamos la nueva versión en esta página y, si el
     cambio es importante, se lo avisamos al Cliente por email al menos 30 días antes de que
@@ -191,14 +287,14 @@ import { SITE } from "../data/site";
     de esa fecha.
   </p>
 
-  <h2 id="ley">13. Ley aplicable</h2>
+  <h2 id="ley">14. Ley aplicable</h2>
   <p>
     Estos términos se rigen por las leyes de la República Argentina. Cualquier controversia
     se somete a los tribunales ordinarios de la Ciudad Autónoma de Buenos Aires, salvo que
     el Cliente sea consumidor, en cuyo caso será competente el tribunal de su domicilio.
   </p>
 
-  <h2 id="contacto">14. Contacto</h2>
+  <h2 id="contacto">15. Contacto</h2>
   <p>
     Por cualquier consulta sobre estos términos, escribinos a
     {" "}<a href={`mailto:${SITE.email}`}>{SITE.email}</a>.

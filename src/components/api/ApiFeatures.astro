@@ -1,0 +1,27 @@
+---
+import { API_FEATURES } from "../../data/api";
+import Section from "../ui/Section.astro";
+import SectionHeading from "../ui/SectionHeading.astro";
+import Icon from "../ui/Icon.astro";
+---
+
+<Section id="producto" tone="muted">
+  <SectionHeading
+    eyebrow="Qué incluye"
+    title="Todo lo que necesitás para usar WhatsApp desde tus sistemas"
+    subtitle="Una cuenta, un número, y las cuatro formas de usarlo."
+  />
+  <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      API_FEATURES.map((f) => (
+        <li class="rounded-2xl border border-ink-900/8 bg-card p-6">
+          <span class="flex size-10 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
+            <Icon name={f.icon} size={20} />
+          </span>
+          <h3 class="mt-5 text-lg">{f.title}</h3>
+          <p class="mt-2 text-[0.95rem] leading-relaxed text-ink-700">{f.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

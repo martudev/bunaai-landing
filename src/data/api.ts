@@ -1,0 +1,107 @@
+/**
+ * Textos de la home: la API de WhatsApp de Buna (autoservicio).
+ * Planes salen de buna-api (src/data/api/plans.json): no copiar precios acá.
+ */
+import plans from "./api/plans.json";
+
+export const API_PLANS = plans;
+
+export const API_NAV = [
+  { label: "Cómo funciona", href: "/#como-funciona" },
+  { label: "Precios", href: "/#precios" },
+  { label: "Documentación", href: "https://docs.buna.ai" },
+  { label: "Automatización", href: "/automatizacion" },
+] as const;
+
+export const API_HERO = {
+  eyebrow: "API oficial de WhatsApp · Tech Provider de Meta",
+  title: "La API de WhatsApp de tu negocio, lista hoy",
+  subtitle:
+    "Mandá y recibí mensajes desde tu sistema o desde Claude, con tu mismo número: sigue funcionando en la app del celular. Precio fijo en pesos, sin cobro por mensaje.",
+  bullets: [
+    "Tu número sigue en WhatsApp Business del celular",
+    "Webhooks firmados, errores claros y documentación en español",
+    "Sin servidores: lo operamos nosotros",
+  ],
+};
+
+export const API_FEATURES = [
+  {
+    icon: "plug",
+    title: "API REST",
+    text: "Mensajes, botones, listas, archivos y plantillas con un POST. Idempotencia incluida para no mandar dos veces.",
+  },
+  {
+    icon: "bell",
+    title: "Webhooks",
+    text: "Lo que te escriben y cada estado (entregado, leído, falló) llega a tu sistema, firmado y con reintentos.",
+  },
+  {
+    icon: "sparkles",
+    title: "MCP para Claude",
+    text: "Conectá tu WhatsApp a Claude u otro asistente de IA: lee tus chats y manda mensajes con los permisos que le des.",
+  },
+  {
+    icon: "message",
+    title: "Bandeja de chats",
+    text: "Mirá y contestá todas las conversaciones desde la web, aunque tu equipo no toque código.",
+  },
+] as const;
+
+export const API_STEPS = [
+  {
+    title: "Creá tu cuenta",
+    text: "Elegí un plan y pagalo con Mercado Pago. Sin contratos: cancelás cuando quieras.",
+  },
+  {
+    title: "Conectá tu número",
+    text: "Entrás con el Facebook del negocio y confirmás en el celular. El número sigue andando en la app WhatsApp Business.",
+  },
+  {
+    title: "Mandá tu primer mensaje",
+    text: "Creá una clave de API, configurá tu webhook y listo. Toda la guía está en docs.buna.ai.",
+  },
+] as const;
+
+export const API_FAQS = [
+  {
+    question: "¿Puedo seguir usando WhatsApp Business en el celular?",
+    answer:
+      "Sí. Buna se conecta en modo coexistencia: el mismo número funciona en la app del celular y en la API a la vez. Lo que contestás desde el celular también aparece en Buna.",
+  },
+  {
+    question: "¿Cuánto cuesta cada mensaje?",
+    answer:
+      "Buna no cobra por mensaje: pagás un plan fijo por mes en pesos, con un tope de mensajes. Meta cobra aparte las plantillas y, pasadas las primeras 1.000 del mes, las respuestas; se lo pagás directo a Meta, con tu tarjeta. Lo que mandás desde la app del celular no se paga.",
+  },
+  {
+    question: "¿Necesito servidores o saber programar?",
+    answer:
+      "No hace falta servidores: todo corre en Buna. Para usar la API necesitás a alguien que programe; si no, podés usar la bandeja de chats o conectar Claude por MCP y pedirle las cosas en castellano.",
+  },
+  {
+    question: "¿Qué pasa si llego al tope de mensajes del mes?",
+    answer:
+      "Los envíos se frenan hasta el mes siguiente o hasta que subas de plan. En la app ves cuántos te quedan. Nunca te cobramos excedente. Lo que te escriben se sigue recibiendo.",
+  },
+  {
+    question: "¿Puedo mandar mensajes masivos?",
+    answer:
+      "Podés mandar plantillas aprobadas por Meta a contactos que aceptaron recibir mensajes tuyos. No se permite spam ni listas compradas: además de ir contra los términos, Meta baja la calidad del número y lo puede bloquear.",
+  },
+  {
+    question: "¿En qué se diferencia de Buna Automatización?",
+    answer:
+      "La API es para que tus sistemas o tu asistente de IA usen tu WhatsApp. Buna Automatización es el producto donde nosotros armamos y operamos agentes de IA que atienden y venden por vos.",
+  },
+] as const;
+
+/** El ejemplo de código de la home (curl, igual que en docs.buna.ai/empezar). */
+export const API_CODE_SAMPLE = `curl https://api.buna.ai/v1/messages \\
+  -H "Authorization: Bearer $BUNA_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "to": "5491122334455",
+    "type": "text",
+    "text": { "body": "¡Hola Ana! Tu pedido ya salió 🚚" }
+  }'`;

@@ -1,0 +1,75 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import plans from "../../data/api/plans.json";
+
+const n = (v: number) => v.toLocaleString("es-AR");
+---
+
+<DocsLayout
+  title="Límites y planes"
+  description="Mensajes por mes, pedidos por minuto, webhooks e historial de cada plan de la API de WhatsApp de Buna, y los límites de Meta."
+>
+  <p>
+    Cada plan tiene un precio fijo por mes en pesos. Los mensajes que cuentan son los que salen por Buna
+    (API, MCP o la bandeja de chats). Lo que te escriben y lo que contestás desde el celular no cuenta.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        {plans.map((p) => <th>{p.name}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Precio por mes</td>{plans.map((p) => <td>${n(p.priceArs)}</td>)}</tr>
+      <tr><td>Mensajes por mes</td>{plans.map((p) => <td>{n(p.monthlyMessages)}</td>)}</tr>
+      <tr><td>Pedidos a la API por minuto</td>{plans.map((p) => <td>{p.requestsPerMinute}</td>)}</tr>
+      <tr><td>Webhooks</td>{plans.map((p) => <td>{p.webhooks}</td>)}</tr>
+      <tr><td>Historial de mensajes</td>{plans.map((p) => <td>{p.retentionDays} días</td>)}</tr>
+    </tbody>
+  </table>
+
+  <h2 id="mensajes-del-mes">Mensajes del mes</h2>
+  <ul>
+    <li>Se cuentan por mes calendario y vuelven a cero el día 1. <code>GET /usage</code> muestra cuántos usaste y cuándo se reinicia.</li>
+    <li>Al llegar al tope, los envíos responden <code>429 plan_monthly_limit</code> hasta el mes siguiente o hasta que subas de plan. No cobramos excedente.</li>
+    <li>Las plantillas no tienen un tope aparte: cuentan como un mensaje más.</li>
+  </ul>
+
+  <h2 id="pedidos-por-minuto">Pedidos por minuto</h2>
+  <p>
+    Si pasás el tope de tu plan, la respuesta es <code>429 rate_limited</code> con el header <code>Retry-After</code>
+    (segundos). Esperá ese tiempo y reintentá; si mandás muchos mensajes, repartilos en el tiempo.
+  </p>
+
+  <h2 id="historial">Historial</h2>
+  <p>
+    Los mensajes se borran solos después de los días de historial de tu plan. Si subís de plan, los que todavía no se
+    borraron quedan más tiempo. Los archivos no se guardan en Buna: están en Meta por un tiempo limitado.
+  </p>
+
+  <h2 id="limites-de-meta">Límites de Meta</h2>
+  <p>Además de los del plan, Meta pone los suyos, que no dependen de Buna:</p>
+  <ul>
+    <li>
+      <strong>Contactos por día con plantillas</strong>: cuántas personas distintas podés contactar fuera de las 24 h, en
+      24 h móviles. Es por portfolio de Meta (compartido entre sus números): empieza en 250 y sube a 2.000, 10.000,
+      100.000 e ilimitado cuando verificás el negocio en Meta o mandás plantillas de buena calidad.
+    </li>
+    <li>
+      <strong>Calidad del número</strong>: si muchos te bloquean o reportan, la calidad baja y Meta puede restringir el
+      número (<code>number_restricted</code>).
+    </li>
+    <li>
+      <strong>Mensajes seguidos al mismo contacto</strong>: uno cada 6 segundos, con algo de margen para ráfagas. Si te
+      pasás, Meta frena (<code>pair_rate_limited</code>).
+    </li>
+    <li>
+      <strong>Marketing por persona</strong>: WhatsApp limita cuántas plantillas de marketing recibe cada persona, con un
+      criterio propio que no publica. Si no la entrega, falla con <code>marketing_not_delivered</code>: no reintentes
+      antes de 24 h.
+    </li>
+  </ul>
+  <p>Los ves en app.buna.ai → WhatsApp → Inicio. Buna puede frenar envíos para no pasarse de ellos.</p>
+</DocsLayout>

@@ -1,0 +1,73 @@
+---
+import { API_CODE_SAMPLE, API_HERO } from "../../data/api";
+import { API_CTA } from "../../data/site";
+import Button from "../ui/Button.astro";
+import Icon from "../ui/Icon.astro";
+---
+
+<section class="relative overflow-hidden bg-surface">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60rem_40rem_at_70%_-10%,var(--color-brand-50),transparent_70%),radial-gradient(40rem_30rem_at_10%_0%,var(--color-glow),transparent_65%)]"
+  >
+  </div>
+
+  <div class="container-page grid gap-14 py-16 md:py-24 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16 [&>*]:min-w-0">
+    <div>
+      <p
+        class="inline-flex items-center gap-2 rounded-full border border-brand-500/50 bg-brand-50 px-3.5 py-1.5 text-sm font-medium text-brand-800"
+      >
+        <Icon name="shield" size={15} />
+        {API_HERO.eyebrow}
+      </p>
+      <h1 class="mt-6 text-[2.5rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem]">{API_HERO.title}</h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-700 md:text-xl">{API_HERO.subtitle}</p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <Button href={API_CTA.primary.href} size="lg" class="max-sm:w-full">
+          {API_CTA.primary.label}
+          <Icon name="arrow-right" size={18} />
+        </Button>
+        <Button href={API_CTA.docs.href} variant="secondary" size="lg" class="max-sm:w-full">
+          {API_CTA.docs.label}
+        </Button>
+      </div>
+
+      <ul class="mt-9 grid gap-3 border-t border-ink-900/8 pt-8">
+        {
+          API_HERO.bullets.map((bullet) => (
+            <li class="flex items-start gap-3 text-[0.98rem] text-ink-700">
+              <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700">
+                <Icon name="check" size={13} />
+              </span>
+              {bullet}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="relative lg:pl-4">
+      <div class="overflow-hidden rounded-2xl bg-contrast text-white shadow-[0_24px_60px_-24px_rgba(11,11,11,0.45)]">
+        <div class="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+          <span class="size-2.5 rounded-full bg-brand-400"></span>
+          <span class="size-2.5 rounded-full bg-white/20"></span>
+          <span class="size-2.5 rounded-full bg-white/20"></span>
+          <span class="ml-2 text-xs font-medium text-white/60">Tu primer mensaje</span>
+        </div>
+        <pre class="whitespace-pre-wrap break-words p-5 text-[0.8rem] leading-relaxed text-white/90"><code>{API_CODE_SAMPLE}</code></pre>
+        <div class="border-t border-white/10 px-5 pt-4 pb-12 text-[0.8rem] leading-relaxed">
+          <p class="text-white/50">202 Accepted</p>
+          <pre class="mt-1 whitespace-pre-wrap break-words text-brand-300"><code>{`{ "message": { "id": "msg_01J…",
+               "status": "accepted" } }`}</code></pre>
+        </div>
+      </div>
+      <div
+        class="absolute -bottom-7 right-4 max-w-[16rem] rounded-2xl rounded-bl-md border border-ink-900/10 bg-card p-3.5 text-[0.85rem] text-ink-900 shadow-lg sm:-right-3"
+      >
+        <p class="text-xs font-medium text-ink-500">WhatsApp · ahora</p>
+        <p class="mt-1">¡Hola Ana! Tu pedido ya salió 🚚</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+---
+layout: ../../layouts/DocsLayout.astro
+title: MCP (Claude y otros)
+description: Conectá tu WhatsApp a Claude u otro asistente de IA con el servidor MCP de Buna.
+---
+
+El servidor MCP de Buna deja que un asistente de IA (Claude, ChatGPT, Cursor o cualquier cliente MCP) lea tus chats y mande mensajes por tu WhatsApp, con los permisos que le des.
+
+- URL: `https://api.buna.ai/v1/mcp` (transporte Streamable HTTP)
+- Lo que mande el asistente cuenta como enviado por vos y suma a los mensajes del mes, igual que la API.
+
+## Conectarlo a Claude
+
+1. En Claude: **Configuración → Conectores → Agregar conector personalizado**.
+2. Pegá la URL `https://api.buna.ai/v1/mcp`.
+3. Claude te lleva a Buna: entrás con tu cuenta y elegís qué puede hacer (leer, mandar, administrar).
+
+Para desconectarlo, en [app.buna.ai → WhatsApp → API y MCP](https://app.buna.ai/whatsapp/api) tocá **Desconectar** al lado de la conexión. Deja de tener acceso al instante.
+
+## Con una clave de API
+
+Los clientes que no hacen OAuth pueden usar una [clave de API](autenticacion) en el header:
+
+```json
+{
+  "mcpServers": {
+    "buna-whatsapp": {
+      "type": "http",
+      "url": "https://api.buna.ai/v1/mcp",
+      "headers": { "Authorization": "Bearer buna_live_..." }
+    }
+  }
+}
+```
+
+Las herramientas disponibles dependen de los permisos de la clave.
+
+## Herramientas
+
+| Herramienta | Permiso | Qué hace |
+| --- | --- | --- |
+| `get_account` | read | Número conectado, plan, uso del mes, si los envíos están pausados. |
+| `list_conversations` | read | Chats, del más reciente al más viejo. |
+| `get_conversation` | read | Mensajes de un chat. |
+| `get_message` | read | Estado de un mensaje y el error si falló. |
+| `list_contacts` | read | Contactos y bajas de marketing. |
+| `list_templates` | read | Plantillas y su estado. |
+| `send_message` | send | Mensaje libre (dentro de las 24 h). |
+| `send_template` | send | Una plantilla a un contacto. |
+| `send_template_bulk` | send | La misma plantilla a hasta 200 contactos. Pide confirmación. |
+| `get_bulk_send` | read | Cómo va un envío a varios. |
+| `create_template` | manage | Crear una plantilla (queda en revisión de Meta). |
+| `delete_template` | manage | Borrar una plantilla. Pide confirmación. |
+| `set_marketing_opt_out` | manage | Marcar o desmarcar una baja de marketing. |
+| `confirm_action` | — | Ejecuta lo que pidió confirmación, con su `confirm_token`. |
+
+## Confirmaciones
+
+Mandar a muchos y borrar plantillas no se hacen de una: la herramienta devuelve un resumen y un `confirm_token`, el asistente te lo muestra y recién cuando decís que sí llama a `confirm_action`. El token vence a los 10 minutos.
+
+Los errores de las herramientas usan los mismos [códigos](errores) que la API.
+
+## MCP de la plataforma de automatización
+
+Si usás **Buna Automatización** (bots), ese producto tiene su propio MCP, distinto de este. Este es solo para la API de WhatsApp.
