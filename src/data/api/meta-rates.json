@@ -1,0 +1,19 @@
+{
+  "market": "Argentina",
+  "effectiveFrom": "2026-10-01",
+  "checkedAt": "2026-12-18",
+  "source": "https://developers.facebook.com/docs/whatsapp/pricing",
+  "freeRepliesPerMonth": 1000,
+  "usd": {
+    "marketing": 0.0618,
+    "utility": 0.026,
+    "authentication": 0.026,
+    "service": 0.026
+  },
+  "ars": {
+    "marketing": 89.562,
+    "utility": 37.6798,
+    "authentication": 37.6798,
+    "service": 37.6798
+  }
+}

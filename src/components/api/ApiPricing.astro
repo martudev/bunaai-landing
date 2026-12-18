@@ -5,6 +5,7 @@ import Section from "../ui/Section.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 import Button from "../ui/Button.astro";
 import Icon from "../ui/Icon.astro";
+import MetaCostCalculator from "./MetaCostCalculator.astro";
 
 const n = (v: number) => v.toLocaleString("es-AR");
 // El del medio va destacado: es el que más conviene para arrancar con volumen.
@@ -54,12 +55,14 @@ const featured = "pro";
       ))
     }
   </ul>
-  <div class="mx-auto mt-8 flex max-w-3xl items-start gap-3 rounded-2xl border border-ink-900/10 bg-card p-5 text-[0.95rem] text-ink-700">
-    <Icon name="alert" size={20} class="mt-0.5 shrink-0 text-brand-700" />
-    <p>
-      <strong class="text-ink-900">Meta cobra aparte las plantillas</strong> y se lo
-      pagás directo a Meta, con tu tarjeta. Las primeras 1.000 respuestas del mes dentro de las 24 h no se pagan.
-      <a href="https://docs.buna.ai/costos-de-meta" class="font-medium text-brand-600 hover:underline">Ver qué cobra Meta</a>.
+  <div class="mx-auto mt-10 max-w-4xl">
+    <p class="mb-4 text-center text-[0.95rem] text-ink-700">
+      <strong class="text-ink-900">Meta cobra aparte las plantillas</strong> (y las respuestas desde la 1.001 del mes), directo a tu tarjeta.
+      Calculá cuánto sería:
+    </p>
+    <MetaCostCalculator />
+    <p class="mt-3 text-center text-sm">
+      <a href="https://docs.buna.ai/costos-de-meta" class="font-medium text-brand-600 hover:underline">Qué cobra Meta y cómo se paga</a>
     </p>
   </div>
 </Section>

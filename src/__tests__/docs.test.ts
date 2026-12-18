@@ -105,3 +105,16 @@ describe("home (API de WhatsApp)", () => {
     expect(read("src/pages/automatizacion.astro")).toContain("<Hero />");
   });
 });
+
+describe("calculadora del costo de Meta", () => {
+  it("da lo mismo que buna-api (src/api/metaRates.ts, mismos casos)", async () => {
+    const { estimateMetaCost } = await import("../lib/metaCost");
+    expect(estimateMetaCost({ marketing: 0, utility: 0, replies: 1_000 })).toMatchObject({ ars: 0, usd: 0, billableReplies: 0 });
+    expect(estimateMetaCost({ marketing: 0, utility: 0, replies: 1_001 })).toMatchObject({ ars: 38, usd: 0.03 });
+    expect(estimateMetaCost({ marketing: 500, utility: 300, replies: 3_000 })).toMatchObject({ ars: 131_445, usd: 90.7 });
+    expect(estimateMetaCost({ marketing: 1_000, utility: 0, replies: 1_000 }).plan?.id).toBe("starter");
+    expect(estimateMetaCost({ marketing: 1_000, utility: 0, replies: 1_001 }).plan?.id).toBe("pro");
+    expect(estimateMetaCost({ marketing: 40_001, utility: 0, replies: 0 }).plan).toBeNull();
+    expect(estimateMetaCost({ marketing: -5, utility: Number.NaN, replies: 2.9 })).toMatchObject({ ars: 0, totalMessages: 2 });
+  });
+});
