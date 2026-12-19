@@ -1,6 +1,6 @@
 ---
-import { API_PLANS } from "../../data/api";
-import { API_CTA } from "../../data/site";
+import { API_CUSTOM_PLAN, API_PLANS } from "../../data/api";
+import { API_CTA, whatsappLink } from "../../data/site";
 import Section from "../ui/Section.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
 import Button from "../ui/Button.astro";
@@ -15,10 +15,10 @@ const featured = "pro";
 <Section id="precios" tone="muted">
   <SectionHeading
     eyebrow="Precios"
-    title="Precio fijo en pesos, sin cobro por mensaje"
-    subtitle="Pagás por mes con Mercado Pago. Sin contratos ni excedentes: si llegás al tope, subís de plan o esperás al mes siguiente."
+    title="Empezá gratis. Después, precio fijo en pesos"
+    subtitle="Sin cobro por mensaje, sin contratos ni excedentes. Los planes pagos se pagan por mes con Mercado Pago; si llegás al tope, subís de plan o esperás al mes siguiente."
   />
-  <ul class="mt-12 grid gap-5 lg:grid-cols-3">
+  <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
     {
       API_PLANS.map((p) => (
         <li
@@ -29,8 +29,14 @@ const featured = "pro";
         >
           <h3 class="text-xl">{p.name}</h3>
           <p class="mt-4">
-            <span class="font-display text-4xl font-bold">${n(p.priceArs)}</span>
-            <span class="text-ink-500"> /mes</span>
+            {p.priceArs ? (
+              <>
+                <span class="font-display text-4xl font-bold">${n(p.priceArs)}</span>
+                <span class="text-ink-500"> /mes</span>
+              </>
+            ) : (
+              <span class="font-display text-4xl font-bold">Gratis</span>
+            )}
           </p>
           <ul class="mt-6 space-y-2.5 text-[0.95rem] text-ink-700">
             {[
@@ -54,6 +60,18 @@ const featured = "pro";
         </li>
       ))
     }
+    <li class="flex flex-col rounded-2xl border border-ink-900/8 bg-card p-7">
+      <h3 class="text-xl">{API_CUSTOM_PLAN.name}</h3>
+      <p class="mt-4">
+        <span class="font-display text-[1.75rem] leading-[2.5rem] font-bold">Consultanos</span>
+      </p>
+      <p class="mt-6 text-[0.95rem] text-ink-700">{API_CUSTOM_PLAN.description}</p>
+      <div class="mt-auto pt-7">
+        <Button href={whatsappLink("Hola, quiero consultar por un plan a medida de la API de WhatsApp de Buna.")} variant="secondary" class="w-full">
+          Consultanos
+        </Button>
+      </div>
+    </li>
   </ul>
   <div class="mx-auto mt-10 max-w-4xl">
     <p class="mb-4 text-center text-[0.95rem] text-ink-700">

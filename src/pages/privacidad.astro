@@ -15,7 +15,7 @@ import { SITE } from "../data/site";
   heading="Política de privacidad"
   description="Qué datos trata BunaAI, para qué, con quién los comparte y cómo podés acceder a ellos, corregirlos o pedir que se eliminen."
   path="/privacidad"
-  updated="18 de diciembre de 2026"
+  updated="19 de diciembre de 2026"
 >
   <p>
     Esta política explica cómo {SITE.name} trata los datos personales en su sitio web
@@ -116,7 +116,10 @@ import { SITE } from "../data/site";
     mensajes se le pasan al cliente por la API, a las direcciones de sus webhooks y a los
     asistentes que el cliente conecte por MCP (por ejemplo Claude). Lo que pase con esos
     datos en los sistemas del cliente o en esos asistentes es responsabilidad del cliente y
-    de sus proveedores.
+    de sus proveedores. Sí usamos un modelo de inteligencia artificial (Anthropic) para
+    revisar, después de enviados, los mensajes que salen por cada cuenta y detectar usos
+    que prohíben nuestros términos o las políticas de Meta. Para eso le mandamos el texto
+    de los mensajes, sin el número ni el nombre de los contactos.
   </p>
   <p>
     Para generar respuestas y transcribir audios usamos proveedores de modelos de

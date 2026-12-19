@@ -8,7 +8,7 @@ import { SITE } from "../data/site";
   heading="Términos y condiciones"
   description="Las condiciones de uso de BunaAI: qué incluye el servicio, cómo se cobra, qué se puede y qué no se puede hacer, y cómo dar de baja la cuenta."
   path="/terminos"
-  updated="18 de diciembre de 2026"
+  updated="19 de diciembre de 2026"
 >
   <p>
     Estos términos regulan el uso del sitio buna.ai, de la aplicación app.buna.ai, de la API
@@ -90,6 +90,15 @@ import { SITE } from "../data/site";
       de que salgan.
     </li>
     <li>
+      <strong>Revisión automática.</strong> Para cuidar el número del Cliente y la plataforma,
+      {SITE.name} revisa después de enviados los mensajes que salen por la cuenta (con el
+      mensaje del contacto que contestan), con un modelo de inteligencia artificial, para
+      detectar usos que prohíben estos términos o las políticas de Meta. La revisión no
+      decide sola: si encuentra algo, lo revisa una persona de {SITE.name}. Si es grave
+      (por ejemplo venta de drogas o armas, estafas o contenido sexual con menores), los
+      envíos se pausan hasta esa revisión.
+    </li>
+    <li>
       <strong>Consentimiento.</strong> El Cliente solo puede escribirles a personas que le
       dieron su consentimiento (opt-in) para recibir mensajes del negocio por WhatsApp, y
       tiene que respetar a quien pida no recibir más mensajes. {SITE.name} deja marcar a un
@@ -100,7 +109,8 @@ import { SITE } from "../data/site";
       <strong>Políticas de Meta.</strong> El Cliente tiene que cumplir la Política de
       WhatsApp Business, la Política de Comercio y las condiciones de la Plataforma de
       WhatsApp Business. Está prohibido el spam, usar listas de contactos compradas o de
-      terceros y ofrecer productos o servicios que Meta prohíbe.
+      terceros y ofrecer productos o servicios que Meta prohíbe (ver{" "}
+      <a href="#uso">Uso permitido</a>).
     </li>
     <li>
       <strong>Número y portfolio propios.</strong> El número y el portfolio comercial de Meta
@@ -149,10 +159,12 @@ import { SITE } from "../data/site";
     <li>
       Los planes se cobran por adelantado, en pesos argentinos, con Mercado Pago. Los de
       Automatización se pagan de forma mensual o anual, según lo que elija el Cliente, y sus
-      precios están en <a href="/precios">buna.ai/precios</a>. Los de la API de WhatsApp
-      son un monto fijo por mes, que se ve en <a href="/#precios">buna.ai</a>, y se pagan
-      desde el día del registro: hasta el primer pago no se puede conectar WhatsApp ni
-      mandar mensajes.
+      precios están en <a href="/precios">buna.ai/precios</a>. En la API de WhatsApp, el
+      plan Inicial es gratis; los demás son un monto fijo por mes, que se ve en
+      {" "}<a href="/#precios">buna.ai</a>: al pasar a uno pago, hasta que se acredita el
+      primer pago no se pueden mandar mensajes. {SITE.name} puede cambiar o dejar de
+      ofrecer el plan gratis avisando con 30 días de anticipación. Los planes a medida se
+      acuerdan por escrito.
     </li>
     <li>
       En Automatización, el uso de inteligencia artificial se descuenta de un crédito
@@ -180,7 +192,26 @@ import { SITE } from "../data/site";
     </li>
     <li>
       Ofrecer productos o servicios ilegales o prohibidos por las políticas de WhatsApp, o
-      publicar contenido engañoso, ofensivo o que infrinja derechos de terceros.
+      publicar contenido engañoso, ofensivo o que infrinja derechos de terceros. Entre otros,
+      las políticas de WhatsApp prohíben: drogas (con o sin receta), armas de fuego,
+      tabaco, productos y servicios para adultos o contenido sexual, servicios de citas,
+      apuestas y juegos con dinero real sin permiso de Meta, monedas virtuales o
+      criptomonedas, préstamos de día de pago o entre particulares, cobranza de deudas,
+      marketing multinivel, partes del cuerpo, animales vivos, materiales peligrosos,
+      partidos y campañas políticas, y negocios fraudulentos o engañosos. El alcohol y los
+      medicamentos de venta libre se permiten solo donde la ley lo deja y nunca a menores de
+      18 años.
+    </li>
+    <li>
+      Ofrecer un asistente de inteligencia artificial de uso general (un chatbot cuyo fin
+      principal sea conversar o responder sobre cualquier tema), algo que WhatsApp no
+      permite en su plataforma para empresas. Sí se puede usar inteligencia artificial para
+      atender, vender o dar soporte sobre el negocio del Cliente, con la opción de hablar con
+      una persona.
+    </li>
+    <li>
+      Pedir números completos de tarjetas, cuentas bancarias, documentos u otros datos
+      sensibles por WhatsApp.
     </li>
     <li>Suplantar a otras personas o negocios.</li>
     <li>

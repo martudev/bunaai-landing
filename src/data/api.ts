@@ -3,8 +3,11 @@
  * Planes salen de buna-api (src/data/api/plans.json): no copiar precios acá.
  */
 import plans from "./api/plans.json";
+import customPlan from "./api/plan-custom.json";
 
 export const API_PLANS = plans;
+/** "A medida": sin precio, se consulta. */
+export const API_CUSTOM_PLAN = customPlan;
 
 export const API_NAV = [
   { label: "Cómo funciona", href: "/#como-funciona" },
@@ -51,7 +54,7 @@ export const API_FEATURES = [
 export const API_STEPS = [
   {
     title: "Pedí tu cuenta",
-    text: "Escribinos y te la creamos. Elegís el plan y lo pagás con Mercado Pago. Sin contratos: cancelás cuando quieras.",
+    text: "Escribinos y te la creamos. Arrancás gratis con el plan Inicial; si necesitás más, lo pagás con Mercado Pago. Sin contratos: cancelás cuando quieras.",
   },
   {
     title: "Conectá tu número",
@@ -72,7 +75,7 @@ export const API_FAQS = [
   {
     question: "¿Cuánto cuesta cada mensaje?",
     answer:
-      "Buna no cobra por mensaje: pagás un plan fijo por mes en pesos, con un tope de mensajes. Meta cobra aparte las plantillas y, pasadas las primeras 1.000 del mes, las respuestas; se lo pagás directo a Meta, con tu tarjeta. Lo que mandás desde la app del celular no se paga.",
+      "Buna no cobra por mensaje: el plan Inicial es gratis y los demás tienen un precio fijo por mes en pesos, cada uno con un tope de mensajes. Meta cobra aparte las plantillas y, pasadas las primeras 1.000 del mes, las respuestas; se lo pagás directo a Meta, con tu tarjeta. Lo que mandás desde la app del celular no se paga.",
   },
   {
     question: "¿Necesito servidores o saber programar?",

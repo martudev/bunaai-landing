@@ -2229,8 +2229,8 @@
   "x-buna-plans": [
     {
       "id": "starter",
-      "name": "Starter",
-      "priceArs": 10000,
+      "name": "Inicial",
+      "priceArs": 0,
       "monthlyMessages": 2000,
       "requestsPerMinute": 30,
       "retentionDays": 30,
@@ -2239,8 +2239,8 @@
     },
     {
       "id": "pro",
-      "name": "Pro",
-      "priceArs": 25000,
+      "name": "Crecimiento",
+      "priceArs": 10000,
       "monthlyMessages": 10000,
       "requestsPerMinute": 60,
       "retentionDays": 90,
@@ -2249,8 +2249,8 @@
     },
     {
       "id": "business",
-      "name": "Business",
-      "priceArs": 60000,
+      "name": "Empresa",
+      "priceArs": 25000,
       "monthlyMessages": 40000,
       "requestsPerMinute": 120,
       "retentionDays": 180,

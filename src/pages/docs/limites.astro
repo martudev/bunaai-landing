@@ -10,7 +10,8 @@ const n = (v: number) => v.toLocaleString("es-AR");
   description="Mensajes por mes, pedidos por minuto, webhooks e historial de cada plan de la API de WhatsApp de Buna, y los límites de Meta."
 >
   <p>
-    Cada plan tiene un precio fijo por mes en pesos. Los mensajes que cuentan son los que salen por Buna
+    El plan Inicial es gratis; los demás tienen un precio fijo por mes en pesos. Si necesitás más que Empresa, escribinos
+    y armamos un plan a medida. Los mensajes que cuentan son los que salen por Buna
     (API, MCP o la bandeja de chats). Lo que te escriben y lo que contestás desde el celular no cuenta.
   </p>
 
@@ -22,7 +23,7 @@ const n = (v: number) => v.toLocaleString("es-AR");
       </tr>
     </thead>
     <tbody>
-      <tr><td>Precio por mes</td>{plans.map((p) => <td>${n(p.priceArs)}</td>)}</tr>
+      <tr><td>Precio por mes</td>{plans.map((p) => <td>{p.priceArs ? `$${n(p.priceArs)}` : "Gratis"}</td>)}</tr>
       <tr><td>Mensajes por mes</td>{plans.map((p) => <td>{n(p.monthlyMessages)}</td>)}</tr>
       <tr><td>Pedidos a la API por minuto</td>{plans.map((p) => <td>{p.requestsPerMinute}</td>)}</tr>
       <tr><td>Webhooks</td>{plans.map(() => <td>Sin límite</td>)}</tr>
