@@ -2095,7 +2095,10 @@
           "message.failed",
           "contact.updated",
           "history.imported",
-          "whatsapp.disconnected"
+          "whatsapp.disconnected",
+          "whatsapp.quality_updated",
+          "template.status_updated",
+          "template.quality_updated"
         ],
         "description": "El evento que se manda a esta URL."
       },

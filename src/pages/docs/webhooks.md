@@ -19,6 +19,9 @@ Podés tener los que quieras, en cualquier plan, y mandar el mismo evento a vari
 | `contact.updated` | Cambió un contacto (nombre agendado, baja de marketing). |
 | `history.imported` | Llegó una tanda del historial de la app. |
 | `whatsapp.disconnected` | Meta desconectó tu número de Buna. |
+| `whatsapp.quality_updated` | El número quedó marcado por baja calidad (o se recuperó), o Meta le subió o bajó el límite de contactos nuevos por día. |
+| `template.status_updated` | Meta aprobó, rechazó, pausó o desactivó una plantilla. |
+| `template.quality_updated` | Cambió la calidad de una plantilla (`green`, `yellow`, `red`) o Meta le cambió la categoría (por ejemplo de `utility` a `marketing`, que cambia el precio). |
 | `webhook.test` | El evento de prueba (`POST /webhooks/{id}/test`). |
 
 ## La prueba antes de guardar
@@ -76,6 +79,42 @@ Los estados llegan así:
     "status": "failed",
     "at": "2026-12-18T15:04:59.000Z",
     "error": { "code": "recipient_unavailable", "message": "...", "next_step": "...", "meta": { "code": 131026 } }
+  }
+}
+```
+
+Plantillas (`status`: `approved`, `rejected`, `paused`, `disabled`, `flagged`…; `reason` viene en los rechazos y pausas):
+
+```json
+{
+  "id": "evt_01J...",
+  "type": "template.status_updated",
+  "created_at": "2026-12-18T15:10:00.000Z",
+  "data": {
+    "template": { "id": "1234567890", "name": "recordatorio_turno", "language": "es_AR" },
+    "status": "rejected",
+    "reason": "INVALID_FORMAT",
+    "at": "2026-12-18T15:10:00.000Z",
+    "next_step": "Revisá el motivo (`reason`), corregila y creala de nuevo con otro nombre."
+  }
+}
+```
+
+`template.quality_updated` trae `template`, `change` (`quality` o `category`), `previous` y `current`.
+
+Calidad del número (`event`: `flagged`, `unflagged`, `downgrade`, `upgrade`; `messaging_limit` es de contactos nuevos por día, `null` = sin límite):
+
+```json
+{
+  "id": "evt_01J...",
+  "type": "whatsapp.quality_updated",
+  "created_at": "2026-12-18T15:20:00.000Z",
+  "data": {
+    "phone": "5491122334455",
+    "event": "downgrade",
+    "messaging_limit": { "previous": 1000, "current": 250 },
+    "at": "2026-12-18T15:20:00.000Z",
+    "next_step": "Meta bajó el límite de contactos nuevos por día por la calidad del número."
   }
 }
 ```

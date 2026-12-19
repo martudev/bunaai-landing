@@ -10,3 +10,4 @@ Lo que está en `/v1` no se rompe: lo nuevo se agrega sin sacar ni renombrar cam
 
 - Primera versión pública: mensajes, plantillas, conversaciones, contactos, archivos, webhooks firmados y servidor MCP.
 - Webhooks (antes de abrir el registro): cada webhook es un evento a una URL (`event` en vez de `events`), sin límite por plan, y se prueba antes de guardarlo (`webhook_test_failed` si no responde bien).
+- Eventos nuevos: `template.status_updated`, `template.quality_updated` y `whatsapp.quality_updated`.
