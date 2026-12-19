@@ -818,7 +818,7 @@
           "Webhooks"
         ],
         "summary": "Crear un webhook",
-        "description": "El `secret` para verificar la firma se devuelve solo acá y al rotarlo: guardalo.",
+        "description": "Un webhook es un evento a una URL (para el mismo evento en varias URLs, creá uno por cada una). Antes de guardarlo, Buna le manda a la URL un ejemplo del evento con `\"test\": true` y el header `Buna-Test: true`; si no responde 2xx en 10 s (https válido, sin redirigir), no se guarda y vuelve `webhook_test_failed` con `details.reason`. El `secret` para verificar la firma se devuelve solo acá y al rotarlo: guardalo.",
         "operationId": "createWebhook",
         "x-buna-scope": "manage",
         "requestBody": {
@@ -856,6 +856,9 @@
           "409": {
             "$ref": "#/components/responses/Error409"
           },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
           "429": {
             "$ref": "#/components/responses/Error429"
           }
@@ -867,7 +870,8 @@
         "tags": [
           "Webhooks"
         ],
-        "summary": "Cambiar URL, eventos o reactivarlo",
+        "summary": "Cambiar URL o evento, o reactivarlo",
+        "description": "Si cambia la URL o el evento, o se reactiva, se prueba antes igual que al crearlo: si falla, no cambia nada.",
         "operationId": "updateWebhook",
         "x-buna-scope": "manage",
         "parameters": [
@@ -892,8 +896,8 @@
                     "type": "string",
                     "format": "uri"
                   },
-                  "events": {
-                    "$ref": "#/components/schemas/WebhookEvents"
+                  "event": {
+                    "$ref": "#/components/schemas/WebhookEvent"
                   },
                   "active": {
                     "type": "boolean",
@@ -928,6 +932,12 @@
           },
           "404": {
             "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
           },
           "429": {
             "$ref": "#/components/responses/Error429"
@@ -1231,6 +1241,23 @@
           }
         }
       },
+      "Error422": {
+        "description": "Error (422). El `code` dice qué pasó; la lista completa está en https://docs.buna.ai/errores.",
+        "headers": {
+          "Buna-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
       "Error429": {
         "description": "Error (429). El `code` dice qué pasó; la lista completa está en https://docs.buna.ai/errores.",
         "headers": {
@@ -1306,6 +1333,7 @@
                   "plan_monthly_limit",
                   "rate_limited",
                   "invalid_request",
+                  "webhook_test_failed",
                   "invalid_phone",
                   "media_too_large",
                   "unsupported_media_type",
@@ -2056,39 +2084,35 @@
           }
         }
       },
-      "WebhookEvents": {
-        "type": "array",
-        "minItems": 1,
-        "items": {
-          "type": "string",
-          "enum": [
-            "*",
-            "message.received",
-            "message.sent_from_app",
-            "message.sent",
-            "message.delivered",
-            "message.read",
-            "message.failed",
-            "contact.updated",
-            "history.imported",
-            "whatsapp.disconnected"
-          ]
-        },
-        "description": "`*` = todos (default)."
+      "WebhookEvent": {
+        "type": "string",
+        "enum": [
+          "message.received",
+          "message.sent_from_app",
+          "message.sent",
+          "message.delivered",
+          "message.read",
+          "message.failed",
+          "contact.updated",
+          "history.imported",
+          "whatsapp.disconnected"
+        ],
+        "description": "El evento que se manda a esta URL."
       },
       "WebhookInput": {
         "type": "object",
         "required": [
-          "url"
+          "url",
+          "event"
         ],
         "properties": {
           "url": {
             "type": "string",
             "format": "uri",
-            "description": "https público."
+            "description": "La dirección completa de tu sistema, https y pública (ej. `https://tusistema.com/buna/mensajes`). Buna le manda un `POST`."
           },
-          "events": {
-            "$ref": "#/components/schemas/WebhookEvents"
+          "event": {
+            "$ref": "#/components/schemas/WebhookEvent"
           }
         }
       },
@@ -2101,11 +2125,8 @@
           "url": {
             "type": "string"
           },
-          "events": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+          "event": {
+            "type": "string"
           },
           "active": {
             "type": "boolean"
@@ -2209,7 +2230,6 @@
       "priceArs": 10000,
       "monthlyMessages": 2000,
       "requestsPerMinute": 30,
-      "webhooks": 1,
       "retentionDays": 30,
       "whatsappNumbers": 1,
       "users": 1
@@ -2220,7 +2240,6 @@
       "priceArs": 25000,
       "monthlyMessages": 10000,
       "requestsPerMinute": 60,
-      "webhooks": 3,
       "retentionDays": 90,
       "whatsappNumbers": 1,
       "users": 3
@@ -2231,7 +2250,6 @@
       "priceArs": 60000,
       "monthlyMessages": 40000,
       "requestsPerMinute": 120,
-      "webhooks": 10,
       "retentionDays": 180,
       "whatsappNumbers": 3,
       "users": 10

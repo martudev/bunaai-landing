@@ -11,9 +11,27 @@ El servidor MCP de Buna deja que un asistente de IA (Claude, ChatGPT, Cursor o c
 
 ## Conectarlo a Claude
 
-1. En Claude: **Configuración → Conectores → Agregar conector personalizado**.
-2. Pegá la URL `https://api.buna.ai/v1/mcp`.
-3. Claude te lleva a Buna: entrás con tu cuenta y elegís qué puede hacer (leer, mandar, administrar).
+### claude.ai o Claude Desktop
+
+1. Abrí [claude.ai/customize/connectors](https://claude.ai/customize/connectors) y tocá **+ Agregar → Agregar conector personalizado**.
+2. Pegá la URL `https://api.buna.ai/v1/mcp` y tocá **Continuar**.
+3. Tocá **Agregar**. Claude te lleva a Buna: entrás con tu cuenta y elegís qué puede hacer (leer, mandar, administrar).
+
+En los planes Team y Enterprise de Claude, lo agrega el dueño de la organización y después cada persona toca **Conectar**.
+
+### Claude Code
+
+```bash
+claude mcp add --transport http --scope user buna-whatsapp https://api.buna.ai/v1/mcp
+```
+
+Después, en Claude Code, escribí `/mcp`, elegí **buna-whatsapp** y tocá **Authenticate**: se abre el navegador para entrar a Buna. Con `--scope user` queda en todos tus proyectos.
+
+Para un servidor sin navegador, usá una clave de API en el header (queda guardada en la configuración de Claude Code de esa máquina):
+
+```bash
+claude mcp add --transport http --scope user buna-whatsapp https://api.buna.ai/v1/mcp --header "Authorization: Bearer buna_live_..."
+```
 
 Para desconectarlo, en [app.buna.ai → WhatsApp → API y MCP](https://app.buna.ai/whatsapp/api) tocá **Desconectar** al lado de la conexión. Deja de tener acceso al instante.
 

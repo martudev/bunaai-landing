@@ -4,7 +4,9 @@ title: Webhooks
 description: Recibí los mensajes y estados de WhatsApp en tu sistema, con firma HMAC y reintentos.
 ---
 
-Un webhook es una URL de tu sistema a la que Buna le manda un `POST` por cada evento. Se crean en [app.buna.ai → WhatsApp → API y MCP](https://app.buna.ai/whatsapp/api) o con `POST /webhooks`. La cantidad depende del [plan](limites).
+Un webhook es **un evento a una URL**: elegís qué querés que te avisemos (por ejemplo `message.received`) y la dirección completa de tu sistema donde lo recibís (por ejemplo `https://tusistema.com/buna/mensajes`, no solo el dominio). Buna le manda un `POST` con el evento en JSON; el método no se puede cambiar.
+
+Podés tener los que quieras, en cualquier plan, y mandar el mismo evento a varias URLs (un webhook por cada una). Se crean en [app.buna.ai → WhatsApp → API y MCP](https://app.buna.ai/whatsapp/api) o con `POST /webhooks` (`{ "url": "...", "event": "message.received" }`).
 
 ## Eventos
 
@@ -19,7 +21,15 @@ Un webhook es una URL de tu sistema a la que Buna le manda un `POST` por cada ev
 | `whatsapp.disconnected` | Meta desconectó tu número de Buna. |
 | `webhook.test` | El evento de prueba (`POST /webhooks/{id}/test`). |
 
-Al crear el webhook elegís los eventos (`events`); `["*"]` (el default) es todos.
+## La prueba antes de guardar
+
+Antes de guardar un webhook (al crearlo, al cambiarle la URL o el evento y al reactivarlo), Buna le manda a la URL un ejemplo del evento elegido, firmado como cualquier otro, con `"test": true` en el cuerpo y el header `Buna-Test: true`. Para que se guarde, tu servidor tiene que:
+
+- responder un código entre **200 y 299**;
+- en menos de **10 segundos**;
+- por **https** con un certificado válido y sin redirigir a otra dirección.
+
+Si no, no se guarda y la respuesta es `422` con el código `webhook_test_failed` y `details.reason`, que dice qué falló (por ejemplo "Tu servidor respondió 500"). Ignorá en tu sistema los eventos con `"test": true`.
 
 ## Qué llega
 

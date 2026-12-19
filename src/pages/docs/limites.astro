@@ -25,7 +25,7 @@ const n = (v: number) => v.toLocaleString("es-AR");
       <tr><td>Precio por mes</td>{plans.map((p) => <td>${n(p.priceArs)}</td>)}</tr>
       <tr><td>Mensajes por mes</td>{plans.map((p) => <td>{n(p.monthlyMessages)}</td>)}</tr>
       <tr><td>Pedidos a la API por minuto</td>{plans.map((p) => <td>{p.requestsPerMinute}</td>)}</tr>
-      <tr><td>Webhooks</td>{plans.map((p) => <td>{p.webhooks}</td>)}</tr>
+      <tr><td>Webhooks</td>{plans.map(() => <td>Sin límite</td>)}</tr>
       <tr><td>Historial de mensajes</td>{plans.map((p) => <td>{p.retentionDays} días</td>)}</tr>
     </tbody>
   </table>

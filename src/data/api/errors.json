@@ -124,6 +124,15 @@
     "meta_codes": []
   },
   {
+    "code": "webhook_test_failed",
+    "type": "request",
+    "http": 422,
+    "message": "Tu URL no pasó la prueba, así que no guardamos el webhook.",
+    "next_step": "Revisá `details.reason`: dice qué falló. Tu servidor tiene que responder un código entre 200 y 299 en menos de 10 segundos, por https válido y sin redirigir. Arreglalo y volvé a guardar.",
+    "retryable": false,
+    "meta_codes": []
+  },
+  {
     "code": "invalid_phone",
     "type": "request",
     "http": 400,
