@@ -28,7 +28,7 @@ En [app.buna.ai → WhatsApp → Inicio](https://app.buna.ai/whatsapp/inicio) to
 Con el número conectado a la API, Meta desactiva algunas cosas de la app WhatsApp Business:
 
 - Grupos, mensajes temporales, "ver una vez", ubicación en tiempo real y llamadas no pasan por la API.
-- Las listas de difusión de la app quedan de solo lectura (para mandar a muchos, usá plantillas).
+- Las listas de difusión de la app quedan de solo lectura.
 - Mensajes de bienvenida, de ausencia, respuestas rápidas y etiquetas de la app.
 
 Necesitás la app en la versión 2.24.17 o más nueva.

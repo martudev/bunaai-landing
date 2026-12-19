@@ -85,9 +85,9 @@ export const API_FAQS = [
       "Los envíos se frenan hasta el mes siguiente o hasta que subas de plan. En la app ves cuántos te quedan. Nunca te cobramos excedente. Lo que te escriben se sigue recibiendo.",
   },
   {
-    question: "¿Puedo mandar mensajes masivos?",
+    question: "¿Puedo mandar difusiones o mensajes masivos?",
     answer:
-      "Podés mandar plantillas aprobadas por Meta a contactos que aceptaron recibir mensajes tuyos. No se permite spam ni listas compradas: además de ir contra los términos, Meta baja la calidad del número y lo puede bloquear.",
+      "Buna no tiene una función de difusiones. Pero si usás Claude con el MCP de Buna, le podés pedir que le mande una plantilla aprobada a los contactos que elijas: la manda de a uno, con las mismas reglas que cualquier envío (no le llega a quien pidió no recibir marketing y cuenta en tu plan). Solo a gente que aceptó recibir mensajes tuyos: el spam o las listas compradas hacen que Meta baje la calidad del número y lo puede bloquear.",
   },
   {
     question: "¿En qué se diferencia de Buna Automatización?",

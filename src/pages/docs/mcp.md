@@ -47,8 +47,6 @@ Las herramientas disponibles dependen de los permisos de la clave.
 | `list_templates` | read | Plantillas y su estado. |
 | `send_message` | send | Mensaje libre (dentro de las 24 h). |
 | `send_template` | send | Una plantilla a un contacto. |
-| `send_template_bulk` | send | La misma plantilla a hasta 200 contactos. Pide confirmación. |
-| `get_bulk_send` | read | Cómo va un envío a varios. |
 | `create_template` | manage | Crear una plantilla (queda en revisión de Meta). |
 | `delete_template` | manage | Borrar una plantilla. Pide confirmación. |
 | `set_marketing_opt_out` | manage | Marcar o desmarcar una baja de marketing. |
@@ -56,7 +54,9 @@ Las herramientas disponibles dependen de los permisos de la clave.
 
 ## Confirmaciones
 
-Mandar a muchos y borrar plantillas no se hacen de una: la herramienta devuelve un resumen y un `confirm_token`, el asistente te lo muestra y recién cuando decís que sí llama a `confirm_action`. El token vence a los 10 minutos.
+Borrar una plantilla no se hace de una: la herramienta devuelve un resumen y un `confirm_token`, el asistente te lo muestra y recién cuando decís que sí llama a `confirm_action`. El token vence a los 10 minutos.
+
+No hay una herramienta de difusiones. Si le pedís al asistente que mande una plantilla a varios contactos, la manda de a uno con `send_template`, con las mismas reglas y límites que cualquier envío. Antes te muestra a quiénes y te pide que confirmes.
 
 Los errores de las herramientas usan los mismos [códigos](errores) que la API.
 
