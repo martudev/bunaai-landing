@@ -52,7 +52,7 @@
         ],
         "summary": "Plan y estado del número",
         "operationId": "getAccount",
-        "x-buna-scope": "read",
+        "x-buna-scope": "account:read",
         "responses": {
           "200": {
             "description": "La cuenta.",
@@ -86,7 +86,7 @@
         ],
         "summary": "Mensajes usados en el mes y límites del plan",
         "operationId": "getUsage",
-        "x-buna-scope": "read",
+        "x-buna-scope": "account:read",
         "responses": {
           "200": {
             "description": "El uso del mes.",
@@ -121,7 +121,7 @@
         "summary": "Mandar un mensaje (dentro de las 24 h)",
         "description": "Solo si el contacto te escribió en las últimas 24 h; si no, usá una plantilla (`POST /messages/template`). Que salga 202 quiere decir que WhatsApp lo aceptó: la entrega llega después por webhook (`message.delivered`, `message.read` o `message.failed`).",
         "operationId": "sendMessage",
-        "x-buna-scope": "send",
+        "x-buna-scope": "messages:write",
         "parameters": [
           {
             "name": "Idempotency-Key",
@@ -192,7 +192,7 @@
         "summary": "Mandar una plantilla aprobada",
         "description": "Para escribir fuera de las 24 h o iniciar una conversación. Meta cobra cada plantilla entregada (ver Costos de Meta).",
         "operationId": "sendTemplate",
-        "x-buna-scope": "send",
+        "x-buna-scope": "messages:write",
         "parameters": [
           {
             "name": "Idempotency-Key",
@@ -265,7 +265,7 @@
         ],
         "summary": "Un mensaje y su estado",
         "operationId": "getMessage",
-        "x-buna-scope": "read",
+        "x-buna-scope": "messages:read",
         "parameters": [
           {
             "name": "id",
@@ -312,7 +312,7 @@
         ],
         "summary": "Conversaciones, de la más reciente a la más vieja",
         "operationId": "listConversations",
-        "x-buna-scope": "read",
+        "x-buna-scope": "messages:read",
         "parameters": [
           {
             "name": "cursor",
@@ -382,7 +382,7 @@
         ],
         "summary": "Mensajes con un contacto, del más nuevo al más viejo",
         "operationId": "listMessages",
-        "x-buna-scope": "read",
+        "x-buna-scope": "messages:read",
         "parameters": [
           {
             "name": "contact",
@@ -461,7 +461,7 @@
         ],
         "summary": "Contactos",
         "operationId": "listContacts",
-        "x-buna-scope": "read",
+        "x-buna-scope": "contacts:read",
         "parameters": [
           {
             "name": "cursor",
@@ -540,7 +540,7 @@
         "summary": "Marcar o desmarcar a un contacto para no mandarle marketing",
         "description": "Con `opted_out: true`, Buna rechaza las plantillas de marketing a ese contacto (`recipient_opted_out`).",
         "operationId": "setMarketingOptOut",
-        "x-buna-scope": "manage",
+        "x-buna-scope": "contacts:write",
         "parameters": [
           {
             "name": "contact",
@@ -605,7 +605,7 @@
         ],
         "summary": "Plantillas de tu cuenta de WhatsApp",
         "operationId": "listTemplates",
-        "x-buna-scope": "read",
+        "x-buna-scope": "templates:read",
         "responses": {
           "200": {
             "description": "Las plantillas.",
@@ -645,7 +645,7 @@
         ],
         "summary": "Crear una plantilla (queda en revisión de Meta)",
         "operationId": "createTemplate",
-        "x-buna-scope": "manage",
+        "x-buna-scope": "templates:write",
         "requestBody": {
           "required": true,
           "content": {
@@ -697,7 +697,7 @@
         ],
         "summary": "Borrar una plantilla (todos sus idiomas)",
         "operationId": "deleteTemplate",
-        "x-buna-scope": "manage",
+        "x-buna-scope": "templates:write",
         "parameters": [
           {
             "name": "name",
@@ -739,7 +739,7 @@
         "summary": "Bajar un archivo recibido",
         "description": "El `media.id` de un mensaje. Devuelve el archivo tal cual (Content-Type del archivo). Meta lo conserva por un tiempo limitado: bajalo cuando llega si lo necesitás.",
         "operationId": "getMedia",
-        "x-buna-scope": "read",
+        "x-buna-scope": "messages:read",
         "parameters": [
           {
             "name": "id",
@@ -785,7 +785,7 @@
         ],
         "summary": "Tus webhooks",
         "operationId": "listWebhooks",
-        "x-buna-scope": "read",
+        "x-buna-scope": "webhooks:read",
         "responses": {
           "200": {
             "description": "Los webhooks.",
@@ -820,7 +820,7 @@
         "summary": "Crear un webhook",
         "description": "Un webhook es un evento a una URL (para el mismo evento en varias URLs, creá uno por cada una). Antes de guardarlo, Buna le manda a la URL un ejemplo del evento con `\"test\": true` y el header `Buna-Test: true`; si no responde 2xx en 10 s (https válido, sin redirigir), no se guarda y vuelve `webhook_test_failed` con `details.reason`. El `secret` para verificar la firma se devuelve solo acá y al rotarlo: guardalo.",
         "operationId": "createWebhook",
-        "x-buna-scope": "manage",
+        "x-buna-scope": "webhooks:write",
         "requestBody": {
           "required": true,
           "content": {
@@ -873,7 +873,7 @@
         "summary": "Cambiar URL o evento, o reactivarlo",
         "description": "Si cambia la URL o el evento, o se reactiva, se prueba antes igual que al crearlo: si falla, no cambia nada.",
         "operationId": "updateWebhook",
-        "x-buna-scope": "manage",
+        "x-buna-scope": "webhooks:write",
         "parameters": [
           {
             "name": "id",
@@ -950,7 +950,7 @@
         ],
         "summary": "Borrar un webhook",
         "operationId": "deleteWebhook",
-        "x-buna-scope": "manage",
+        "x-buna-scope": "webhooks:write",
         "parameters": [
           {
             "name": "id",
@@ -985,7 +985,7 @@
         ],
         "summary": "Secreto nuevo (el anterior deja de valer en el acto)",
         "operationId": "rotateWebhookSecret",
-        "x-buna-scope": "manage",
+        "x-buna-scope": "webhooks:write",
         "parameters": [
           {
             "name": "id",
@@ -1032,7 +1032,7 @@
         ],
         "summary": "Mandar un evento de prueba (`webhook.test`)",
         "operationId": "testWebhook",
-        "x-buna-scope": "manage",
+        "x-buna-scope": "webhooks:write",
         "parameters": [
           {
             "name": "id",
@@ -1079,7 +1079,7 @@
         ],
         "summary": "Últimas entregas de un webhook",
         "operationId": "listWebhookDeliveries",
-        "x-buna-scope": "read",
+        "x-buna-scope": "webhooks:read",
         "parameters": [
           {
             "name": "id",
@@ -1135,7 +1135,7 @@
       "apiKey": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Clave `buna_live_…` creada en app.buna.ai → WhatsApp → API y MCP. Cada clave tiene permisos: `read`, `send`, `manage` (el permiso que pide cada ruta está en `x-buna-scope`)."
+        "description": "Clave `buna_live_…` creada en app.buna.ai → WhatsApp → API y MCP. Cada clave tiene permisos de leer y escribir por separado: `account:read`, `messages:read`, `messages:write`, `contacts:read`, `contacts:write`, `templates:read`, `templates:write`, `webhooks:read`, `webhooks:write` (el permiso que pide cada ruta está en `x-buna-scope`)."
       }
     },
     "responses": {

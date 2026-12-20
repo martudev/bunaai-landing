@@ -14,13 +14,21 @@ Las claves se crean y se borran en [app.buna.ai → WhatsApp → API y MCP](http
 
 ## Permisos
 
-Cada clave tiene uno o más permisos. Usá el mínimo que necesite cada sistema:
+Cada clave tiene permisos de leer y de escribir por separado para cada cosa. Usá el mínimo que necesite cada sistema:
 
 | Permiso | Deja |
 | --- | --- |
-| `read` | Leer cuenta, uso, conversaciones, contactos, plantillas, archivos y webhooks. |
-| `send` | Mandar mensajes y plantillas. |
-| `manage` | Crear y borrar plantillas y webhooks, marcar bajas de marketing. |
+| `account:read` | Ver la cuenta, el plan y el uso del mes. |
+| `messages:read` | Ver conversaciones, mensajes y sus archivos. |
+| `messages:write` | Mandar mensajes y plantillas. |
+| `contacts:read` | Ver la lista de contactos. |
+| `contacts:write` | Marcar o sacar bajas de marketing. |
+| `templates:read` | Ver las plantillas y su estado. |
+| `templates:write` | Crear y borrar plantillas. |
+| `webhooks:read` | Ver los webhooks y sus entregas. |
+| `webhooks:write` | Crear, cambiar, borrar y probar webhooks. |
+
+Al crear una clave, escribir incluye leer: con `templates:write` también podés listar las plantillas. Las claves creadas antes con `read`, `send` o `manage` siguen andando igual que siempre.
 
 Si la clave no tiene el permiso, la respuesta es `403 insufficient_scope`. En la [referencia](referencia) figura el permiso de cada endpoint.
 
