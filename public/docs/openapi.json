@@ -2234,8 +2234,7 @@
       "monthlyMessages": 2000,
       "requestsPerMinute": 30,
       "retentionDays": 30,
-      "whatsappNumbers": 1,
-      "users": 1
+      "whatsappNumbers": 1
     },
     {
       "id": "pro",
@@ -2244,8 +2243,7 @@
       "monthlyMessages": 10000,
       "requestsPerMinute": 60,
       "retentionDays": 90,
-      "whatsappNumbers": 1,
-      "users": 3
+      "whatsappNumbers": 1
     },
     {
       "id": "business",
@@ -2254,8 +2252,7 @@
       "monthlyMessages": 40000,
       "requestsPerMinute": 120,
       "retentionDays": 180,
-      "whatsappNumbers": 3,
-      "users": 10
+      "whatsappNumbers": 3
     }
   ]
 }
