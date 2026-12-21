@@ -1,0 +1,39 @@
+---
+/**
+ * Píxel de Meta: mide la publicidad en Facebook e Instagram (visitas a la web).
+ * El "registro completo" lo manda app-web (src/lib/metaPixel.ts) cuando alguien
+ * termina de crear su cuenta; los dos usan el mismo ID.
+ *
+ * - Sin la configuración automática de Meta (autoConfig false): no lee botones,
+ *   textos ni formularios de la página, solo manda la visita.
+ * - El script carga async y no frena el render.
+ * - Si cambia lo que se manda, actualizar /privacidad ("Del sitio web").
+ */
+import { META_PIXEL_ID } from "../../data/site";
+---
+
+{
+  META_PIXEL_ID && (
+    <script is:inline define:vars={{ id: META_PIXEL_ID }}>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      fbq("set", "autoConfig", false, id);
+      fbq("init", id);
+      fbq("track", "PageView");
+    </script>
+  )
+}

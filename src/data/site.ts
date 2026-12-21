@@ -3,6 +3,13 @@
  * URLs de la app y datos de contacto. Cambiar un dato acá lo propaga a los
  * canonical, el sitemap, el schema y todos los CTAs.
  */
+/**
+ * Píxel de Meta (conjunto de datos del portfolio "Buna AI"). Es público: va en el
+ * HTML de cualquier sitio con píxel. Vacío = no se carga. app-web usa el mismo
+ * (src/lib/metaPixel.ts) para el "registro completo".
+ */
+export const META_PIXEL_ID = "";
+
 export const SITE = {
   // Con www: en Vercel el dominio principal es www.buna.ai y buna.ai redirige
   // (307). Si canonical/og:image apuntan al que redirige, WhatsApp no arma la

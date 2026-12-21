@@ -6,6 +6,7 @@
  */
 import "../styles/global.css";
 import { SITE } from "../data/site";
+import MetaPixel from "../components/seo/MetaPixel.astro";
 import { DOCS_NAV, docsCanonical } from "../data/docs";
 import Wordmark from "../components/ui/Wordmark.astro";
 
@@ -49,6 +50,7 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <MetaPixel />
   </head>
 
   <body>
