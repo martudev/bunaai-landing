@@ -46,12 +46,12 @@ export const SITE = {
 } as const;
 
 /**
- * Registro de la API de WhatsApp (app.buna.ai/registro). Cerrado hasta la
- * parte 10 del lanzamiento (buna-api: API_SIGNUP_OPEN). Mientras esté en
- * false, los CTAs de la home llevan a nuestro WhatsApp para pedir acceso.
- * Prenderlo junto con API_SIGNUP_OPEN en buna-api.
+ * Registro de la API de WhatsApp (app.buna.ai/registro). Abierto desde la
+ * parte 10 del lanzamiento: va junto con API_SIGNUP_OPEN en buna-api y
+ * SIGNUP_OPEN en app-web. En false, los CTAs de la home llevan a nuestro
+ * WhatsApp para pedir acceso.
  */
-export const API_SIGNUP_OPEN = false;
+export const API_SIGNUP_OPEN = true;
 
 /** Link a nuestro WhatsApp con el primer mensaje ya escrito. */
 export function whatsappLink(text: string) {

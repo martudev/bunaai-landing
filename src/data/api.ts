@@ -53,8 +53,8 @@ export const API_FEATURES = [
 
 export const API_STEPS = [
   {
-    title: "Pedí tu cuenta",
-    text: "Escribinos y te la creamos. Arrancás gratis con el plan Inicial; si necesitás más, lo pagás con Mercado Pago. Sin contratos: cancelás cuando quieras.",
+    title: "Creá tu cuenta",
+    text: "Te registrás en un minuto con tu email. Arrancás gratis con el plan Inicial; si necesitás más, lo pagás con Mercado Pago. Sin contratos: cancelás cuando quieras.",
   },
   {
     title: "Conectá tu número",
