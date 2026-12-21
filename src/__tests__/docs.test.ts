@@ -9,7 +9,9 @@ import errors from "../data/api/errors.json";
 const ROOT = join(import.meta.dirname, "../..");
 const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
 const slugs = DOCS_NAV.flatMap((g) => g.pages.map((p) => p.slug));
-const docFiles = readdirSync(join(ROOT, "src/pages/docs"));
+/** Páginas de la doc (los .txt.ts son llms.txt y llms-full.txt, no van en el menú). */
+const docFiles = readdirSync(join(ROOT, "src/pages/docs")).filter((f) => /\.(md|astro)$/.test(f));
+const TEXT_FILES = ["openapi.json", "llms.txt", "llms-full.txt"];
 const allSources = (dir: string): string[] =>
   readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((f) =>
     f.isDirectory() ? allSources(`${dir}/${f.name}`) : [`${dir}/${f.name}`],
@@ -31,7 +33,7 @@ describe("docs.buna.ai", () => {
       for (const link of links) {
         expect(link.startsWith("/"), `${file}: ${link} tiene que ser relativo`).toBe(false);
         const page = link.split("#")[0]!;
-        expect(slugs.includes(page) || page === "openapi.json", `${file}: ${link}`).toBe(true);
+        expect(slugs.includes(page) || TEXT_FILES.includes(page), `${file}: ${link}`).toBe(true);
       }
     }
   });
@@ -42,7 +44,7 @@ describe("docs.buna.ai", () => {
       .map(read)
       .join("\n");
     for (const [, page, anchor] of text.matchAll(/https:\/\/docs\.buna\.ai\/([\w-]+)(?:#([\w-]+))?/g)) {
-      expect(slugs.includes(page!) || page === "openapi", page).toBe(true);
+      expect(slugs.includes(page!) || ["openapi", "llms", "llms-full"].includes(page!), page).toBe(true);
       if (page === "errores" && anchor) expect(errors.map((e) => e.code)).toContain(anchor);
     }
   });
@@ -80,7 +82,7 @@ describe("docs.buna.ai", () => {
       ...SOLUTIONS.map((s) => s.slug),
       ...readdirSync(join(ROOT, "public")),
     ];
-    for (const slug of [...slugs, "openapi.json"]) expect(rootPages, slug).not.toContain(slug);
+    for (const slug of [...slugs, ...TEXT_FILES]) expect(rootPages, slug).not.toContain(slug);
   });
 
   it("la doc no va en el sitemap de www", () => {
@@ -91,6 +93,32 @@ describe("docs.buna.ai", () => {
     const spec = JSON.parse(read("public/docs/openapi.json"));
     expect(spec.openapi).toBe("3.1.0");
     expect(Object.keys(spec.paths).length).toBeGreaterThan(10);
+  });
+});
+
+describe("llms.txt y llms-full.txt", () => {
+  it("el índice enlaza todas las páginas con URL absoluta", async () => {
+    const { llmsTxt } = await import("../data/llms");
+    const t = llmsTxt();
+    expect(t.startsWith("# API de WhatsApp de Buna")).toBe(true);
+    for (const slug of slugs) expect(t).toContain(`https://docs.buna.ai/${slug})`);
+    expect(t).toContain("https://docs.buna.ai/llms-full.txt");
+  });
+
+  it("el completo trae cada página, endpoints, errores y eventos, sin links relativos", async () => {
+    const { llmsFullTxt } = await import("../data/llms");
+    const t = llmsFullTxt();
+    for (const slug of slugs) expect(t).toContain(`Fuente: https://docs.buna.ai/${slug}`);
+    expect(t).toContain("Buna-Signature");
+    expect(t).toContain("POST /webhooks");
+    expect(t).toContain("`outside_24h_window`");
+    expect(t).toContain("`message.received`");
+    expect(t).not.toContain("layout: ../../layouts");
+    expect(t).not.toMatch(/\]\((?!https?:|mailto:|#)[^)]+\)/);
+  });
+
+  it("los ejemplos crean webhooks con un solo event, como pide la API", () => {
+    for (const f of docFiles) expect(read(`src/pages/docs/${f}`), f).not.toContain('"events":');
   });
 });
 

@@ -69,6 +69,13 @@ Las herramientas disponibles dependen de los permisos de la clave.
 | `delete_template` | manage | Borrar una plantilla. Pide confirmación. |
 | `set_marketing_opt_out` | manage | Marcar o desmarcar una baja de marketing. |
 | `confirm_action` | — | Ejecuta lo que pidió confirmación, con su `confirm_token`. |
+| `get_developer_guide` | — | Cómo programar contra la API: clave, endpoints, webhooks y su firma. La ve cualquier conexión. |
+
+## Programar tu integración con el asistente
+
+Si le pedís al asistente que te escriba el código de tu sistema (mandar mensajes, recibir webhooks), usa `get_developer_guide`: le dice la URL base, cómo va la clave, cómo crear webhooks y cómo verificar la firma. La clave de tu sistema la creás vos en [app.buna.ai → WhatsApp → API y MCP](https://app.buna.ai/whatsapp/api) y la guardás como variable de entorno: no hace falta pegarla en el chat.
+
+Si usás otra IA sin el MCP, pasale [llms-full.txt](llms-full.txt), que tiene toda esta documentación en un solo texto.
 
 ## Confirmaciones
 

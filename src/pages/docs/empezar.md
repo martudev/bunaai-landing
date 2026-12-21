@@ -9,6 +9,7 @@ La API de Buna conecta el **WhatsApp oficial de tu negocio** con tus sistemas: m
 - URL base: `https://api.buna.ai/v1`
 - Respuestas en JSON, fechas en ISO 8601 (UTC).
 - Especificación OpenAPI: [openapi.json](openapi.json).
+- Si programás con una IA (Claude, Cursor…), pasale [llms-full.txt](llms-full.txt): toda la doc en un solo texto.
 
 ## 1. Creá tu cuenta y conectá el número
 
@@ -63,13 +64,13 @@ Para escribirle a alguien que no te escribió (o pasadas las 24 h) se usa una **
 
 ## 4. Recibí lo que te escriben
 
-Creá un webhook con la URL de tu sistema:
+Creá un webhook con la URL de tu sistema y el evento que querés recibir (uno por webhook; para otro evento, creá otro):
 
 ```bash
 curl https://api.buna.ai/v1/webhooks \
   -H "Authorization: Bearer $BUNA_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{ "url": "https://tu-sistema.com/buna", "events": ["message.received", "message.failed"] }'
+  -d '{ "url": "https://tu-sistema.com/buna", "event": "message.received" }'
 ```
 
 La respuesta trae un `secret` (`whsec_…`) para [verificar la firma](webhooks#verificar-la-firma) de cada evento.
