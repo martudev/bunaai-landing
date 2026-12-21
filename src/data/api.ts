@@ -17,7 +17,7 @@ export const API_NAV = [
 ] as const;
 
 export const API_HERO = {
-  eyebrow: "API oficial de WhatsApp · Tech Provider de Meta",
+  eyebrow: "Tech Provider de Meta",
   title: "La API de WhatsApp de tu negocio, lista hoy",
   subtitle:
     "Mandá y recibí mensajes desde tu sistema o desde Claude, con tu mismo número: sigue funcionando en la app del celular. Precio fijo en pesos, sin cobro por mensaje.",
