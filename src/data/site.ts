@@ -8,7 +8,7 @@
  * HTML de cualquier sitio con píxel. Vacío = no se carga. app-web usa el mismo
  * (src/lib/metaPixel.ts) para el "registro completo".
  */
-export const META_PIXEL_ID = "";
+export const META_PIXEL_ID = "1706359194397109";
 
 export const SITE = {
   // Con www: en Vercel el dominio principal es www.buna.ai y buna.ai redirige
