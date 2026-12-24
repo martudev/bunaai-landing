@@ -2,6 +2,7 @@
  * Textos de la home: la API de WhatsApp de Buna (autoservicio).
  * Planes salen de buna-api (src/data/api/plans.json): no copiar precios acá.
  */
+import { BOT_ADDON, BOT_PUBLIC } from "./bot";
 import plans from "./api/plans.json";
 import customPlan from "./api/plan-custom.json";
 
@@ -66,6 +67,17 @@ export const API_STEPS = [
   },
 ] as const;
 
+const BOT_FAQS = [
+  {
+    question: "¿Cuánto cuesta el bot y qué incluye?",
+    answer: `$${BOT_ADDON.priceArs.toLocaleString("es-AR")} por mes, fijo, con ${BOT_ADDON.trialDays} días gratis. No cobramos por mensaje ni por uso. Incluye el bot, su base de datos, contestar en tu WhatsApp y en tu página web, y programarlo desde Claude. La inteligencia artificial va aparte, con tu propia clave de OpenAI o Anthropic, y también lo que cobra Meta: las plantillas y las respuestas desde la 1.001 del mes, incluidas las del bot.`,
+  },
+  {
+    question: "¿Cuántos mensajes aguanta el bot?",
+    answer: `Hasta ${BOT_ADDON.messagesPerMinute} mensajes por minuto. Alcanza de sobra para los momentos de más movimiento. Si entran más juntos, puede tardar un poco más en contestar.`,
+  },
+];
+
 export const API_FAQS = [
   {
     question: "¿Puedo seguir usando WhatsApp Business en el celular?",
@@ -97,7 +109,8 @@ export const API_FAQS = [
     answer:
       "La API es para que tus sistemas o tu asistente de IA usen tu WhatsApp. Buna Automatización es el producto donde nosotros armamos y operamos agentes de IA que atienden y venden por vos.",
   },
-] as const;
+  ...(BOT_PUBLIC ? BOT_FAQS : []),
+];
 
 /** El ejemplo de código de la home (curl, igual que en docs.buna.ai/empezar). */
 export const API_CODE_SAMPLE = `curl https://api.buna.ai/v1/messages \\

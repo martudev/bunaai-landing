@@ -133,3 +133,16 @@ it("el archivo que identifica a Buna ante otros servicios es JSON válido y solo
   const metadata = JSON.parse(read("public/.well-known/oauth-client-metadata"));
   for (const uri of metadata.redirect_uris) expect(new URL(uri).hostname).toMatch(/\.buna\.ai$/);
 });
+
+describe("bot", () => {
+  it("oculto hasta abrirlo a todas las cuentas; el borrador dice los mismos números que buna-api", async () => {
+    const { BOT_ADDON, BOT_PUBLIC } = await import("../data/bot");
+    const { API_FAQS } = await import("../data/api");
+    expect(API_FAQS.some((f) => f.question.includes("el bot"))).toBe(BOT_PUBLIC);
+    if (BOT_PUBLIC) return;
+    const draft = readFileSync("src/drafts/bot.md", "utf8");
+    expect(draft).toContain(`$${BOT_ADDON.priceArs.toLocaleString("es-AR")} por mes`);
+    expect(draft).toContain(`${BOT_ADDON.trialDays} días son gratis`);
+    expect(draft).toContain(`${BOT_ADDON.messagesPerMinute} mensajes por minuto`);
+  });
+});

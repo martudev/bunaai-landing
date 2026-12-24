@@ -1,5 +1,6 @@
 ---
 import { API_CUSTOM_PLAN, API_PLANS } from "../../data/api";
+import { BOT_ADDON, BOT_PUBLIC } from "../../data/bot";
 import { API_CTA, whatsappLink } from "../../data/site";
 import Section from "../ui/Section.astro";
 import SectionHeading from "../ui/SectionHeading.astro";
@@ -73,6 +74,50 @@ const featured = "pro";
       </div>
     </li>
   </ul>
+  {
+    BOT_PUBLIC && (
+      <div id="bot" class="mt-5 grid gap-7 rounded-2xl border border-ink-900/8 bg-card p-7 lg:grid-cols-2">
+        <div>
+          <h3 class="text-xl">Sumale un bot a cualquier plan</h3>
+          <p class="mt-4">
+            <span class="font-display text-4xl font-bold">${n(BOT_ADDON.priceArs)}</span>
+            <span class="text-ink-500"> /mes</span>
+          </p>
+          <p class="mt-3 font-medium text-ink-900">Precio fijo: no cobramos por mensaje ni por uso.</p>
+          <p class="mt-1 text-[0.95rem] text-ink-700">
+            A Buna le pagás lo mismo si contesta 10 mensajes o 10.000. Los primeros {BOT_ADDON.trialDays} días son gratis, sin tarjeta.
+          </p>
+          <p class="mt-6">
+            <span class="font-medium text-ink-900">Hasta </span>
+            <span class="font-display text-4xl font-bold">{BOT_ADDON.messagesPerMinute}</span>
+            <span class="font-medium text-ink-900"> mensajes por minuto</span>
+          </p>
+          <p class="mt-1 text-[0.95rem] text-ink-700">
+            Alcanza de sobra para los momentos de más movimiento. Si entran más juntos, puede tardar un poco más en contestar.
+          </p>
+        </div>
+        <div>
+          <ul class="space-y-2.5 text-[0.95rem] text-ink-700">
+            {[
+              "Contesta en tu WhatsApp y en una burbuja de chat para tu página web",
+              "Un bot y una base de datos solo para tu negocio",
+              "Lo programás hablando con Claude",
+              "Chat de prueba para probarlo antes de publicarlo",
+              "Podés seguir contestando vos desde el celular o desde Chats",
+            ].map((item) => (
+              <li class="flex items-start gap-2.5">
+                <Icon name="check" size={16} class="mt-1 shrink-0 text-brand-600" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p class="mt-5 text-sm text-ink-700">
+            <strong class="text-ink-900">Aparte:</strong> la inteligencia artificial, si tu bot la usa. Cargás tu clave y le pagás directo a OpenAI o Anthropic, con el límite por mes que elijas. También lo que cobra Meta: las plantillas y las respuestas desde la 1.001 del mes, incluidas las del bot.
+          </p>
+        </div>
+      </div>
+    )
+  }
   <div class="mx-auto mt-10 max-w-4xl">
     <p class="mb-4 text-center text-[0.95rem] text-ink-700">
       <strong class="text-ink-900">Meta cobra aparte las plantillas</strong> (y las respuestas desde la 1.001 del mes), directo a tu tarjeta.

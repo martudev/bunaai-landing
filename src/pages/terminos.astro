@@ -1,5 +1,6 @@
 ---
 import LegalPage from "../components/layout/LegalPage.astro";
+import { BOT_ADDON, BOT_PUBLIC } from "../data/bot";
 import { SITE } from "../data/site";
 ---
 
@@ -181,6 +182,18 @@ import { SITE } from "../data/site";
       (los mensajes que llegan se siguen guardando) y, a los 30 días sin pago, el número se
       desconecta de {SITE.name}.
     </li>
+    {
+      BOT_PUBLIC && (
+        <li>
+          <strong>Bot.</strong> En la API de WhatsApp se puede sumar un bot a cualquier plan. Es un
+          monto fijo por mes, que se ve en <a href="/#precios">buna.ai</a> y se cobra con una
+          suscripción aparte. No se cobra por mensaje ni por uso. La primera vez incluye {BOT_ADDON.trialDays} días
+          gratis. Si no se paga, el bot se apaga y, {BOT_ADDON.deleteAfterDays} días después, se borra con su base de
+          datos; avisamos antes por email. Está pensado para hasta {BOT_ADDON.messagesPerMinute} mensajes por
+          minuto: si entran más juntos, puede contestar más lento.
+        </li>
+      )
+    }
   </ul>
 
   <h2 id="uso">6. Uso permitido</h2>
@@ -256,6 +269,17 @@ import { SITE } from "../data/site";
       dio y lo que manda cuenta como enviado por el Cliente. El asistente lo provee un
       tercero, con sus propias condiciones.
     </li>
+    {
+      BOT_PUBLIC && (
+        <li>
+          El bot de la API de WhatsApp lo programa el Cliente, que es responsable de lo que contesta.
+          Usa la inteligencia artificial con la clave que carga el Cliente: ese consumo lo contrata y lo
+          paga directo con OpenAI o Anthropic. {SITE.name} guarda la clave cifrada, la usa solo para ese bot
+          y corta el uso al llegar al límite por mes que elija el Cliente, que puede pasarse apenas por las
+          respuestas en curso.
+        </li>
+      )
+    }
   </ul>
 
   <h2 id="propiedad">9. Propiedad intelectual</h2>
