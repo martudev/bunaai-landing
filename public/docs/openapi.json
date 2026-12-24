@@ -1835,9 +1835,10 @@
               "api",
               "mcp",
               "inbox",
+              "bot",
               "history"
             ],
-            "description": "`app` = el negocio desde el celular."
+            "description": "`app` = el negocio desde el celular; `bot` = el bot de Buna de la cuenta."
           },
           "contact": {
             "$ref": "#/components/schemas/ContactRef"
@@ -1898,6 +1899,24 @@
               "failed",
               "received"
             ]
+          },
+          "edit": {
+            "type": "object",
+            "description": "Con `unsupported_type: \"edit\"`: el contacto o el negocio editó el mensaje `whatsapp_id`; `text` es cómo quedó."
+          },
+          "revoke": {
+            "type": "object",
+            "description": "Con `unsupported_type: \"revoke\"`: se borró para todos el mensaje `whatsapp_id`."
+          },
+          "edited_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "El mensaje se editó: `text` ya es el nuevo."
+          },
+          "deleted_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "El mensaje se borró para todos."
           },
           "status_at": {
             "type": [
