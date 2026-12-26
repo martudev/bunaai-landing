@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
 <defs><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="500"><rect width="300" height="500" fill="#fff"/><g fill="#000"><rect x="56" y="198" width="14" height="60"/></g></mask></defs>
-<rect width="512" height="512" rx="116" fill="#2b2f33"/>
+<rect width="512" height="512" rx="116" fill="#1c1f22"/>
 <g transform="translate(162 21) scale(0.94)"><g mask="url(#cut)"><path d="M28 100 V372 H142 A30 30 0 0 0 172 342 V258 A30 30 0 0 0 142 228 H28" fill="none" stroke="#2ee6c8" stroke-width="56" stroke-linejoin="miter"/></g></g>
 </svg>

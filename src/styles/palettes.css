@@ -180,47 +180,47 @@ html[data-palette="cian"] {
   --color-surface: #ffffff;
   --color-surface-muted: #f6f7f8;
   --color-card: #ffffff;
-  --color-contrast: #2b2f33;
+  --color-contrast: #1c1f22;
   --color-glow: #ffffff;
   --color-ink-500: #5f666d;
   --color-ink-700: #454b51;
-  --color-ink-900: #23272a;
+  --color-ink-900: #16191b;
   --color-on-brand: #ffffff;
   --color-brand-50: #effcf9;
   --color-brand-100: #d3f7ef;
   --color-brand-200: #a5eede;
   --color-brand-300: #2ee6c8;
-  --color-brand-400: #3d4247;
-  --color-brand-500: #2b2f33;
+  --color-brand-400: #2e3338;
+  --color-brand-500: #1c1f22;
   --color-brand-600: #00756a;
   --color-brand-700: #00675d;
   --color-brand-800: #005249;
   --color-brand-900: #003d37;
   --wordmark-accent: currentColor;
-  --shadow-brand: 43, 47, 51;
+  --shadow-brand: 28, 31, 34;
   --cta-bg: var(--color-contrast);
   --cta-text: #ffffff;
   --cta-button: #2ee6c8;
   --cta-button-hover: #5cedd6;
-  --cta-button-text: #1e2124;
+  --cta-button-text: #141618;
   --on-dark-button: #2ee6c8;
   --on-dark-button-hover: #5cedd6;
-  --on-dark-button-text: #1e2124;
+  --on-dark-button-text: #141618;
 }
 
 html[data-palette="cian"][data-theme="dark"] {
-  --color-surface: #1e2124;
-  --color-surface-muted: #24282b;
-  --color-card: #2c3034;
-  --color-contrast: #171a1c;
-  --color-glow: #1e2124;
+  --color-surface: #141618;
+  --color-surface-muted: #191c1e;
+  --color-card: #202427;
+  --color-contrast: #0f1112;
+  --color-glow: #141618;
   --color-ink-500: #a6adb3;
   --color-ink-700: #cdd2d6;
   --color-ink-900: #eef0f2;
-  --color-on-brand: #1e2124;
-  --color-brand-50: #1f3532;
-  --color-brand-100: #21443f;
-  --color-brand-200: #2a6158;
+  --color-on-brand: #141618;
+  --color-brand-50: #142b27;
+  --color-brand-100: #173a34;
+  --color-brand-200: #205248;
   --color-brand-300: #2ee6c8;
   --color-brand-400: #5cedd6;
   --color-brand-500: #2ee6c8;
@@ -234,7 +234,7 @@ html[data-palette="cian"][data-theme="dark"] {
   --cta-text: #ffffff;
   --cta-button: #2ee6c8;
   --cta-button-hover: #5cedd6;
-  --cta-button-text: #1e2124;
+  --cta-button-text: #141618;
 }
 
 html[data-palette="cian"] img[src$="/favicon.svg"] {
