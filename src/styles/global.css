@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "./palettes.css";
 
 /* ---------------------------------------------------------------------------
    Fuentes — self-hosted
@@ -64,10 +63,9 @@
 /* ---------------------------------------------------------------------------
    Design tokens
    Los colores de marca salen de la app (app.buna.ai) para que la landing y el
-   producto se vean como una sola cosa: lima #D4F56A (logo X3). Desde
-   2026-12-07 la base oscura es verde monte (#0E2A1F) en vez de negro puro, y
-   las secciones alternas en claro son crema (#F4F1E8): el lima deja de ser un
-   neón sobre negro y pasa a ser parte de la misma familia.
+   producto se vean como una sola cosa: grafito + cian #2EE6C8 (desde
+   2026-12-26; antes, verde monte + lima). El cian va en dosis chicas: detalles,
+   y botones cuando el fondo es oscuro. Fuente de verdad: bunaai-brand/.
 --------------------------------------------------------------------------- */
 
 @theme {
@@ -76,31 +74,32 @@
   --font-display: "Plus Jakarta Sans", "Work Sans", ui-sans-serif, system-ui,
     sans-serif;
 
-  /* Marca X3: lima + negro. 300/400/500 son el lima (fondos y detalles, con
-     texto negro encima); 600–900 son olivas oscuros para texto de marca sobre
-     blanco, donde el lima no se lee. */
-  --color-brand-50: #f8fde8;
-  --color-brand-100: #eefbc8;
-  --color-brand-200: #e1f69c;
-  --color-brand-300: #d4f56a;
-  --color-brand-400: #c8ee55;
-  --color-brand-500: #d4f56a;
-  --color-brand-600: #5f7d00;
-  --color-brand-700: #4b6300;
-  --color-brand-800: #3a4d00;
-  --color-brand-900: #2b3900;
+  /* Marca: grafito + cian (desde 2026-12-26). En claro, 500 es grafito (botón
+     principal, texto blanco encima) y 400 su hover; 300 es el cian, solo sobre
+     fondos oscuros; 600–900 son cian oscuro para texto sobre blanco, donde el
+     cian no se lee. En oscuro el 500 pasa a ser el cian. */
+  --color-brand-50: #effcf9;
+  --color-brand-100: #d3f7ef;
+  --color-brand-200: #a5eede;
+  --color-brand-300: #2ee6c8;
+  --color-brand-400: #2e3338;
+  --color-brand-500: #1c1f22;
+  --color-brand-600: #00756a;
+  --color-brand-700: #00675d;
+  --color-brand-800: #005249;
+  --color-brand-900: #003d37;
 
   /* Texto sobre fondos de marca (brand-500). */
-  --color-on-brand: #0b0b0b;
+  --color-on-brand: #ffffff;
 
-  /* Grises cálidos: el 500 tiene que leerse (≥4.5:1) también sobre el crema. */
-  --color-ink-500: #5c6058;
-  --color-ink-700: #3a3d36;
-  --color-ink-900: #0b0b0b;
+  /* Grises fríos: el 500 tiene que leerse (≥4.5:1) también sobre surface-muted. */
+  --color-ink-500: #5f666d;
+  --color-ink-700: #454b51;
+  --color-ink-900: #16191b;
 
   --color-surface: #ffffff;
-  /* Crema: las secciones alternas (tone="muted") para cortar el blanco. */
-  --color-surface-muted: #f4f1e8;
+  /* Gris muy claro: las secciones alternas (tone="muted") para cortar el blanco. */
+  --color-surface-muted: #f6f7f8;
 
   /* Fondo de tarjetas, tablas y botones secundarios. En claro coincide con la
      página; en oscuro se levanta un escalón para que las tarjetas se separen. */
@@ -108,10 +107,10 @@
 
   /* Paneles "invertidos" (La plataforma, el CTA final, la burbuja del hero):
      oscuros en los dos temas. No usar ink-900 para esto, que se invierte. */
-  --color-contrast: #0e2a1f;
+  --color-contrast: #1c1f22;
 
   /* Segundo tono del degradé del hero. */
-  --color-glow: #f4f1e8;
+  --color-glow: #ffffff;
 
   --radius-card: 1rem;
 
@@ -144,27 +143,32 @@ html {
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Verde monte: la base y su sección alterna se distinguen a simple vista;
+  /* Grafito: la base y su sección alterna se distinguen a simple vista;
      los paneles "invertidos" (La plataforma) van un escalón más oscuros. */
-  --color-surface: #0b2219;
-  --color-surface-muted: #10301f;
-  --color-card: #143a28;
-  --color-contrast: #06160f;
-  --color-glow: #0b2219;
+  --color-surface: #141618;
+  --color-surface-muted: #191c1e;
+  --color-card: #202427;
+  --color-contrast: #0f1112;
+  --color-glow: #141618;
 
-  --color-ink-900: #eef2ec;
-  --color-ink-700: #d0dad3;
-  --color-ink-500: #a7b8ad;
+  --color-ink-900: #eef0f2;
+  --color-ink-700: #cdd2d6;
+  --color-ink-500: #a6adb3;
 
-  --wordmark-accent: #d4f56a;
+  --wordmark-accent: #2ee6c8;
 
-  --color-brand-50: #183420;
-  --color-brand-100: #21421f;
-  --color-brand-200: #33561f;
-  --color-brand-600: #c8ee55;
-  --color-brand-700: #d4f56a;
-  --color-brand-800: #e1f69c;
-  --color-brand-900: #eefbc8;
+  --color-brand-50: #142b27;
+  --color-brand-100: #173a34;
+  --color-brand-200: #205248;
+  --color-brand-600: #2ee6c8;
+  --color-brand-700: #2ee6c8;
+  --color-brand-800: #8ff3e2;
+  --color-brand-900: #c9faf1;
+  --color-on-brand: #141618;
+  --color-brand-300: #2ee6c8;
+  --color-brand-400: #5cedd6;
+  --color-brand-500: #2ee6c8;
+  --shadow-brand: 15, 17, 19;
 }
 
 /* Estado del tema elegido, resuelto por CSS contra `data-theme-pref`, que pone
@@ -377,13 +381,12 @@ html {
 --------------------------------------------------------------------------- */
 
 :root {
-  /* RGB de la sombra de color y bloque final (FinalCta, botones inverse). */
-  --shadow-brand: 141, 181, 18;
-  --cta-bg: #d4f56a;
-  --cta-text: #0e2a1f;
-  --cta-button: #0e2a1f;
-  --cta-button-hover: #163a2b;
-  --cta-button-text: #ffffff;
+  /* RGB de la sombra de los botones principales. */
+  --shadow-brand: 28, 31, 34;
+  /* Botón principal sobre bloques oscuros (cierre de página), en los dos temas. */
+  --cta-button: #2ee6c8;
+  --cta-button-hover: #5cedd6;
+  --cta-button-text: #141618;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
