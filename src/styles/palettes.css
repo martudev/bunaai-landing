@@ -200,9 +200,12 @@ html[data-palette="cian"] {
   --shadow-brand: 43, 47, 51;
   --cta-bg: var(--color-contrast);
   --cta-text: #ffffff;
-  --cta-button: #ffffff;
-  --cta-button-hover: #e5e5e5;
-  --cta-button-text: #23272a;
+  --cta-button: #2ee6c8;
+  --cta-button-hover: #5cedd6;
+  --cta-button-text: #1e2124;
+  --on-dark-button: #2ee6c8;
+  --on-dark-button-hover: #5cedd6;
+  --on-dark-button-text: #1e2124;
 }
 
 html[data-palette="cian"][data-theme="dark"] {
@@ -219,8 +222,8 @@ html[data-palette="cian"][data-theme="dark"] {
   --color-brand-100: #21443f;
   --color-brand-200: #2a6158;
   --color-brand-300: #2ee6c8;
-  --color-brand-400: #d4d4d4;
-  --color-brand-500: #eef0f2;
+  --color-brand-400: #5cedd6;
+  --color-brand-500: #2ee6c8;
   --color-brand-600: #2ee6c8;
   --color-brand-700: #2ee6c8;
   --color-brand-800: #8ff3e2;
@@ -229,9 +232,9 @@ html[data-palette="cian"][data-theme="dark"] {
   --shadow-brand: 15, 17, 19;
   --cta-bg: var(--color-contrast);
   --cta-text: #ffffff;
-  --cta-button: #ffffff;
-  --cta-button-hover: #e5e5e5;
-  --cta-button-text: #23272a;
+  --cta-button: #2ee6c8;
+  --cta-button-hover: #5cedd6;
+  --cta-button-text: #1e2124;
 }
 
 html[data-palette="cian"] img[src$="/favicon.svg"] {
