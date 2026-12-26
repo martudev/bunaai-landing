@@ -178,60 +178,60 @@ html[data-palette="azul"][data-theme="dark"] {
 
 html[data-palette="cian"] {
   --color-surface: #ffffff;
-  --color-surface-muted: #fafafa;
+  --color-surface-muted: #f6f7f8;
   --color-card: #ffffff;
-  --color-contrast: #0a0a0a;
+  --color-contrast: #2b2f33;
   --color-glow: #ffffff;
-  --color-ink-500: #666666;
-  --color-ink-700: #404040;
-  --color-ink-900: #0a0a0a;
+  --color-ink-500: #5f666d;
+  --color-ink-700: #454b51;
+  --color-ink-900: #23272a;
   --color-on-brand: #ffffff;
   --color-brand-50: #effcf9;
   --color-brand-100: #d3f7ef;
   --color-brand-200: #a5eede;
   --color-brand-300: #2ee6c8;
-  --color-brand-400: #333333;
-  --color-brand-500: #0a0a0a;
+  --color-brand-400: #3d4247;
+  --color-brand-500: #2b2f33;
   --color-brand-600: #00756a;
   --color-brand-700: #00675d;
   --color-brand-800: #005249;
   --color-brand-900: #003d37;
   --wordmark-accent: currentColor;
-  --shadow-brand: 10, 10, 10;
+  --shadow-brand: 43, 47, 51;
   --cta-bg: var(--color-contrast);
   --cta-text: #ffffff;
   --cta-button: #ffffff;
   --cta-button-hover: #e5e5e5;
-  --cta-button-text: #0a0a0a;
+  --cta-button-text: #23272a;
 }
 
 html[data-palette="cian"][data-theme="dark"] {
-  --color-surface: #0a0a0a;
-  --color-surface-muted: #111111;
-  --color-card: #171717;
-  --color-contrast: #000000;
-  --color-glow: #0a0a0a;
-  --color-ink-500: #a1a1a1;
-  --color-ink-700: #c9c9c9;
-  --color-ink-900: #ededed;
-  --color-on-brand: #0a0a0a;
-  --color-brand-50: #0c2420;
-  --color-brand-100: #10332d;
-  --color-brand-200: #1a5248;
+  --color-surface: #1e2124;
+  --color-surface-muted: #24282b;
+  --color-card: #2c3034;
+  --color-contrast: #171a1c;
+  --color-glow: #1e2124;
+  --color-ink-500: #a6adb3;
+  --color-ink-700: #cdd2d6;
+  --color-ink-900: #eef0f2;
+  --color-on-brand: #1e2124;
+  --color-brand-50: #1f3532;
+  --color-brand-100: #21443f;
+  --color-brand-200: #2a6158;
   --color-brand-300: #2ee6c8;
   --color-brand-400: #d4d4d4;
-  --color-brand-500: #ededed;
+  --color-brand-500: #eef0f2;
   --color-brand-600: #2ee6c8;
   --color-brand-700: #2ee6c8;
   --color-brand-800: #8ff3e2;
   --color-brand-900: #c9faf1;
   --wordmark-accent: #2ee6c8;
-  --shadow-brand: 10, 10, 10;
+  --shadow-brand: 15, 17, 19;
   --cta-bg: var(--color-contrast);
   --cta-text: #ffffff;
   --cta-button: #ffffff;
   --cta-button-hover: #e5e5e5;
-  --cta-button-text: #0a0a0a;
+  --cta-button-text: #23272a;
 }
 
 html[data-palette="cian"] img[src$="/favicon.svg"] {

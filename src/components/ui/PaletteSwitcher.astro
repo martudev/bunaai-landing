@@ -1,7 +1,7 @@
     <!-- PROVISORIO (rama colores-nuevos): selector para comparar paletas. Borrar al elegir. -->
     <script is:inline>
       (function () {
-        var names = { lima: "Negro + lima", cian: "Negro + cian", mono: "Blanco y negro", azul: "Negro + azul", actual: "Actual" };
+        var names = { lima: "Negro + lima", cian: "Grafito + cian", mono: "Blanco y negro", azul: "Negro + azul", actual: "Actual" };
         var root = document.documentElement;
         var p = new URLSearchParams(location.search).get("paleta");
         try { p = p || localStorage.getItem("paleta"); } catch (e) {}
