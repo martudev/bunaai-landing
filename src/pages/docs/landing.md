@@ -8,9 +8,9 @@ Cada cuenta puede tener una página web en `tu-negocio.enbuna.com`. Se arma habl
 
 ## Cómo empezar
 
-1. En [app.buna.ai → Landing → Tu página](https://app.buna.ai/whatsapp/landing/pagina) elegí una plantilla y la dirección.
+1. En [app.buna.ai → Landing → Tu página](https://app.buna.ai/whatsapp/landing/pagina) elegí con qué empezar y la dirección. Buna te da un texto para Claude: copialo.
 2. [Conectá Claude](mcp) y, al autorizar, marcá el permiso **Landing**. Si ya lo tenías conectado, desconectalo y volvé a conectarlo.
-3. Pedile los cambios: textos, precios, fotos, páginas nuevas. Las fotos que tenés en tu computadora las subís en Buna.
+3. Pegale el texto. Claude te pregunta por tu negocio y arma la página. Después pedile los cambios: textos, precios, fotos, páginas nuevas. Las fotos que tenés en tu computadora las subís en Buna.
 4. Claude te pasa un link de vista previa. Anda 7 días y no aparece en Google.
 5. Cuando te guste, publicala. Claude siempre te pide que confirmes; también la podés publicar desde Buna.
 
@@ -19,6 +19,7 @@ Cada cuenta puede tener una página web en `tu-negocio.enbuna.com`. Se arma habl
 - **Botón de WhatsApp** al número que conectaste en Buna.
 - **Formulario**: lo que te escriben llega a Landing → Mensajes recibidos y por email. Se guarda un año.
 - **Burbuja de chat**, si tenés un [bot](bot) y la prendiste.
+- **Tu bot**, para lo que necesita guardarse o pasar solo: por ejemplo, tomar un pedido y anotarlo. Se lo pedís a Claude. Cobrar adentro de la página todavía no se puede.
 
 ## Versiones
 

@@ -22,7 +22,7 @@ Cada respuesta tarda unos segundos: el bot espera por si la persona sigue escrib
 
 1. En [app.buna.ai → Bot → Tu bot](https://app.buna.ai/whatsapp/bot) cargá tu clave de OpenAI o de Anthropic y tocá **Activar bot**. Tarda unos minutos.
 2. [Conectá Claude](mcp) y, al autorizar, marcá el permiso **Bot**. Si ya lo tenías conectado, desconectalo y volvé a conectarlo.
-3. Contale a Claude qué tiene que contestar. Los cambios van a un borrador: los probás y los publicás vos.
+3. Copiá el texto que te da Buna y pegáselo a Claude. Te va a preguntar qué tiene que contestar. Los cambios van a un borrador: los probás y los publicás vos.
 4. Prendelo en tu WhatsApp, en la burbuja de tu página o en los dos. Recién creado está apagado.
 
 ## Qué incluye
