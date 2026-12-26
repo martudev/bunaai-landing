@@ -1,5 +1,6 @@
 ---
 import LegalPage from "../components/layout/LegalPage.astro";
+import { BOT_PUBLIC } from "../data/bot";
 import { SITE } from "../data/site";
 import { SYSTEM_PUBLIC } from "../data/system";
 
@@ -21,8 +22,8 @@ import { SYSTEM_PUBLIC } from "../data/system";
   <p>
     Esta política explica cómo {SITE.name} trata los datos personales en su sitio web
     (buna.ai), en su aplicación (app.buna.ai) y al prestar sus servicios: automatizaciones y
-    agentes de inteligencia artificial para WhatsApp, y la API y el MCP de WhatsApp
-    (api.buna.ai). Se rige por la Ley N.º 25.326 de
+    agentes de inteligencia artificial para WhatsApp, la API y el MCP de WhatsApp
+    (api.buna.ai), y los bots y las páginas web (enbuna.com) que se le pueden sumar. Se rige por la Ley N.º 25.326 de
     Protección de los Datos Personales de la República Argentina y su normativa
     complementaria.
   </p>
@@ -36,7 +37,7 @@ import { SYSTEM_PUBLIC } from "../data/system";
     </li>
     <li>
       <strong>Datos de los contactos de nuestros clientes</strong> (las personas que le
-      escriben a un negocio por WhatsApp): el negocio es el responsable y {SITE.name}{" "}
+      escriben a un negocio por WhatsApp o desde su página web): el negocio es el responsable y {SITE.name}{" "}
       actúa como <strong>encargado del tratamiento</strong>. Los tratamos solo para
       prestarle el servicio a ese negocio y según sus instrucciones. Si le escribiste a un
       negocio que usa {SITE.name}, la política de privacidad que te aplica en primer lugar
@@ -98,6 +99,36 @@ import { SYSTEM_PUBLIC } from "../data/system";
     }
   </ul>
 
+  <h3>De quienes visitan la página web de un negocio</h3>
+  <p>
+    Vale para las páginas hechas con {SITE.name} (en enbuna.com o en el dominio del negocio) y, en el
+    caso de la burbuja de chat, para cualquier página que la use.
+  </p>
+  <ul>
+    <li>
+      <strong>Formularios:</strong> lo que la persona complete, la página desde donde lo mandó y la fecha.
+      Le llega al negocio, en la aplicación y por email.
+    </li>
+    <li>
+      <strong>Burbuja de chat:</strong> los mensajes, y un código al azar que se guarda en el navegador
+      para que la persona encuentre su conversación si vuelve. No sirve para saber quién es ni para
+      seguirla en otras páginas.
+    </li>
+    <li>
+      <strong>Dirección IP:</strong> la usamos para mostrar la página y para frenar abusos.
+    </li>
+    <li>
+      El negocio puede sumar a su página herramientas de otros, por ejemplo para medir visitas. De esas
+      herramientas responde el negocio.
+    </li>
+  </ul>
+
+  <h3>De quienes denuncian una página</h3>
+  <p>
+    El motivo, lo que escriban y el contacto que quieran dejar. Lo usamos para revisar la denuncia y no se
+    lo mostramos al negocio.
+  </p>
+
   {
     SYSTEM_PUBLIC && (
       <>
@@ -152,7 +183,7 @@ import { SYSTEM_PUBLIC } from "../data/system";
     datos de la cuenta de WhatsApp Business del cliente solo para prestarle el servicio.
   </p>
   <p>
-    En la API de WhatsApp, {SITE.name} no genera respuestas con inteligencia artificial: los
+    En la API de WhatsApp, {SITE.name} no genera respuestas con inteligencia artificial{BOT_PUBLIC && ", salvo que el cliente active un bot"}: los
     mensajes se le pasan al cliente por la API, a las direcciones de sus webhooks y a los
     asistentes que el cliente conecte por MCP (por ejemplo Claude). Lo que pase con esos
     datos en los sistemas del cliente o en esos asistentes es responsabilidad del cliente y
@@ -160,6 +191,21 @@ import { SYSTEM_PUBLIC } from "../data/system";
     revisar, después de enviados, los mensajes que salen por cada cuenta y detectar usos
     que prohíben nuestros términos o las políticas de Meta. Para eso le mandamos el texto
     de los mensajes, sin el número ni el nombre de los contactos.
+  </p>
+  {
+    BOT_PUBLIC && (
+      <p>
+        Si el cliente activa un bot, el bot recibe los mensajes de los canales donde el cliente lo prendió
+        (su WhatsApp, la burbuja de su página web o los dos) y puede guardar datos en una base propia de ese
+        negocio. Si el bot usa inteligencia artificial, lo que haga falta para responder se le manda a
+        OpenAI o a Anthropic con la clave del cliente, según el contrato que el cliente tiene con ellos.
+      </p>
+    )
+  }
+  <p>
+    Antes de publicar la página web de un cliente, le mandamos su texto a un modelo de inteligencia
+    artificial (Anthropic) para detectar estafas y contenido ilegal. No le mandamos los mensajes de los
+    formularios.
   </p>
   <p>
     Para generar respuestas y transcribir audios usamos proveedores de modelos de
@@ -212,6 +258,22 @@ import { SYSTEM_PUBLIC } from "../data/system";
       plan del cliente (30, 90 o 180 días). Los archivos no se copian: quedan en Meta, que los
       conserva por un tiempo limitado.
     </li>
+    <li>
+      Los mensajes de la burbuja de chat se borran con el mismo plazo que los de WhatsApp. Los archivos que
+      se mandan por ahí se borran a los 180 días sin uso.
+    </li>
+    <li>
+      Los mensajes de los formularios de una página web se borran al año, o antes si el negocio los borra o
+      borra la página. Las denuncias se guardan mientras exista la página.
+    </li>
+    {
+      BOT_PUBLIC && (
+        <li>
+          Lo que un bot guarda en su base queda hasta que el negocio lo borra o desactiva el bot. Si el bot se
+          apaga por falta de pago, su base se borra a los 30 días.
+        </li>
+      )
+    }
     {
       SYSTEM_PUBLIC && (
         <li>
@@ -253,7 +315,7 @@ import { SYSTEM_PUBLIC } from "../data/system";
     a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Respondemos los pedidos de acceso
     dentro de los 10 días corridos, y los de rectificación o supresión dentro de los 5 días
     hábiles, como establece la ley. Si tus datos los tratamos por cuenta de un negocio
-    (porque le escribiste por WhatsApp), también podés dirigirte directamente a ese
+    (porque le escribiste por WhatsApp o desde su página web), también podés dirigirte directamente a ese
     negocio.
   </p>
   <p>
@@ -291,7 +353,8 @@ import { SYSTEM_PUBLIC } from "../data/system";
     <li>
       Pedíselo al negocio, que es el responsable de tus datos; o escribinos a
       {" "}<a href={`mailto:${SITE.email}?subject=Eliminaci%C3%B3n%20de%20datos`}>{SITE.email}</a>{" "}
-      indicando tu número de teléfono y el nombre del negocio.
+      indicando el nombre del negocio y tu número de teléfono o, si le escribiste desde su página
+      web, la dirección de la página y los datos que dejaste.
     </li>
     <li>
       Eliminamos tus mensajes y tus datos de contacto de los sistemas de {SITE.name} para

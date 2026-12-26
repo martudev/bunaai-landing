@@ -71,6 +71,8 @@ Las herramientas disponibles dependen de los permisos de la clave.
 | `confirm_action` | — | Ejecuta lo que pidió confirmación, con su `confirm_token`. |
 | `get_developer_guide` | — | Cómo programar contra la API: clave, endpoints, webhooks y su firma. La ve cualquier conexión. |
 
+Si al conectar marcás los permisos **Bot** o **Landing**, el asistente también puede programar [tu bot](bot) o armar [tu página web](landing). Hay que marcarlos a propósito: las conexiones de antes no los tienen.
+
 ## Programar tu integración con el asistente
 
 Si le pedís al asistente que te escriba el código de tu sistema (mandar mensajes, recibir webhooks), usa `get_developer_guide`: le dice la URL base, cómo va la clave, cómo crear webhooks y cómo verificar la firma. La clave de tu sistema la creás vos en [app.buna.ai → WhatsApp → API y MCP](https://app.buna.ai/whatsapp/api) y la guardás como variable de entorno: no hace falta pegarla en el chat.
@@ -87,4 +89,4 @@ Los errores de las herramientas usan los mismos [códigos](errores) que la API.
 
 ## MCP de la plataforma de automatización
 
-Si usás **Buna Automatización** (bots), ese producto tiene su propio MCP, distinto de este. Este es solo para la API de WhatsApp.
+Si usás **Buna Automatización**, ese producto tiene su propio MCP, distinto de este. Este es para la API de WhatsApp, con su bot y su landing.

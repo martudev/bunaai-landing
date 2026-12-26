@@ -35,6 +35,13 @@ export const DOCS_NAV: { title: string; pages: { slug: string; title: string }[]
     ],
   },
   {
+    title: "Bot y landing",
+    pages: [
+      { slug: "bot", title: "Tu bot" },
+      { slug: "landing", title: "Tu landing" },
+    ],
+  },
+  {
     title: "Referencia",
     pages: [
       { slug: "referencia", title: "Endpoints" },

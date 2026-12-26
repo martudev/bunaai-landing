@@ -146,15 +146,22 @@ it("sistema: términos y privacidad lo nombran solo cuando se abre", async () =>
   }
 });
 
-describe("bot", () => {
-  it("oculto hasta abrirlo a todas las cuentas; el borrador dice los mismos números que buna-api", async () => {
+describe("bot y landing", () => {
+  it("la doc y las preguntas dicen los mismos números que buna-api", async () => {
     const { BOT_ADDON, BOT_PUBLIC } = await import("../data/bot");
     const { API_FAQS } = await import("../data/api");
     expect(API_FAQS.some((f) => f.question.includes("el bot"))).toBe(BOT_PUBLIC);
-    if (BOT_PUBLIC) return;
-    const draft = readFileSync("src/drafts/bot.md", "utf8");
-    expect(draft).toContain(`$${BOT_ADDON.priceArs.toLocaleString("es-AR")} por mes`);
-    expect(draft).toContain(`${BOT_ADDON.trialDays} días son gratis`);
-    expect(draft).toContain(`${BOT_ADDON.messagesPerMinute} mensajes por minuto`);
+    const doc = read("src/pages/docs/bot.md");
+    expect(doc).toContain(`$${BOT_ADDON.priceArs.toLocaleString("es-AR")} por mes`);
+    expect(doc).toContain(`${BOT_ADDON.trialDays} días son gratis`);
+    expect(doc).toContain(`${BOT_ADDON.messagesPerMinute} mensajes por minuto`);
+  });
+
+  // Solo con buna-api clonada al lado (en Vercel no está).
+  const signup = join(ROOT, "../services/buna-api/src/api/signup.ts");
+  it.skipIf(!existsSync(signup))("la versión de los términos que se acepta es la fecha de la página", () => {
+    const [y, m, d] = /TERMS_VERSION = '([\d-]+)'/.exec(readFileSync(signup, "utf8"))![1]!.split("-").map(Number) as [number, number, number];
+    const months = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" ");
+    expect(read("src/pages/terminos.astro")).toContain(`updated="${d} de ${months[m - 1]} de ${y}"`);
   });
 });

@@ -18,12 +18,20 @@ Los primeros **30 días son gratis** y no pedimos tarjeta. Se paga con Mercado P
 
 Cada respuesta tarda unos segundos: el bot espera por si la persona sigue escribiendo, piensa la respuesta y la manda.
 
+## Cómo empezar
+
+1. En [app.buna.ai → Bot → Tu bot](https://app.buna.ai/whatsapp/bot) cargá tu clave de OpenAI o de Anthropic y tocá **Activar bot**. Tarda unos minutos.
+2. [Conectá Claude](mcp) y, al autorizar, marcá el permiso **Bot**. Si ya lo tenías conectado, desconectalo y volvé a conectarlo.
+3. Contale a Claude qué tiene que contestar. Los cambios van a un borrador: los probás y los publicás vos.
+4. Prendelo en tu WhatsApp, en la burbuja de tu página o en los dos. Recién creado está apagado.
+
 ## Qué incluye
 
 - Un bot y una base de datos solo para tu negocio.
 - Contestar en tu WhatsApp y en la burbuja de tu página web. Cada uno se prende y se apaga por separado.
 - Programarlo desde Claude: qué contesta, qué consulta y qué guarda.
 - Un chat de prueba para probarlo antes de publicarlo.
+- Versiones: publicás la que quieras, la programás para una fecha o volvés a una anterior.
 - Seguir contestando vos desde el celular o desde Chats, y que el bot te derive una conversación.
 
 ## Qué se paga aparte

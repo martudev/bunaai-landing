@@ -10,7 +10,7 @@ import { SYSTEM_ADDON, SYSTEM_PUBLIC } from "../data/system";
   heading="Términos y condiciones"
   description="Las condiciones de uso de BunaAI: qué incluye el servicio, cómo se cobra, qué se puede y qué no se puede hacer, y cómo dar de baja la cuenta."
   path="/terminos"
-  updated="19 de diciembre de 2026"
+  updated="26 de diciembre de 2026"
 >
   <p>
     Estos términos regulan el uso del sitio buna.ai, de la aplicación app.buna.ai, de la API
@@ -29,7 +29,8 @@ import { SYSTEM_ADDON, SYSTEM_PUBLIC } from "../data/system";
       inteligencia artificial, y una bandeja de chats en la aplicación. Se describe en
       {" "}<a href="/">buna.ai</a> y en la documentación
       {" "}<a href="https://docs.buna.ai">docs.buna.ai</a>, y tiene reglas propias en la
-      {" "}<a href="#api">sección 4</a>.
+      {" "}<a href="#api">sección 4</a>. Se le pueden sumar un <a href="#bot">bot</a> y una
+      {" "}<a href="#landing">landing</a> (página web).
     </li>
     <li>
       <strong>Automatización</strong>: una plataforma para crear, desplegar y operar
@@ -153,6 +154,81 @@ import { SYSTEM_ADDON, SYSTEM_PUBLIC } from "../data/system";
       <strong>Cambios en la API.</strong> Lo que se publica como <code>/v1</code> no se rompe:
       lo nuevo se agrega sin sacar campos. Si alguna vez hace falta un cambio que rompa algo,
       sale como una versión nueva y la anterior se mantiene un tiempo razonable, con aviso.
+    </li>
+  </ul>
+
+  {
+    BOT_PUBLIC && (
+      <>
+        <h3 id="bot">Tu bot</h3>
+        <ul>
+          <li>
+            <strong>Quién lo programa.</strong> El Cliente decide qué contesta y qué guarda, y lo
+            programa con un asistente de inteligencia artificial. Tiene que probarlo antes de publicarlo
+            y es responsable de lo que contesta, en WhatsApp y en la burbuja de su página web.
+          </li>
+          <li>
+            <strong>Burbuja en la página web.</strong> El Cliente solo la puede poner en páginas suyas o
+            que tenga permiso para cambiar, y les tiene que avisar a sus visitantes qué hace con lo que
+            escriben.
+          </li>
+          <li>
+            <strong>Borrarlo.</strong> Si el Cliente desactiva el bot, se borra con su base de datos y no
+            se puede deshacer.
+          </li>
+        </ul>
+      </>
+    )
+  }
+
+  <h3 id="landing">Tu landing</h3>
+  <p>
+    Con la API de WhatsApp, el Cliente puede tener una página web de su negocio en una dirección de
+    {" "}{SITE.name} (enbuna.com) o en un dominio propio. Para la landing:
+  </p>
+  <ul>
+    <li>
+      <strong>El contenido es del Cliente.</strong> Es responsable de lo que publica: textos, precios,
+      fotos, marcas y código. Tiene que ser verdadero, y el Cliente tiene que tener derecho a usarlo. Si
+      la arma con un asistente de inteligencia artificial, tiene que revisarla en la vista previa antes de
+      publicarla.
+    </li>
+    <li>
+      <strong>Lo que no se puede publicar.</strong> Además de lo que dice{" "}
+      <a href="#uso">Uso permitido</a>: páginas que se hagan pasar por otra persona o empresa, que pidan
+      contraseñas, números de tarjetas o códigos de verificación, o que lleven con engaños a otro sitio.
+    </li>
+    <li>
+      <strong>Revisión.</strong> Antes de publicar cada versión la revisamos en forma automática, con un
+      modelo de inteligencia artificial, para detectar estafas y contenido ilegal. Si las encuentra, no se
+      publica. La revisión no garantiza que la página cumpla la ley: eso es responsabilidad del Cliente.
+    </li>
+    <li>
+      <strong>Formularios.</strong> Los datos que dejan los visitantes son del Cliente, que tiene que
+      avisarles para qué los pide y usarlos solo para eso.
+    </li>
+    <li>
+      <strong>Dirección y dominio propio.</strong> La dirección en enbuna.com es para usarla mientras la
+      cuenta esté activa: no se puede vender ni ceder, y podemos pedir que se cambie si usa el nombre o la
+      marca de otro. El dominio propio lo compra y lo renueva el Cliente, y necesita un plan pago. Si se
+      queda sin plan pago, avisamos por email y a los 30 días la landing vuelve a su dirección de
+      {" "}{SITE.name}.
+    </li>
+    <li>
+      <strong>Denuncias y baja.</strong> Cualquier persona puede denunciar una página en
+      {" "}<a href="https://enbuna.com/denunciar">enbuna.com/denunciar</a>. Si no cumple estos términos,
+      {" "}{SITE.name} puede dejarla fuera de línea, en el momento si el caso es grave. Le avisamos al
+      Cliente el motivo por email, y puede contestar para que lo revisemos.
+    </li>
+    <li>
+      <strong>Precio y límites.</strong> Con la dirección de {SITE.name} no tiene costo. Hay topes de
+      archivos, vistas previas y mensajes por día. Podemos dejar de ofrecerla gratis avisando con 30 días
+      de anticipación.
+    </li>
+    <li>
+      <strong>Borrarla.</strong> El Cliente puede dejar de publicarla o borrarla cuando quiera desde la
+      aplicación. Al borrarla se eliminan su código, sus versiones y los mensajes recibidos, y no se puede
+      deshacer.
     </li>
   </ul>
 
@@ -302,7 +378,8 @@ import { SYSTEM_ADDON, SYSTEM_PUBLIC } from "../data/system";
   <h2 id="datos">7. Datos de los contactos del Cliente</h2>
   <ul>
     <li>
-      El Cliente es el responsable de los datos de las personas que le escriben y debe
+      El Cliente es el responsable de los datos de las personas que le escriben, por WhatsApp o
+      desde su página web, y debe
       contar con una base legal para tratarlos, incluido el consentimiento cuando haga
       falta.
     </li>

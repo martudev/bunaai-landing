@@ -110,6 +110,11 @@ export const API_FAQS = [
       "La API es para que tus sistemas o tu asistente de IA usen tu WhatsApp. Buna Automatización es el producto donde nosotros armamos y operamos agentes de IA que atienden y venden por vos.",
   },
   ...(BOT_PUBLIC ? BOT_FAQS : []),
+  {
+    question: "¿Puedo tener una página web?",
+    answer:
+      "Sí. Cada cuenta puede tener una landing en una dirección de Buna, como tu-negocio.enbuna.com, sin costo y en cualquier plan. La armás hablando con Claude y viene con tu WhatsApp y un formulario conectados. Con un plan pago podés usar tu propio dominio.",
+  },
 ];
 
 /** El ejemplo de código de la home (curl, igual que en docs.buna.ai/empezar). */
