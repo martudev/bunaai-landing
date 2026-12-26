@@ -134,6 +134,18 @@ it("el archivo que identifica a Buna ante otros servicios es JSON válido y solo
   for (const uri of metadata.redirect_uris) expect(new URL(uri).hostname).toMatch(/\.buna\.ai$/);
 });
 
+it("sistema: términos y privacidad lo nombran solo cuando se abre", async () => {
+  const { SYSTEM_ADDON, SYSTEM_PUBLIC } = await import("../data/system");
+  expect(SYSTEM_ADDON).toEqual({ priceArs: 29900, trialDays: 30, graceDays: 7, deleteAfterDays: 30 });
+  for (const page of ["terminos", "privacidad"]) {
+    const text = read(`src/pages/${page}.astro`);
+    // Sin lo que depende del permiso, no queda nada del sistema a la vista.
+    const always = text.replace(/\{\s*SYSTEM_PUBLIC && \([\s\S]*?\n\s*\)\s*\}/g, "").replace(/\{SYSTEM_PUBLIC && "[^"]*"\}/g, "");
+    expect(text.length).toBeGreaterThan(always.length);
+    if (!SYSTEM_PUBLIC) expect(always).not.toMatch(/SYSTEM_ADDON\.|su sistema|el sistema se apaga|sistema propio/i);
+  }
+});
+
 describe("bot", () => {
   it("oculto hasta abrirlo a todas las cuentas; el borrador dice los mismos números que buna-api", async () => {
     const { BOT_ADDON, BOT_PUBLIC } = await import("../data/bot");

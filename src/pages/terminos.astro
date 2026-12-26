@@ -2,6 +2,7 @@
 import LegalPage from "../components/layout/LegalPage.astro";
 import { BOT_ADDON, BOT_PUBLIC } from "../data/bot";
 import { SITE } from "../data/site";
+import { SYSTEM_ADDON, SYSTEM_PUBLIC } from "../data/system";
 ---
 
 <LegalPage
@@ -155,6 +156,54 @@ import { SITE } from "../data/site";
     </li>
   </ul>
 
+  {
+    SYSTEM_PUBLIC && (
+      <>
+        <h3 id="sistema">Tu sistema</h3>
+        <p>
+          Con la API de WhatsApp se puede sumar un sistema propio del negocio, por ejemplo para
+          seguir clientes, ventas y tareas. Para el sistema:
+        </p>
+        <ul>
+          <li>
+            <strong>Quién lo arma.</strong> El Cliente decide qué hace y qué datos guarda, y lo
+            modifica con un asistente de inteligencia artificial. Ese asistente puede equivocarse: el
+            Cliente tiene que revisar cada versión en la vista previa antes de publicarla y es
+            responsable de lo que publica. {SITE.name} se ocupa del ingreso, los permisos y el acceso a
+            los datos.
+          </li>
+          <li>
+            <strong>Quién entra.</strong> El Cliente crea las cuentas de su equipo y define qué puede ver y
+            hacer cada una. Es responsable de esas cuentas, de lo que carguen y de sacarle el acceso a
+            quien ya no lo necesite.
+          </li>
+          <li>
+            <strong>Los datos.</strong> Son del Cliente, que tiene que tener derecho a guardarlos y
+            avisarles a esas personas cuando la ley lo pida. No se pueden guardar números de tarjetas,
+            contraseñas ni datos sensibles (por ejemplo de salud, religión u orientación sexual).
+          </li>
+          <li>
+            <strong>Copias.</strong> Hacemos una copia de seguridad por día y la guardamos hasta 30 días,
+            para recuperarnos de una falla. No reemplazan las copias propias del Cliente: volver a una copia
+            puede perder lo cargado después.
+          </li>
+          <li>
+            <strong>Baja por uso indebido.</strong> Si el sistema se usa para engañar, para guardar datos
+            obtenidos sin permiso o para otro uso que prohíben estos términos, {SITE.name} puede dejarlo
+            fuera de línea. Le avisamos al Cliente el motivo por email y no borramos los datos mientras se
+            resuelve.
+          </li>
+          <li>
+            <strong>Borrarlo.</strong> El Cliente lo puede borrar cuando quiera desde la aplicación. Se
+            borran su código, sus versiones y las cuentas del equipo. Si no tiene un bot, se borran también
+            los datos; si tiene uno, lo cargado queda en la base que usa el bot. No se puede deshacer, así
+            que antes conviene bajar los datos a una planilla.
+          </li>
+        </ul>
+      </>
+    )
+  }
+
   <h2 id="pagos">5. Planes, precios y pagos</h2>
   <ul>
     <li>
@@ -191,6 +240,19 @@ import { SITE } from "../data/site";
           gratis. Si no se paga, el bot se apaga y, {BOT_ADDON.deleteAfterDays} días después, se borra con su base de
           datos; avisamos antes por email. Está pensado para hasta {BOT_ADDON.messagesPerMinute} mensajes por
           minuto: si entran más juntos, puede contestar más lento.
+        </li>
+      )
+    }
+    {
+      SYSTEM_PUBLIC && (
+        <li>
+          <strong>Sistema.</strong> {BOT_PUBLIC && "Con un bot activo está incluido. Sin bot, "}
+          {BOT_PUBLIC ? "cuesta" : "Cuesta"} ${SYSTEM_ADDON.priceArs.toLocaleString("es-AR")} por mes, un monto
+          fijo que se cobra con una suscripción aparte. La primera vez incluye {SYSTEM_ADDON.trialDays} días
+          gratis. Si no se paga, el sistema se apaga: nadie puede entrar, pero guardamos los datos. A
+          los {SYSTEM_ADDON.deleteAfterDays} días de apagado se borra con todos sus datos; avisamos antes por
+          email.
+          {BOT_PUBLIC && ` Si el Cliente se queda sin bot, el sistema sigue andando y tiene al menos ${SYSTEM_ADDON.graceDays} días para cargar el pago; le avisamos la fecha por email.`}
         </li>
       )
     }
@@ -285,7 +347,7 @@ import { SITE } from "../data/site";
   <h2 id="propiedad">9. Propiedad intelectual</h2>
   <ul>
     <li>
-      La plataforma, el software, las plantillas, la marca y los materiales de {SITE.name}
+      La plataforma, el software, las plantillas, la marca y los materiales de {SITE.name}{" "}
       son de su titular. El Cliente recibe un derecho de uso no exclusivo e intransferible
       mientras su cuenta esté activa.
     </li>

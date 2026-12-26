@@ -1,6 +1,7 @@
 ---
 import LegalPage from "../components/layout/LegalPage.astro";
 import { SITE } from "../data/site";
+import { SYSTEM_PUBLIC } from "../data/system";
 
 /*
   Esta URL es la "Política de privacidad" de la app de Meta (WhatsApp Business
@@ -15,7 +16,7 @@ import { SITE } from "../data/site";
   heading="Política de privacidad"
   description="Qué datos trata BunaAI, para qué, con quién los comparte y cómo podés acceder a ellos, corregirlos o pedir que se eliminen."
   path="/privacidad"
-  updated="21 de diciembre de 2026"
+  updated="26 de diciembre de 2026"
 >
   <p>
     Esta política explica cómo {SITE.name} trata los datos personales en su sitio web
@@ -35,12 +36,21 @@ import { SITE } from "../data/site";
     </li>
     <li>
       <strong>Datos de los contactos de nuestros clientes</strong> (las personas que le
-      escriben a un negocio por WhatsApp): el negocio es el responsable y {SITE.name}
+      escriben a un negocio por WhatsApp): el negocio es el responsable y {SITE.name}{" "}
       actúa como <strong>encargado del tratamiento</strong>. Los tratamos solo para
       prestarle el servicio a ese negocio y según sus instrucciones. Si le escribiste a un
       negocio que usa {SITE.name}, la política de privacidad que te aplica en primer lugar
       es la de ese negocio.
     </li>
+    {
+      SYSTEM_PUBLIC && (
+        <li>
+          <strong>Datos que un negocio guarda en su sistema</strong> (por ejemplo, sus clientes, ventas y
+          tareas): también acá el negocio es el responsable y {SITE.name} actúa como encargado del
+          tratamiento, aunque la persona nunca le haya escrito por WhatsApp.
+        </li>
+      )
+    }
   </ul>
 
   <h2 id="datos">2. Qué datos tratamos</h2>
@@ -77,7 +87,33 @@ import { SITE } from "../data/site";
       En la API de WhatsApp: si la persona pidió no recibir mensajes de marketing del
       negocio, y desde cuándo.
     </li>
+    {
+      SYSTEM_PUBLIC && (
+        <li>
+          Si el negocio usa un sistema propio en {SITE.name}: lo que cargue en él, que decide el negocio
+          (por ejemplo nombre, teléfono, email, notas y compras), y un historial de quién cambió cada dato
+          y cuándo.
+        </li>
+      )
+    }
   </ul>
+
+  {
+    SYSTEM_PUBLIC && (
+      <>
+        <h3>De quienes entran al sistema de un negocio</h3>
+        <p>
+          Nombre, email, contraseña (guardada de forma que no se puede leer), los permisos que le dio el
+          negocio y los cambios que hizo. El negocio puede ver esos cambios. Usamos una cookie solo para
+          mantener la sesión iniciada.
+        </p>
+        <h3>De quienes denuncian un sistema</h3>
+        <p>
+          Lo que escriban en la denuncia y el contacto que quieran dejar. Lo usamos para revisarla.
+        </p>
+      </>
+    )
+  }
 
   <h3>Del sitio web</h3>
   <p>
@@ -131,13 +167,23 @@ import { SITE } from "../data/site";
     API. Les enviamos solo la información necesaria para cada tarea.
   </p>
 
+  {
+    SYSTEM_PUBLIC && (
+      <p>
+        Si un cliente arma o consulta su sistema con un asistente de inteligencia artificial (por
+        ejemplo Claude), ese asistente puede leer los datos del negocio según los permisos que el cliente
+        le dé al conectarlo. La vista previa del sistema usa datos inventados.
+      </p>
+    )
+  }
+
   <h2 id="terceros">5. Con quién compartimos datos</h2>
   <p>Compartimos datos únicamente con:</p>
   <ul>
     <li>
       <strong>Proveedores que nos prestan servicios</strong>, bajo obligaciones de
       confidencialidad y solo para esos fines: infraestructura y bases de datos en la nube
-      (por ejemplo Supabase, Fly.io y Vercel), modelos de IA (OpenAI y Anthropic), pagos
+      (por ejemplo Supabase, Fly.io, Vercel y Cloudflare), modelos de IA (OpenAI y Anthropic), pagos
       (Mercado Pago), correo (Google Workspace), mensajería (Meta / WhatsApp) y medición de
       publicidad (Meta).
     </li>
@@ -166,6 +212,15 @@ import { SITE } from "../data/site";
       plan del cliente (30, 90 o 180 días). Los archivos no se copian: quedan en Meta, que los
       conserva por un tiempo limitado.
     </li>
+    {
+      SYSTEM_PUBLIC && (
+        <li>
+          En el sistema de un negocio, los datos se guardan hasta que el negocio los borra. Lo borrado se
+          puede recuperar durante 30 días y después se elimina, también del historial. El historial de
+          cambios se guarda un año. Las copias de seguridad diarias se guardan hasta 30 días.
+        </li>
+      )
+    }
     <li>
       Cuando el cliente da de baja su cuenta, eliminamos sus datos y los de sus contactos
       dentro de los 30 días, salvo los que debamos conservar por obligaciones legales (por
@@ -182,6 +237,15 @@ import { SITE } from "../data/site";
     completamente invulnerable; si ocurriera un incidente que afecte tus datos, te lo
     vamos a informar.
   </p>
+  {
+    SYSTEM_PUBLIC && (
+      <p>
+        El sistema de cada negocio guarda sus datos en una base separada de la de los demás, y {SITE.name}{" "}
+        controla en cada pedido qué puede ver y hacer cada persona. Nuestro equipo entra a un sistema solo
+        para dar soporte, resolver una falla o revisar una denuncia, y esos ingresos vencen solos.
+      </p>
+    )
+  }
 
   <h2 id="derechos">9. Tus derechos</h2>
   <p>
@@ -218,6 +282,11 @@ import { SITE } from "../data/site";
   </ol>
 
   <h3>Si le escribiste a un negocio que usa {SITE.name}</h3>
+  {
+    SYSTEM_PUBLIC && (
+      <p>Vale también si el negocio guardó tus datos en su sistema, aunque no le hayas escrito.</p>
+    )
+  }
   <ol>
     <li>
       Pedíselo al negocio, que es el responsable de tus datos; o escribinos a
@@ -228,6 +297,13 @@ import { SITE } from "../data/site";
       Eliminamos tus mensajes y tus datos de contacto de los sistemas de {SITE.name} para
       ese negocio dentro de los 5 días hábiles, y se lo informamos al negocio.
     </li>
+    {
+      SYSTEM_PUBLIC && (
+        <li>
+          Lo que haya quedado en copias de seguridad se elimina cuando vencen, en 30 días como mucho.
+        </li>
+      )
+    }
   </ol>
   <p>
     Los mensajes que quedan en tu WhatsApp o en la aplicación de WhatsApp del negocio no
