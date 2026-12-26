@@ -13,14 +13,14 @@ const { title = FINAL_CTA.title, subtitle = FINAL_CTA.subtitle } = Astro.props;
 ---
 
 {/*
-  Bloque lima a todo ancho: es el cierre de la página y tiene que cortar con
-  todo lo anterior. Verde monte encima (no negro) para seguir la paleta.
+  Bloque a todo ancho: es el cierre de la página y tiene que cortar con
+  todo lo anterior. Colores: --cta-* en global.css.
 */}
-<section class="bg-brand-500 py-20 text-on-brand md:py-24">
+<section class="bg-(--cta-bg) py-20 text-(--cta-text) md:py-24">
   <div class="container-page">
     <div data-reveal class="mx-auto max-w-2xl text-center">
-      <h2 class="text-3xl text-[#0e2a1f] md:text-4xl">{title}</h2>
-      <p class="mt-5 text-lg leading-relaxed text-[#0e2a1f]/80">{subtitle}</p>
+      <h2 class="text-3xl text-(--cta-text) md:text-4xl">{title}</h2>
+      <p class="mt-5 text-lg leading-relaxed text-(--cta-text)/80">{subtitle}</p>
 
       <div class="mt-9 flex flex-wrap justify-center gap-3">
         <Button href={CTA.primary.href} variant="inverse" size="lg">

@@ -1,0 +1,177 @@
+/* Paletas en prueba (rama colores-nuevos). Se elige con `data-palette` en <html>;
+   "actual" no tiene reglas: muestra los colores de hoy. Cuando se elija una, sus
+   valores pasan a global.css y este archivo y el selector se borran. */
+
+html[data-palette="lima"] {
+  --color-surface: #ffffff;
+  --color-surface-muted: #fafafa;
+  --color-card: #ffffff;
+  --color-contrast: #0a0a0a;
+  --color-glow: #ffffff;
+  --color-ink-500: #666666;
+  --color-ink-700: #404040;
+  --color-ink-900: #0a0a0a;
+  --color-on-brand: #ffffff;
+  --color-brand-50: #f5f5f5;
+  --color-brand-100: #ededed;
+  --color-brand-200: #d4d4d4;
+  --color-brand-300: #d4f56a;
+  --color-brand-400: #333333;
+  --color-brand-500: #0a0a0a;
+  --color-brand-600: #0a0a0a;
+  --color-brand-700: #171717;
+  --color-brand-800: #171717;
+  --color-brand-900: #0a0a0a;
+  --wordmark-accent: currentColor;
+  --shadow-brand: 10, 10, 10;
+  --cta-bg: var(--color-contrast);
+  --cta-text: #ffffff;
+  --cta-button: #ffffff;
+  --cta-button-hover: #e5e5e5;
+  --cta-button-text: #0a0a0a;
+}
+
+html[data-palette="lima"][data-theme="dark"] {
+  --color-surface: #0a0a0a;
+  --color-surface-muted: #111111;
+  --color-card: #171717;
+  --color-contrast: #000000;
+  --color-glow: #0a0a0a;
+  --color-ink-500: #a1a1a1;
+  --color-ink-700: #c9c9c9;
+  --color-ink-900: #ededed;
+  --color-on-brand: #0a0a0a;
+  --color-brand-50: #1c1c1c;
+  --color-brand-100: #262626;
+  --color-brand-200: #404040;
+  --color-brand-300: #d4f56a;
+  --color-brand-400: #d4d4d4;
+  --color-brand-500: #ededed;
+  --color-brand-600: #ededed;
+  --color-brand-700: #ededed;
+  --color-brand-800: #f5f5f5;
+  --color-brand-900: #ffffff;
+  --wordmark-accent: #d4f56a;
+  --shadow-brand: 10, 10, 10;
+  --cta-bg: var(--color-contrast);
+  --cta-text: #ffffff;
+  --cta-button: #ffffff;
+  --cta-button-hover: #e5e5e5;
+  --cta-button-text: #0a0a0a;
+}
+
+html[data-palette="mono"] {
+  --color-surface: #ffffff;
+  --color-surface-muted: #fafafa;
+  --color-card: #ffffff;
+  --color-contrast: #0a0a0a;
+  --color-glow: #ffffff;
+  --color-ink-500: #666666;
+  --color-ink-700: #404040;
+  --color-ink-900: #0a0a0a;
+  --color-on-brand: #ffffff;
+  --color-brand-50: #f5f5f5;
+  --color-brand-100: #ededed;
+  --color-brand-200: #d4d4d4;
+  --color-brand-300: #ffffff;
+  --color-brand-400: #333333;
+  --color-brand-500: #0a0a0a;
+  --color-brand-600: #0a0a0a;
+  --color-brand-700: #171717;
+  --color-brand-800: #171717;
+  --color-brand-900: #0a0a0a;
+  --wordmark-accent: currentColor;
+  --shadow-brand: 10, 10, 10;
+  --cta-bg: var(--color-contrast);
+  --cta-text: #ffffff;
+  --cta-button: #ffffff;
+  --cta-button-hover: #e5e5e5;
+  --cta-button-text: #0a0a0a;
+}
+
+html[data-palette="mono"][data-theme="dark"] {
+  --color-surface: #0a0a0a;
+  --color-surface-muted: #111111;
+  --color-card: #171717;
+  --color-contrast: #000000;
+  --color-glow: #0a0a0a;
+  --color-ink-500: #a1a1a1;
+  --color-ink-700: #c9c9c9;
+  --color-ink-900: #ededed;
+  --color-on-brand: #0a0a0a;
+  --color-brand-50: #1c1c1c;
+  --color-brand-100: #262626;
+  --color-brand-200: #404040;
+  --color-brand-300: #ffffff;
+  --color-brand-400: #d4d4d4;
+  --color-brand-500: #ededed;
+  --color-brand-600: #ededed;
+  --color-brand-700: #ededed;
+  --color-brand-800: #f5f5f5;
+  --color-brand-900: #ffffff;
+  --wordmark-accent: currentColor;
+  --shadow-brand: 10, 10, 10;
+  --cta-bg: var(--color-contrast);
+  --cta-text: #ffffff;
+  --cta-button: #ffffff;
+  --cta-button-hover: #e5e5e5;
+  --cta-button-text: #0a0a0a;
+}
+
+html[data-palette="azul"] {
+  --color-surface: #ffffff;
+  --color-surface-muted: #fafafa;
+  --color-card: #ffffff;
+  --color-contrast: #0a0a0a;
+  --color-glow: #ffffff;
+  --color-ink-500: #666666;
+  --color-ink-700: #404040;
+  --color-ink-900: #0a0a0a;
+  --color-on-brand: #ffffff;
+  --color-brand-50: #f0f5ff;
+  --color-brand-100: #e0ebff;
+  --color-brand-200: #b8d0ff;
+  --color-brand-300: #85b0ff;
+  --color-brand-400: #0047d6;
+  --color-brand-500: #0b5cff;
+  --color-brand-600: #0050e6;
+  --color-brand-700: #0047cc;
+  --color-brand-800: #003da8;
+  --color-brand-900: #002e80;
+  --wordmark-accent: currentColor;
+  --shadow-brand: 11, 92, 255;
+  --cta-bg: var(--color-contrast);
+  --cta-text: #ffffff;
+  --cta-button: #ffffff;
+  --cta-button-hover: #e5e5e5;
+  --cta-button-text: #0a0a0a;
+}
+
+html[data-palette="azul"][data-theme="dark"] {
+  --color-surface: #0a0a0a;
+  --color-surface-muted: #111111;
+  --color-card: #171717;
+  --color-contrast: #000000;
+  --color-glow: #0a0a0a;
+  --color-ink-500: #a1a1a1;
+  --color-ink-700: #c9c9c9;
+  --color-ink-900: #ededed;
+  --color-on-brand: #ffffff;
+  --color-brand-50: #0d1a33;
+  --color-brand-100: #122447;
+  --color-brand-200: #1c3a75;
+  --color-brand-300: #85b0ff;
+  --color-brand-400: #2f74ff;
+  --color-brand-500: #0b5cff;
+  --color-brand-600: #6fa2ff;
+  --color-brand-700: #85b0ff;
+  --color-brand-800: #adc9ff;
+  --color-brand-900: #d6e4ff;
+  --wordmark-accent: currentColor;
+  --shadow-brand: 11, 92, 255;
+  --cta-bg: var(--color-contrast);
+  --cta-text: #ffffff;
+  --cta-button: #ffffff;
+  --cta-button-hover: #e5e5e5;
+  --cta-button-text: #0a0a0a;
+}

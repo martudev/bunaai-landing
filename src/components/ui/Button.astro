@@ -5,8 +5,8 @@
  */
 interface Props {
   href: string;
-  /** `inverse` / `outline-inverse`: para fondos lima (CTA final). */
-  variant?: "primary" | "secondary" | "ghost" | "inverse" | "outline-inverse";
+  /** `inverse` / `outline-inverse`: para el bloque final. `on-dark`: secciones oscuras. */
+  variant?: "primary" | "secondary" | "ghost" | "inverse" | "outline-inverse" | "on-dark" | "outline-on-dark";
   size?: "md" | "lg";
   class?: string;
   /** Los links a la app son externos: van con rel por seguridad. */
@@ -33,14 +33,16 @@ const sizes = {
 
 const variants = {
   primary:
-    "bg-brand-500 text-on-brand shadow-[0_1px_2px_rgba(11,11,11,0.08),0_8px_24px_-8px_rgba(141,181,18,0.5)] hover:-translate-y-px hover:bg-brand-400 hover:shadow-[0_1px_2px_rgba(11,11,11,0.08),0_12px_28px_-8px_rgba(141,181,18,0.55)]",
+    "bg-brand-500 text-on-brand shadow-[0_1px_2px_rgba(11,11,11,0.08),0_8px_24px_-8px_rgba(var(--shadow-brand),0.5)] hover:-translate-y-px hover:bg-brand-400 hover:shadow-[0_1px_2px_rgba(11,11,11,0.08),0_12px_28px_-8px_rgba(var(--shadow-brand),0.55)]",
   secondary:
     "bg-card text-ink-900 border border-ink-900/12 shadow-[0_1px_2px_rgba(11,11,11,0.06)] hover:border-ink-900/25 hover:bg-ink-900/[0.02]",
   ghost: "text-ink-700 hover:text-ink-900 hover:bg-ink-900/[0.04]",
   inverse:
-    "bg-[#0e2a1f] text-white shadow-[0_1px_2px_rgba(11,11,11,0.12),0_10px_24px_-10px_rgba(14,42,31,0.6)] hover:-translate-y-px hover:bg-[#163a2b]",
+    "bg-(--cta-button) text-(--cta-button-text) shadow-[0_1px_2px_rgba(11,11,11,0.12)] hover:-translate-y-px hover:bg-(--cta-button-hover)",
   "outline-inverse":
-    "border border-[#0e2a1f]/25 text-on-brand hover:border-[#0e2a1f]/50 hover:bg-[#0e2a1f]/[0.06]",
+    "border border-(--cta-text)/25 text-(--cta-text) hover:border-(--cta-text)/50 hover:bg-(--cta-text)/[0.06]",
+  "on-dark": "bg-white text-[#0a0a0a] hover:-translate-y-px hover:bg-[#e5e5e5]",
+  "outline-on-dark": "border border-white/25 text-white hover:border-white/50 hover:bg-white/[0.06]",
 };
 ---
 

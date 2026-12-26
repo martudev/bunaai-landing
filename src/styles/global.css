@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./palettes.css";
 
 /* ---------------------------------------------------------------------------
    Fuentes — self-hosted
@@ -376,6 +377,13 @@ html {
 --------------------------------------------------------------------------- */
 
 :root {
+  /* RGB de la sombra de color y bloque final (FinalCta, botones inverse). */
+  --shadow-brand: 141, 181, 18;
+  --cta-bg: #d4f56a;
+  --cta-text: #0e2a1f;
+  --cta-button: #0e2a1f;
+  --cta-button-hover: #163a2b;
+  --cta-button-text: #ffffff;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 

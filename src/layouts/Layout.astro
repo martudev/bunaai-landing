@@ -1,4 +1,5 @@
 ---
+import PaletteSwitcher from "../components/ui/PaletteSwitcher.astro";
 import "../styles/global.css";
 import { SITE } from "../data/site";
 import { organizationSchema, websiteSchema } from "../data/schema";
@@ -33,7 +34,8 @@ const globalSchema = [organizationSchema(), websiteSchema(), ...schema];
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0e2a1f" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <PaletteSwitcher />
     <meta name="generator" content={Astro.generator} />
     {/* Verificación del dominio buna.ai en el portfolio de Meta "Buna AI". No borrar: Meta la vuelve a chequear. */}
     <meta name="facebook-domain-verification" content="y8fgeogz6eauqg08wsoul4tx90vs54" />

@@ -13,7 +13,7 @@ import { META_PIXEL_ID } from "../../data/site";
 ---
 
 {
-  META_PIXEL_ID && (
+  import.meta.env.PROD && META_PIXEL_ID && (
     <script is:inline define:vars={{ id: META_PIXEL_ID }}>
       !(function (f, b, e, v, n, t, s) {
         if (f.fbq) return;
